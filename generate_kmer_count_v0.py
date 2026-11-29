@@ -6,7 +6,10 @@ import collections
 from collections import Counter
 from joblib import Parallel, delayed
 import pysam
+import pickle
 
+import pyarrow as pa
+import pyarrow.parquet as pq
 
 # GRCh38 centromere intervals (0-based, half-open). Reads on non-primary
 # contigs are retained but receive arm=NA.
@@ -136,7 +139,7 @@ def count_kmers_from_bam(
     counts = Counter()
     total_reads = 0
     total_kmers = 0
-    next_report = 100_000
+    next_report = 1_000_000
     for batch_counts, batch_reads, batch_kmers in results:
         counts.update(batch_counts)
         total_reads += batch_reads
@@ -146,22 +149,40 @@ def count_kmers_from_bam(
                 f"Processed {total_reads:,} reads; {total_kmers:,} k-mers",
                 flush=True,
             )
-            next_report = ((total_reads // 100_000) + 1) * 100_000
+            next_report = ((total_reads // 1_000_000) + 1) * 1_000_000
 
     return counts
-    
+
+
 def write_counts(counts, output_path, save_as):
     if save_as == "csv":
         with open(output_path, "w") as out:
             out.write("kmer,count\n")
 
             for kmer, count in counts.items():
-                # CSV coordinates are inclusive and 1-based for readability.
                 out.write(f"{kmer},{count}\n")
+
     elif save_as == "pickle":
-        import pickle
         with open(output_path, "wb") as out:
             pickle.dump(counts, out)
+
+    elif save_as == "parquet":
+        table = pa.Table.from_pydict({
+            "kmer": list(counts.keys()),
+            "count": list(counts.values()),
+        })
+
+        pq.write_table(
+            table,
+            output_path,
+            compression="zstd"
+        )
+
+    else:
+        raise ValueError(
+            "save_as must be one of: 'csv', 'pickle', 'parquet'"
+        )
+
 
 
 def main():
