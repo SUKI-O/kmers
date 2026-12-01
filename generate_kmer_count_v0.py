@@ -139,7 +139,7 @@ def count_kmers_from_bam(
     counts = Counter()
     total_reads = 0
     total_kmers = 0
-    next_report = 1_000_000
+    next_report = 5_000_000
     for batch_counts, batch_reads, batch_kmers in results:
         counts.update(batch_counts)
         total_reads += batch_reads
@@ -149,7 +149,7 @@ def count_kmers_from_bam(
                 f"Processed {total_reads:,} reads; {total_kmers:,} k-mers",
                 flush=True,
             )
-            next_report = ((total_reads // 1_000_000) + 1) * 1_000_000
+            next_report = ((total_reads // 5_000_000) + 1) * 5_000_000
 
     return counts
 
