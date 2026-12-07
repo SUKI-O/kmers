@@ -4,6 +4,7 @@ __pycache__/
 *$py.class
 *.npz
 *.parquet
+.DS_Store
 
 # C extensions
 *.so
