@@ -61,7 +61,7 @@ def _encode_blacklist_intervals(reference_name: str) -> tuple[tuple[int, ...], t
         raise RuntimeError("pyBigWig is required to read the ENCODE blacklist") from exc
 
     with pyBigWig.open(str(ENCODE_BLACKLIST_FILE)) as blacklist:
-        intervals = blacklist.intervals(reference_name) or ()
+        intervals = blacklist.entries(reference_name) or ()
 
     merged: list[list[int]] = []
     for start, end, *_ in intervals:
@@ -273,7 +273,7 @@ def main() -> None:
         default=1_000_000,
         help="canonical k-mers yielded per batch",
     )
-    parser.add_argument("--min-mapq", type=int, default=0)
+    parser.add_argument("--min-mapq", type=int, default=30)
     parser.add_argument("--skip-duplicates", action="store_true")
     parser.add_argument(
         "--allow-noncontiguous",
