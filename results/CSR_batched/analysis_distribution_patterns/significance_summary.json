@@ -1,0 +1,9 @@
+{
+  "test": "two-sided Welch t-test on log1p(corrected counts)",
+  "n_tests": 364890774,
+  "alpha": 0.05,
+  "correction": "Bonferroni",
+  "bonferroni_p_threshold": 1.3702730669753794e-10,
+  "significant_kmers": 913974,
+  "count_threshold_raw": 2
+}

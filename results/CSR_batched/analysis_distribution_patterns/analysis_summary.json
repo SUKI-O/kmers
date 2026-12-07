@@ -1,0 +1,21 @@
+{
+  "n_kmers": 364890774,
+  "n_samples": 435,
+  "n_healthy": 326,
+  "n_cancer": 109,
+  "min_count": 2,
+  "min_target_prevalence": 0.1,
+  "min_delta_prevalence": 0.15,
+  "min_target_samples": 5,
+  "min_abs_log2_corrected_count_fold_change": 2.0,
+  "correction_factor_source": "../data/20261026.labels.csv",
+  "correction_factor_min": 5.173396732878276e-05,
+  "correction_factor_max": 1.6511378756716537,
+  "features_present_healthy": 47331341,
+  "features_present_cancer": 27523230,
+  "features_present_both": 22313164,
+  "cancer_prevalence_candidates": 1491531,
+  "healthy_prevalence_candidates": 925654,
+  "abundance_candidates": 241974,
+  "candidate_rows_written": 2495417
+}

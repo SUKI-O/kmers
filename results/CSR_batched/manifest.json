@@ -1,0 +1,11 @@
+{
+  "shape": [
+    364890774,
+    435
+  ],
+  "nnz": 4242074039,
+  "sharded": false,
+  "min_count": 1,
+  "n_partitions": 128,
+  "shards": []
+}

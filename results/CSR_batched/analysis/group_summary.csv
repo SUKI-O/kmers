@@ -1,0 +1,3 @@
+group,n_samples,distinct_kmers,nonzero_entries,total_abundance,unique_kmers,universal_kmers,3_fold_enriched_kmers,10_fold_enriched_kmers,mean_kmers_per_sample,density,estimated_csr_GiB
+Healthy,326,0,0,0,0,0,0,0,0.0,0.0,2.7186481282114983
+Cancer,109,0,0,0,0,0,0,0,0.0,0.0,2.7186481282114983

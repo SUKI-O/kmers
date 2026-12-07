@@ -1,0 +1,28 @@
+{
+  "model": "class-balanced logistic regression",
+  "feature_transform": "log1p(raw_count / correction_factor), with raw counts below MIN_COUNT set to zero",
+  "min_raw_count": 2,
+  "feature_selection": "smallest p-values from full-cohort SIGNIFICANCE_FILE",
+  "significance_file": "results/CSR_batched/analysis_distribution_patterns/significant_kmers_welch.parquet",
+  "significance_file_features": 913974,
+  "max_features": 500,
+  "selected_features": 500,
+  "train_samples": 348,
+  "test_samples": 87,
+  "test_accuracy": 0.7241379310344828,
+  "test_balanced_accuracy": 0.6800699300699301,
+  "test_roc_auc": 0.7461538461538462,
+  "test_confusion_matrix_labels_0_1": [
+    [
+      50,
+      15
+    ],
+    [
+      9,
+      13
+    ]
+  ],
+  "test_metrics_caveat": "Feature significance was computed on the full cohort, including the test split; these metrics are exploratory and optimistic. Validate on an independent cohort.",
+  "selected_features_file": "results/CSR_batched/analysis_distribution_patterns/classifier_selected_features.parquet",
+  "random_state": 42
+}
