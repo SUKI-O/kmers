@@ -33,12 +33,16 @@ for file_path in bam_file_list[:1]:
     counts = count_kmers_from_bam(bam_path=file_path, k=21, min_mapq=0, skip_duplicates=False, n_jobs=JOBS,
         batch_size=50_000, centromeres=None
     )
-    write_counts(counts, output_path, save_as="parquet")
+    rows_written, batches_written = write_counts(
+        counts, output_path, save_as="parquet"
+    )
     end_time = time.time()
     minutes = (end_time - start_time)//60
     seconds = (end_time - start_time) % 60
-    shallow_kb = sys.getsizeof(counts) / (1024 * 1024 * 1024)
-    msg = f"process time for {out_file_root} : {minutes} min {seconds} sec, size: {shallow_kb:.2f} GB"
-    log_record(output_path, (end_time - start_time), shallow_kb)
+    output_gb = os.path.getsize(output_path) / (1024 * 1024 * 1024)
+    msg = (f"process time for {out_file_root} : {minutes} min {seconds} sec, "
+           f"output: {output_gb:.2f} GB, rows: {rows_written:,}, "
+           f"batches: {batches_written:,}")
+    log_record(output_path, (end_time - start_time), output_gb)
     print(msg)
     start_time = time.time()

@@ -7,6 +7,7 @@ from collections import Counter
 from joblib import Parallel, delayed
 import pysam
 import pickle
+from collections.abc import Mapping
 
 import pyarrow as pa
 import pyarrow.parquet as pq
@@ -115,10 +116,13 @@ def count_kmers_from_bam(
     bam_path, k=21, min_mapq=0, skip_duplicates=False, n_jobs=32,
     batch_size=20_000, centromeres=None
 ):
-    """Count canonical k-mers with process-parallel sequence batches.
+    """Yield one ``Counter`` per processed BAM batch.
 
-    Keys are (kmer, chromosome, arm, start, end), with 0-based half-open
-    coordinates. Set n_jobs=1 for serial execution or -1 for all CPUs.
+    Results are deliberately not merged into a single global ``Counter``:
+    doing so makes memory usage proportional to all distinct k-mers in the
+    BAM.  A k-mer can therefore occur in more than one yielded counter; its
+    global count is the sum of those rows.  Pass this iterator directly to
+    :func:`write_counts` for bounded-memory output.
     """
     if k < 1:
         raise ValueError("k must be at least 1")
@@ -136,12 +140,10 @@ def count_kmers_from_bam(
         n_jobs=n_jobs, backend="loky", return_as="generator", pre_dispatch="2*n_jobs"
     )(delayed(_count_kmer_batch)(batch, k, centromeres) for batch in batches)
 
-    counts = Counter()
     total_reads = 0
     total_kmers = 0
     next_report = 5_000_000
     for batch_counts, batch_reads, batch_kmers in results:
-        counts.update(batch_counts)
         total_reads += batch_reads
         total_kmers += batch_kmers
         if total_reads >= next_report:
@@ -151,37 +153,76 @@ def count_kmers_from_bam(
             )
             next_report = ((total_reads // 5_000_000) + 1) * 5_000_000
 
-    return counts
+        yield batch_counts
+
+
+def _count_batches(counts):
+    """Normalize a legacy mapping or a stream of mappings to an iterator."""
+    if isinstance(counts, Mapping):
+        yield counts
+    else:
+        for batch in counts:
+            if not isinstance(batch, Mapping):
+                raise TypeError("counts must be a mapping or an iterable of mappings")
+            yield batch
+
+
+def _arrow_table(counts):
+    items = counts.items()
+    kmers, values = zip(*items) if counts else ((), ())
+    return pa.table({
+        "kmer": pa.array(kmers, type=pa.string()),
+        "count": pa.array(values, type=pa.int64()),
+    })
 
 
 def write_counts(counts, output_path, save_as):
+    """Write count batches as they arrive and return ``(rows, batches)``.
+
+    Streamed CSV and Parquet output can contain repeated k-mers across
+    batches. Consumers that need global counts should group by ``kmer`` and
+    sum ``count`` (as ``aggregate_kmer_batched.py`` already does).
+    """
+    rows_written = 0
+    batches_written = 0
+    batches = _count_batches(counts)
+
     if save_as == "csv":
         with open(output_path, "w") as out:
             out.write("kmer,count\n")
 
-            for kmer, count in counts.items():
-                out.write(f"{kmer},{count}\n")
+            for batch in batches:
+                out.writelines(f"{kmer},{count}\n" for kmer, count in batch.items())
+                rows_written += len(batch)
+                batches_written += 1
+                out.flush()
 
     elif save_as == "pickle":
+        if not isinstance(counts, Mapping):
+            raise ValueError(
+                "streamed pickle output is not supported because it would break "
+                "single-object pickle compatibility; use csv or parquet"
+            )
         with open(output_path, "wb") as out:
             pickle.dump(counts, out)
+        rows_written = len(counts)
+        batches_written = 1
 
     elif save_as == "parquet":
-        table = pa.Table.from_pydict({
-            "kmer": list(counts.keys()),
-            "count": list(counts.values()),
-        })
-
-        pq.write_table(
-            table,
-            output_path,
-            compression="zstd"
-        )
+        schema = pa.schema([("kmer", pa.string()), ("count", pa.int64())])
+        with pq.ParquetWriter(output_path, schema, compression="zstd") as writer:
+            for batch in batches:
+                if batch:
+                    writer.write_table(_arrow_table(batch))
+                    rows_written += len(batch)
+                batches_written += 1
 
     else:
         raise ValueError(
             "save_as must be one of: 'csv', 'pickle', 'parquet'"
         )
+
+    return rows_written, batches_written
 
 
 
@@ -211,7 +252,9 @@ def main():
         "--batch-size", type=int, default=100_000, help="Reads sent to each worker"
     )
     parser.add_argument(
-        "--save-as", type=str, defalt="csv", help="data type to write the result in ('csv', 'pickle')"
+        "--save-as", type=str, default="csv",
+        choices=("csv", "pickle", "parquet"),
+        help="output format (streaming is supported by csv and parquet)"
     )
 
     args = parser.parse_args()
@@ -223,7 +266,9 @@ def main():
         skip_duplicates=args.skip_duplicates, n_jobs=args.jobs, batch_size=args.batch_size
     )
 
-    write_counts(counts, args.output, save_as=args.save_as)
+    rows_written, batches_written = write_counts(
+        counts, args.output, save_as=args.save_as
+    )
 
     end_time = time.time()
     execution_time = end_time - start_time
@@ -231,7 +276,7 @@ def main():
     seconds = int(execution_time % 60)
     print(f"Execution time: {minutes} minutes and {seconds} seconds")
 
-    print(f"Distinct k-mer loci: {len(counts):,}")
+    print(f"Wrote {rows_written:,} count rows in {batches_written:,} batches")
     print(f"Output written to: {args.output}")
 
 
