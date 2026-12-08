@@ -16,17 +16,6 @@ conda activate kmers
 
 ## Count k-mers in a BAM
 
-Use the bundled BAM to try the counting workflow:
-
-```sh
-mkdir -p scratch/counts
-python src/generate_kmer_count_v0.py \
-  -bam data/test_1M.bam \
-  -output scratch/counts/test_1M.parquet \
-  -k 21 --jobs 2 --save-as parquet
-```
-
-The output contains `kmer` and `count` columns. Use `--save-as csv` for a text table. The counting CLI also accepts `--min-mapq` and `--skip-duplicates` for read filtering.
 
 ## Stream k-mers in batches
 
