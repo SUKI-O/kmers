@@ -17,7 +17,8 @@ from typing import Iterable, Iterator, List, Sequence, Union
 
 import pysam
 
-ENCODE_BLACKLIST_FILE = Path(__file__).parent.parent / "data" / "encBlacklist.bb"
+# ENCODE_BLACKLIST_FILE = Path(__file__).parent.parent / "data" / "encBlacklist.bb"
+ENCODE_BLACKLIST_FILE = Path(__file__).parent.parent / "data" / "hg38.blacklist.v2.bed"
 GRC_EXCLUDE_FILE = Path(__file__).parent.parent / "data" / "grcExclusions.bb"
 _RC_TABLE = str.maketrans("ACGT", "TGCA")
 
@@ -55,13 +56,28 @@ def _is_contiguous_reference_kmer(reference_positions: Sequence[int | None]) -> 
 
 @lru_cache(maxsize=None)
 def _encode_blacklist_intervals(reference_name: str) -> tuple[tuple[int, ...], tuple[int, ...]]:
-    try:
-        import pyBigWig
-    except ImportError as exc:
-        raise RuntimeError("pyBigWig is required to read the ENCODE blacklist") from exc
+    if ENCODE_BLACKLIST_FILE.suffix.lower() == ".bed":
+        intervals = []
+        with ENCODE_BLACKLIST_FILE.open("r") as blacklist:
+            for line in blacklist:
+                if not line.strip() or line.lstrip().startswith(("#", "track", "browser")):
+                    continue
+                fields = line.split()
+                if len(fields) < 3 or fields[0] != reference_name:
+                    continue
+                try:
+                    intervals.append((int(fields[1]), int(fields[2])))
+                except ValueError:
+                    continue
+        intervals.sort()
+    else:
+        try:
+            import pyBigWig
+        except ImportError as exc:
+            raise RuntimeError("pyBigWig is required to read the ENCODE blacklist") from exc
 
-    with pyBigWig.open(str(ENCODE_BLACKLIST_FILE)) as blacklist:
-        intervals = blacklist.entries(reference_name) or ()
+        with pyBigWig.open(str(ENCODE_BLACKLIST_FILE)) as blacklist:
+            intervals = blacklist.entries(reference_name) or ()
 
     merged: list[list[int]] = []
     for start, end, *_ in intervals:
@@ -80,7 +96,7 @@ def _is_ENCODE_blacklisted(
     reference_positions: Sequence[int | None], reference_name: str | None = None
 ) -> bool:
     """True when any k query bases map to the ENCODE blacklist regions.
-    ENCODE blacklist regions are defined in the ENCODE_blacklist.bb file.
+    ENCODE blacklist regions may be provided as a BED or BigWig file.
     """
     if reference_name is None or not reference_positions:
         return False
