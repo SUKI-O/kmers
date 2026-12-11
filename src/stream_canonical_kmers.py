@@ -158,9 +158,11 @@ def _is_GRC_excluded(reference_positions: Sequence[int | None]) -> bool:
 
 
 def iter_canonical_kmers(
-    seq: str, k: int, reference_positions: Sequence[int | None] | None = None
-) -> Iterator[int]:
-    """Yield canonical 2-bit k-mers from an uppercase read."""
+    seq: str,
+    k: int,
+    reference_positions: Sequence[int | None] | None = None,
+) -> Iterator[Tuple[int, int, bool]]:
+    """Yield the read offset, canonical k-mer encoding, and reverse-complement flag."""
     if k < 1:
         raise ValueError("k must be >= 1")
 
@@ -180,29 +182,24 @@ def iter_canonical_kmers(
         if valid_bases < k:
             continue
 
+        left = end - k
         if reference_positions is not None and not _is_contiguous_reference_kmer(
-            reference_positions[end - k : end]
+            reference_positions[left:end]
         ):
             continue
 
-        yield min(forward, reverse)
+        yield left, min(forward, reverse), reverse < forward
 
 
 def iter_closed_syncmers(
     seq: str,
     k: int,
     s: int,
-    query_name: str,
-    positions: Sequence[int],
     reference_positions: Sequence[int | None] | None = None,
-) -> Iterator[Tuple[str, int, int, bool]]:
-    """Yield closed syncmers with the read name, alignment start, and strand flag."""
+) -> Iterator[Tuple[int, int, bool]]:
+    """Yield the read offset, closed syncmer encoding, and reverse-complement flag."""
     if not 1 <= s <= k:
         raise ValueError("Require 1 <= s <= k")
-    if not positions:
-        return
-
-    start_pos = positions[0]
 
     k_mask = (1 << (2 * k)) - 1
     s_mask = (1 << (2 * s)) - 1
@@ -248,11 +245,7 @@ def iter_closed_syncmers(
         ):
             continue
 
-        is_reversed = False
-        if min(k_forward, k_reverse) != k_forward:
-            is_reversed = True
-
-        yield query_name, start_pos, min(k_forward, k_reverse), is_reversed
+        yield left, min(k_forward, k_reverse), k_reverse < k_forward
 
 
 def stream_canonical_kmer_batches(
@@ -267,7 +260,7 @@ def stream_canonical_kmer_batches(
     progress_every_reads: int = 5_000_000,
     *,
     s: int | None = None,
-) -> Iterator[Tuple[List[int], List[Tuple[str, int | None, bool | None]]]]:
+) -> Iterator[Tuple[List[int], List[Tuple[str, int, bool]]]]:
     """Yield batches of 2-bit canonical k-mers or closed syncmers from BAM files.
 
     A, C, G, and T map to 0, 1, 2, and 3, with the first base in
@@ -301,8 +294,8 @@ def stream_canonical_kmer_batches(
     ------
     tuple
         Encoded k-mers and their metadata in matching order. Metadata contains
-        the read name, first aligned coordinate, and reverse-complement flag.
-        The flag is unavailable for plain k-mers. Duplicate occurrences are kept.
+        the read name, zero-based k-mer start in the input read sequence, and
+        reverse-complement flag. Duplicate occurrences are kept.
     """
     if k < 1:
         raise ValueError("k must be >= 1")
@@ -314,7 +307,7 @@ def stream_canonical_kmer_batches(
 
     output_label = "canonical k-mers" if s is None else "canonical closed syncmers"
     batch: List[int] = []
-    metadata: List[Tuple[str, int | None, bool | None]] = []
+    metadata: List[Tuple[str, int, bool]] = []
     accepted_reads = 0
     emitted_kmers = 0
     next_report = progress_every_reads if progress_every_reads > 0 else None
@@ -351,23 +344,15 @@ def stream_canonical_kmer_batches(
                     if remove_GRC_excluded and _is_GRC_excluded(reference_positions):
                         continue
 
-                positions = read.positions
+                read_id = read.query_name
                 if s is None:
-                    start_pos = positions[0] if positions else None
-                    records = (
-                        (read.query_name, start_pos, encoded_kmer, None)
-                        for encoded_kmer in iter_canonical_kmers(
-                            seq, k, reference_positions
-                        )
-                    )
+                    records = iter_canonical_kmers(seq, k, reference_positions)
                 else:
-                    records = iter_closed_syncmers(
-                        seq, k, s, read.query_name, positions, reference_positions
-                    )
+                    records = iter_closed_syncmers(seq, k, s, reference_positions)
 
-                for read_id, start_pos, encoded_kmer, is_reversed in records:
+                for read_offset, encoded_kmer, is_reversed in records:
                     batch.append(encoded_kmer)
-                    metadata.append((read_id, start_pos, is_reversed))
+                    metadata.append((read_id, read_offset, is_reversed))
                     emitted_kmers += 1
 
                     if len(batch) >= batch_size:
