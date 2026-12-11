@@ -1,13 +1,20 @@
+import argparse
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
 from time import perf_counter
-from supermer_cqf import SupermerCQF, split_supermer
+from collections import Counter
+from supermer_cqf import SupermerCQF, split_supermer, canonical
 
-k = 21
-q = 20
-
-bin_path = Path(
-    "results/combined_bins_splitmix64/bin_000.txt"
-)
+parser = argparse.ArgumentParser(description="Validate CQF counting for one bin")
+parser.add_argument("--bin", type=Path, required=True)
+parser.add_argument("--k", type=int, default=21)
+parser.add_argument("--q", type=int, default=20)
+args = parser.parse_args()
+k, q = args.k, args.q
+bin_path = args.bin
 
 cqf = SupermerCQF(k=k, q=q)
 
@@ -54,8 +61,6 @@ assert expected_kmers == recovered_kmers
 
 print("Occurrence-count validation: PASS")
 
-from collections import Counter
-from supermer_cqf import canonical
 
 direct_counts = Counter()
 

@@ -1,10 +1,13 @@
 import argparse
 import gzip
 import pickle
-from pathlib import Path
 from collections import Counter
 from time import perf_counter
 import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from stream_canonical_kmers import stream_canonical_kmer_batches
 

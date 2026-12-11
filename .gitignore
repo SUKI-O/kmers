@@ -222,20 +222,14 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Generated combined pipeline outputs
+# Generated combined pipeline experiments
 /results/combined*/
-/logs/
-/bams/
 
-# Local genomic data
-*.bam
-*.bai
-/data/labels.csv
-/data/20261026.labels.csv
-
-# Serialized outputs
-*.pkl
-*.pkl.gz
+# Include complete final test benchmark
+!/results/combined_final/
+/results/combined_final/*
+!/results/combined_final/test_1M/
+!/results/combined_final/test_1M/**
 
 # macOS metadata
 __MACOSX/

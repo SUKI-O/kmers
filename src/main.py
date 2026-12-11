@@ -14,7 +14,7 @@ from time import perf_counter
 from uuid import uuid4
 
 from stream_canonical_kmers import stream_canonical_kmer_batches
-from minimizer_updated import process_syncmers
+from minimizer import process_syncmers
 from process_cqf import process_cqf_bins
 
 

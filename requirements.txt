@@ -1,0 +1,8 @@
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==26.0.1
+pysam==0.24.1
+joblib
+duckdb
+scipy
+tqdm

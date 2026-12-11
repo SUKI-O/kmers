@@ -1,0 +1,9 @@
+Persisted CQF validation: PASS
+CQFs loaded: 64
+Distinct k-mers: 64,709
+Total occurrences: 7,448,656
+CQF reload and recovery: 1.432 seconds
+Processing: data/test_1M.bam
+Finished: 999,838 reads; emitted 7,448,656 canonical closed syncmers
+End-to-end BAM validation: PASS
+Direct counting time: 21.972 seconds
