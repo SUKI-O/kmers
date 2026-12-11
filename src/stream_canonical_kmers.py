@@ -8,7 +8,7 @@ from bisect import bisect_right
 from collections import deque
 from functools import lru_cache
 from pathlib import Path
-from typing import Iterable, Iterator, List, Sequence, Union
+from typing import Iterable, Iterator, List, Sequence, Union, Tuple
 
 import pysam
 
@@ -192,6 +192,8 @@ def iter_closed_syncmers(
     seq: str,
     k: int,
     s: int,
+    query_name: str,
+    positions: Sequence[int | None] | None = None,
     reference_positions: Sequence[int | None] | None = None,
 ) -> Iterator[int]:
     """Yield canonical 2-bit closed syncmers from an uppercase read."""
@@ -242,7 +244,11 @@ def iter_closed_syncmers(
         ):
             continue
 
-        yield min(k_forward, k_reverse)
+        is_reversed = False
+        if min(k_forward, k_reverse) != k_forward:
+            is_reversed = True
+
+        yield query_name, positions[0], min(k_forward, k_reverse), is_reversed
 
 
 def stream_canonical_kmer_batches(
@@ -303,6 +309,7 @@ def stream_canonical_kmer_batches(
 
     output_label = "canonical k-mers" if s is None else "canonical closed syncmers"
     batch: List[int] = []
+    metadata: List[Tuple[str, int, bool]]
     accepted_reads = 0
     emitted_kmers = 0
     next_report = progress_every_reads if progress_every_reads > 0 else None
@@ -342,15 +349,26 @@ def stream_canonical_kmer_batches(
                 if s is None:
                     encoded_kmers = iter_canonical_kmers(seq, k, reference_positions)
                 else:
-                    encoded_kmers = iter_closed_syncmers(seq, k, s, reference_positions)
+                    read_id, start_pos, encoded_kmers, is_reversed = (
+                        iter_closed_syncmers(
+                            seq,
+                            k,
+                            s,
+                            read.query_name,
+                            read.positions,
+                            reference_positions,
+                        )
+                    )
 
                 for encoded_kmer in encoded_kmers:
                     batch.append(encoded_kmer)
+                    metadata.append((read_id, start_pos, is_reversed))
                     emitted_kmers += 1
 
                     if len(batch) >= batch_size:
-                        yield batch
+                        yield batch, metadata
                         batch = []
+                        metadata = []
 
                 if next_report is not None and accepted_reads >= next_report:
                     print(
@@ -361,7 +379,7 @@ def stream_canonical_kmer_batches(
                     next_report += progress_every_reads
 
     if batch:
-        yield batch
+        yield batch, metadata
 
     print(
         f"Finished: {accepted_reads:,} reads; emitted {emitted_kmers:,} {output_label}",
@@ -414,7 +432,7 @@ def main() -> None:
     print(f"Loaded {len(bam_paths):,} BAM paths", flush=True)
 
     output_label = "canonical k-mers" if args.s is None else "canonical closed syncmers"
-    for batch_number, kmers in enumerate(
+    for batch_number, (kmers, metadata) in enumerate(
         stream_canonical_kmer_batches(
             bam_paths=bam_paths,
             k=args.k,
