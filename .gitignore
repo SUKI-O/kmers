@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated combined pipeline outputs
+/results/combined*/
+/logs/
+/bams/
+
+# Local genomic data
+*.bam
+*.bai
+/data/labels.csv
+/data/20261026.labels.csv
+
+# Serialized outputs
+*.pkl
+*.pkl.gz
+
+# macOS metadata
+__MACOSX/
+._*
