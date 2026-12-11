@@ -21,6 +21,7 @@ import pysam
 ENCODE_BLACKLIST_FILE = Path(__file__).parent.parent / "data" / "hg38.blacklist.v2.bed"
 GRC_EXCLUDE_FILE = Path(__file__).parent.parent / "data" / "grcExclusions.bb"
 _RC_TABLE = str.maketrans("ACGT", "TGCA")
+_BASE_BITS = {"A": 0, "C": 1, "G": 2, "T": 3}
 
 
 def reverse_complement(seq: str) -> str:
@@ -163,8 +164,11 @@ def stream_canonical_kmer_batches(
     remove_ENCODE_blacklist: bool = False,
     remove_GRC_excluded: bool = False,
     progress_every_reads: int = 5_000_000,
-) -> Iterator[List[str]]:
-    """Yield batches of canonical k-mer strings from BAM files.
+) -> Iterator[List[int]]:
+    """Yield batches of 2-bit canonical k-mer integers from BAM files.
+
+    A, C, G, and T map to 0, 1, 2, and 3, with the first base in
+    the highest pair of bits. Keep k to recover leading A bases.
 
     Parameters
     ----------
@@ -189,8 +193,8 @@ def stream_canonical_kmer_batches(
 
     Yields
     ------
-    list[str]
-        A batch of canonical k-mers. Duplicate k-mers are intentionally kept;
+    list[int]
+        A batch of encoded canonical k-mers. Duplicate k-mers are intentionally kept;
         the downstream syncmer/counting stage can decide how to aggregate them.
     """
     if k < 1:
@@ -198,7 +202,9 @@ def stream_canonical_kmer_batches(
     if batch_size < 1:
         raise ValueError("batch_size must be >= 1")
 
-    batch: List[str] = []
+    batch: List[int] = []
+    mask = (1 << (2 * k)) - 1
+    reverse_shift = 2 * (k - 1)
     accepted_reads = 0
     emitted_kmers = 0
     next_report = progress_every_reads if progress_every_reads > 0 else None
@@ -235,20 +241,24 @@ def stream_canonical_kmer_batches(
                     if remove_GRC_excluded and _is_GRC_excluded(reference_positions):
                         continue
 
-                for i in range(len(seq) - k + 1):
-                    kmer = seq[i : i + k]
-
-                    # Skip ambiguous bases.  Checking the whole k-mer preserves
-                    # the behavior of the reference implementation.
-                    if "N" in kmer:
+                forward = reverse = valid_bases = 0
+                for end, base in enumerate(seq, start=1):
+                    bits = _BASE_BITS.get(base)
+                    if bits is None:
+                        forward = reverse = valid_bases = 0
+                        continue
+                    forward = ((forward << 2) | bits) & mask
+                    reverse = (reverse >> 2) | ((bits ^ 3) << reverse_shift)
+                    valid_bases += 1
+                    if valid_bases < k:
                         continue
 
                     if require_contiguous_mapping:
-                        positions = reference_positions[i : i + k]
+                        positions = reference_positions[end - k : end]
                         if not _is_contiguous_reference_kmer(positions):
                             continue
 
-                    batch.append(canonical_kmer(kmer))
+                    batch.append(min(forward, reverse))
                     emitted_kmers += 1
 
                     if len(batch) >= batch_size:
