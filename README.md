@@ -263,6 +263,7 @@ Detailed methodology, experimental comparisons, benchmark figures, reproduction 
 ### Additional Project Components
 
 - `src/` also contains baseline counting, aggregation and BAM statistics scripts.
+- `src/exploration/` contains scripts used during the exploratory stage to evaluate individual techniques. These scripts must be run on the HPC server because they depend on data accessible only through that server.
 - `scripts/` contains analysis utilities and cluster job helpers.
 - `data/` contains example inputs and reference exclusion tracks.
 - `notebooks/` contains exploratory k-mer, cohort and distribution analyses.

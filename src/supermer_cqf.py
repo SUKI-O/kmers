@@ -1,4 +1,6 @@
-# AI Usage: consulted AI for bit operations, the use of byte array,
+# create CQF from supermers
+# AI usage: I consulted AI mostly for bit operations, such as reversible hashing, byte arrays, divmod, canonical for bits
+
 from array import array
 from collections import Counter
 
@@ -38,6 +40,7 @@ class SupermerCQF:
         self.shifted = bytearray(self.capacity)
 
     def encode(self, bits):
+        # add '1' bit, hash function = h(x)=(x * MULT) % 2^64
         if not 2 * self.k <= len(bits) <= 62 or len(bits) % 2 or set(bits) - {'0', '1'}:
             raise ValueError('Expected a binary fragment of k to 31 bases')
         fingerprint = int('1' + bits, 2) * self.MULT % self.MOD
