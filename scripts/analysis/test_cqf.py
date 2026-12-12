@@ -1,0 +1,77 @@
+import argparse
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from time import perf_counter
+from collections import Counter
+from supermer_cqf import SupermerCQF, split_supermer, canonical
+
+parser = argparse.ArgumentParser(description="Validate CQF counting for one bin")
+parser.add_argument("--bin", type=Path, required=True)
+parser.add_argument("--k", type=int, default=21)
+parser.add_argument("--q", type=int, default=20)
+args = parser.parse_args()
+k, q = args.k, args.q
+bin_path = args.bin
+
+cqf = SupermerCQF(k=k, q=q)
+
+total_supermers = 0
+total_fragments = 0
+expected_kmers = 0
+
+start = perf_counter()
+
+with open(bin_path) as f:
+    for line in f:
+        supermer = line.strip()
+
+        total_supermers += 1
+        expected_kmers += len(supermer) // 2 - k + 1
+
+        for fragment in split_supermer(supermer, k=k):
+            cqf.insert(fragment)
+            total_fragments += 1
+
+insertion_time = perf_counter() - start
+
+start = perf_counter()
+
+kmer_counts = cqf.kmer_counts()
+
+recovery_time = perf_counter() - start
+
+recovered_kmers = sum(kmer_counts.values())
+
+print(f"Bin: {bin_path.name}")
+print(f"Total super-mers: {total_supermers:,}")
+print(f"Total fragments: {total_fragments:,}")
+print(f"Distinct fragments: {cqf.size:,}")
+print(f"CQF capacity: {cqf.capacity:,}")
+print(f"CQF load factor: {cqf.size / cqf.capacity:.2%}")
+print(f"Distinct k-mers: {len(kmer_counts):,}")
+print(f"Expected k-mers: {expected_kmers:,}")
+print(f"Recovered k-mers: {recovered_kmers:,}")
+print(f"Insertion time: {insertion_time:.2f} seconds")
+print(f"Recovery time: {recovery_time:.2f} seconds")
+
+assert expected_kmers == recovered_kmers
+
+print("Occurrence-count validation: PASS")
+
+
+direct_counts = Counter()
+
+with open(bin_path) as f:
+    for line in f:
+        supermer = line.strip()
+
+        for i in range(0, len(supermer) - 2 * k + 1, 2):
+            kmer = supermer[i:i + 2 * k]
+            direct_counts[canonical(kmer)] += 1
+
+assert direct_counts == kmer_counts, "Frequency mismatch"
+
+print("Individual k-mer frequency validation: PASS")
