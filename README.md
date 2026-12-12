@@ -8,7 +8,7 @@ This project explores how canonical DNA k-mer frequencies can be used for alignm
 
 A canonical k-mer is the lexicographically smaller of a sequence and its reverse complement. This gives both orientations the same representation.
 
-The combined pipeline selects closed syncmers, groups overlapping k-mers into super-mers, and partitions them by minimizer. It stores fragments in Counting Quotient Filters (CQFs) and recovers canonical k-mer frequencies across all bins.
+The combined pipeline selects closed syncmers, groups overlapping k-mers into super-mers, and partitions them by minimizer. Counting Quotient Filters (CQFs) store fragment frequencies within each bin. Canonical k-mer frequencies are then calculated from these fragments and aggregated across bins.
 
 The repository also includes baseline counting scripts, sparse sample-by-k-mer matrices, and notebooks comparing k-mer prevalence and abundance across cancer and healthy-control samples.
 
@@ -22,7 +22,7 @@ The combined pipeline consists of the following stages:
 4. **Super-mer construction:** Merge consecutive overlapping k-mers sharing the same minimizer. Strict merging avoids introducing unselected k-mers.
 5. **Partitioning:** Assign super-mers to bins using SplitMix64 hashing of their minimizers.
 6. **CQF construction:** Construct an independent Counting Quotient Filter for each nonempty bin.
-7. **K-mer recovery:** Recover canonical k-mer frequencies from the CQFs and aggregate them across bins.
+7. **K-mer counting and aggregation:** Extract canonical k-mer frequencies from the CQFs and aggregate them across bins.
 8. **Serialization:** Save compressed CQF structures, the final k-mer frequency dictionary and performance metrics.
 
 ## Environment Setup
