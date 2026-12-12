@@ -1,7 +1,7 @@
-# AI Usage: consulted AI for bit operations, the use of byte array,
+# create CQF from supermers
+
 from array import array
 from collections import Counter
-
 
 def split_supermer(bits, k):
     # Split into <=31-base fragments, preserving every k-mer window.
@@ -10,12 +10,6 @@ def split_supermer(bits, k):
     step = 2 * (32 - k)
     for start in range(0, len(bits) - 2 * k + 1, step):
         yield bits[start:start + 62]
-
-
-def canonical(bits):
-    pairs = [bits[i:i+2] for i in range(0, len(bits), 2)]
-    reverse_complement = ''.join(reversed(pairs)).translate(str.maketrans('01', '10'))
-    return min(bits, reverse_complement)
 
 
 class SupermerCQF:
@@ -28,7 +22,7 @@ class SupermerCQF:
         if not 1 <= k <= 31 or not 1 <= q < 64:
             raise ValueError('Invalid k or q')
         self.k = k
-        self.r = 64 - q
+        self.r = 64 - q # remainder
         self.capacity = 1 << q
         self.size = 0
         self.remainders = array('Q', [0]) * self.capacity
@@ -38,10 +32,12 @@ class SupermerCQF:
         self.shifted = bytearray(self.capacity)
 
     def encode(self, bits):
-        if not 2 * self.k <= len(bits) <= 62 or len(bits) % 2 or set(bits) - {'0', '1'}:
-            raise ValueError('Expected a binary fragment of k to 31 bases')
-        fingerprint = int('1' + bits, 2) * self.MULT % self.MOD
-        return divmod(fingerprint, 1 << self.r)
+        # add '1' bit, hash function = h(x)=(x * MULT) % 2^64
+        fingerprint = int('1' + bits, 2)
+        fingerprint = fingerprint * self.MULT % self.MOD
+        quotient, remainder = divmod(fingerprint, 1 << self.r)
+
+        return quotient, remainder
 
     def decode(self, quotient, remainder):
         fingerprint = (quotient << self.r) | remainder
@@ -111,6 +107,7 @@ class SupermerCQF:
                 slot = (slot + 1) % self.capacity
         self.size += 1
 
+    # find count of a specific supermer
     def count(self, bits):
         slot = self._find(*self.encode(bits))
         return 0 if slot is None else self.counts[slot]
@@ -126,10 +123,12 @@ class SupermerCQF:
                 if not self.continuation[slot]:
                     break
 
+    # Recover k-mer counts
     def kmer_counts(self):
         result = Counter()
         width = 2 * self.k
         for bits, count in self.items():
             for start in range(0, len(bits) - width + 1, 2):
-                result[canonical(bits[start:start + width])] += count
+                kmer = bits[start:start + width]
+                result[kmer] += count
         return result
