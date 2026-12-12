@@ -1,38 +1,265 @@
 # kmers
 
-Computational Genomics: Sequences Fall2026 Final Project for Group 6b. 
-We extract and count canonical DNA k-mers from aligned sequencing reads in a given BAM files. The project was inspired by the study published by [reference]. The repository also contains code for building sparse sample-by-k-mer matrices and notebooks for analyzing k-mer prevalence and abundance across cancer and healthy-control samples.
+Computational Genomics: Sequences — Fall 2026 Final Project, Group 6b
+
+## Overview
+
+This project explores how canonical DNA k-mer frequencies can be used for alignment-free analysis of circulating tumor DNA (ctDNA). It uses sequencing reads from BAM files and was inspired by [a study of ctDNA detection and tumor fraction estimation](#references).
 
 A canonical k-mer is the lexicographically smaller of a sequence and its reverse complement. This gives both orientations the same representation.
 
-## Setup
+The combined pipeline selects closed syncmers, groups overlapping k-mers into super-mers, and partitions them by minimizer. It stores fragments in Counting Quotient Filters (CQFs) and recovers canonical k-mer frequencies across all bins.
 
-From the repository root, create and activate a Conda environment:
+The repository also includes baseline counting scripts, sparse sample-by-k-mer matrices, and notebooks comparing k-mer prevalence and abundance across cancer and healthy-control samples.
 
-```sh
-conda create -n kmers -c conda-forge -c bioconda python=3.11 pysam numpy pandas joblib pyarrow duckdb scipy tqdm
-conda activate kmers
+## Combined Pipeline
+
+The combined pipeline consists of the following stages:
+
+1. **Preprocessing:** Read BAM records in batches, filter unsuitable reads, and encode each DNA base using two bits.
+2. **Syncmer selection:** Extract canonical closed syncmers with their read positions and orientation information.
+3. **Minimizer computation:** Compute canonical minimizers for the selected k-mers using 2-bit nucleotide encoding.
+4. **Super-mer construction:** Merge consecutive overlapping k-mers sharing the same minimizer. Strict merging avoids introducing unselected k-mers.
+5. **Partitioning:** Assign super-mers to bins using SplitMix64 hashing of their minimizers.
+6. **CQF construction:** Construct an independent Counting Quotient Filter for each nonempty bin.
+7. **K-mer recovery:** Recover canonical k-mer frequencies from the CQFs and aggregate them across bins.
+8. **Serialization:** Save compressed CQF structures, the final k-mer frequency dictionary and performance metrics.
+
+## Environment Setup
+
+The combined pipeline was tested using Python 3.12.14 on macOS.
+
+From the repository root, create a virtual environment and install the dependencies:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-## Count k-mers in a BAM
+Alternatively, using uv:
 
+```bash
+uv venv --python 3.12
+source .venv/bin/activate
+uv pip install -r requirements.txt
+```
 
-## Stream k-mers in batches
+To use Conda with the same Python version and dependencies, run
 
+```bash
+conda create -n kmers python=3.12 pip
+conda activate kmers
+python -m pip install -r requirements.txt
+```
 
-## Analysis
+## Running the Combined Pipeline
 
-## Repository layout
+All commands below should be executed from the repository root.
 
-- `src/` contains the BAM counting, streaming, aggregation, and BAM statistics scripts.
-- `scripts/` contains helper functions and cluster job helpers.
-- `data/` contains the example BAM and reference exclusion tracks.
-- `notebooks/` contains exploratory k-mer, cohort, and distribution analyses.
-- `results/CSR_batched/` contains a matrix manifest and saved analysis summaries, tables, and figures.
+### Single BAM input
 
-`src/aggregate_kmer_batched.py` builds sparse CSR matrices from per-sample Parquet counts. Its current entry point uses cohort-specific paths and a labels CSV that is absent from the checkout. Adapt those inputs before running it on another cohort.
+```bash
+python src/main.py \
+    --bam data/test_1M.bam \
+    --output-dir results/combined_reproduction_single
+```
 
-References:  
-An alignment-free strategy for circulating tumor
-DNA detection and tumor fraction estimation
-from whole-genome sequencing data
+### CSV-based input
+
+```bash
+python src/main.py \
+    --samples-csv data/labels_test.csv \
+    --bam-dir data/ \
+    --bam-suffix .bam \
+    --output-dir results/combined_reproduction
+```
+
+The single-BAM command writes directly to `results/combined_reproduction_single/`. The CSV command creates a directory for each sample, such as `results/combined_reproduction/test_1M/`. Choose a fresh output directory for each run.
+
+The input CSV should contain a sample identifier column. BAM filenames are constructed using sample identifiers and the specified BAM suffix.
+
+For the cohort labels format used in this project, the sample identifier column is `sdfsd`. Use `--sample-id-column` to specify another column.
+
+### Configurable Parameters
+
+| Parameter | Benchmark value | Description |
+|---|---:|---|
+| `--k` | 21 | K-mer length |
+| `--s` | 11 | Syncmer substring length |
+| `--m` | 9 | Minimizer length |
+| `--q` | 20 | CQF quotient width |
+| `--prefix-bits` | 6 | Number of partitioning bits, producing 64 possible bins |
+| `--batch-size` | 100000 | Streaming batch size |
+| `--min-mapq` | 0 | Minimum mapping quality |
+| `--skip-duplicates` | Disabled | Optionally exclude duplicate reads |
+
+Additional options are available through:
+
+```bash
+python src/main.py --help
+```
+
+Use `--no-keep-bins` to remove intermediate bin files after successful processing.
+
+## Output Structure
+
+The published benchmark is stored in the following directory. Reproduction runs create the same structure under their selected output directory:
+
+```text
+results/combined_final/test_1M/
+├── bins/
+│   ├── bin_000.txt
+│   └── ...
+├── cqf/
+│   ├── cqf_000.pkl.gz
+│   └── ...
+├── kmer_counts.pkl
+├── metrics.json
+└── validation.txt  # saved separately by the validation command
+```
+
+- `bins/`: Intermediate binary-encoded super-mer sequences partitioned by minimizer.
+- `cqf/`: Gzip-compressed serialized Counting Quotient Filters.
+- `kmer_counts.pkl`: Dictionary mapping integer-encoded canonical k-mers to occurrence counts.
+- `metrics.json`: Configuration, runtime, memory usage, storage requirements and counting statistics.
+- `validation.txt`: Validation output saved using `tee` (not generated by `main.py`).
+
+Only deserialize pickle files from trusted sources.
+
+## Correctness Validation
+
+The validation utility compares recovered CQF frequencies against the final dictionary and optionally against direct syncmer counting from the original BAM.
+
+To validate the published benchmark:
+
+```bash
+python scripts/analysis/validate_pipeline.py \
+    --run-dir results/combined_final/test_1M \
+    --bam data/test_1M.bam
+```
+
+To validate the CSV-based reproduction run and save its validation output (Bash or Zsh):
+
+```bash
+set -o pipefail
+
+python scripts/analysis/validate_pipeline.py \
+    --run-dir results/combined_reproduction/test_1M \
+    --bam data/test_1M.bam \
+    | tee results/combined_reproduction/test_1M/validation.txt
+```
+
+For the single-BAM reproduction run, use `results/combined_reproduction_single` instead.
+
+To validate persisted CQFs without reading the original BAM:
+
+```bash
+python scripts/analysis/validate_pipeline.py \
+    --run-dir results/combined_final/test_1M
+```
+
+## Analysis Utilities
+
+The following commands inspect the published benchmark. Substitute your reproduction run directory to analyze newly generated outputs.
+
+### Analyze minimizer distribution
+
+```bash
+python scripts/analysis/analyze_bins.py \
+    --bin results/combined_final/test_1M/bins/bin_000.txt \
+    --m 9 \
+    --top 10
+```
+
+### Validate individual CQF construction
+
+```bash
+python scripts/analysis/test_cqf.py \
+    --bin results/combined_final/test_1M/bins/bin_000.txt \
+    --k 21 \
+    --q 20
+```
+
+### Reload a persisted CQF
+
+```bash
+python scripts/analysis/load_cqf.py \
+    --cqf results/combined_final/test_1M/cqf/cqf_000.pkl.gz
+```
+
+## Benchmark Results
+
+The [run metrics](results/combined_final/test_1M/metrics.json) and [validation log](results/combined_final/test_1M/validation.txt) record these results for `data/test_1M.bam`.
+
+| Metric | Result |
+|---|---:|
+| Reads processed | 999,838 |
+| Selected syncmer occurrences | 7,448,656 |
+| Generated super-mers | 6,869,030 |
+| Super-mer reduction | 7.78% |
+| CQFs constructed | 64 |
+| Distinct canonical k-mers | 64,709 |
+| Total runtime | 58.89 seconds |
+| Peak resident memory | 95.44 MiB |
+| Intermediate bin storage | 282.79 MiB |
+| Compressed CQF storage | 6.59 MiB |
+| Final k-mer dictionary | 579 KiB |
+| CQF serialization | 0.965 seconds |
+| Direct syncmer counting | 21.972 seconds |
+| Persisted CQF recovery | 1.432 seconds |
+| Exact frequency validation | PASS |
+| Persisted CQF validation | PASS |
+
+On this test BAM, the frequencies recovered from all 64 CQFs matched direct counting of the selected syncmers exactly.
+
+Full-sized BAM scalability, optimal CQF capacity and comparative peak memory usage require further evaluation.
+
+## Baseline Implementations
+
+The baseline counting scripts are [generate_kmer_count_v0.py](src/generate_kmer_count_v0.py) and [process_bams_to_kmer.py](src/process_bams_to_kmer.py). For the combined pipeline, [stream_canonical_kmers.py](src/stream_canonical_kmers.py) streams batches of selected k-mers from BAM files.
+
+## Cohort-Level Analysis
+
+`src/aggregate_kmer_batched.py` builds sparse CSR matrices from per-sample Parquet counts.
+
+Its current entry point uses cohort-specific paths and a labels CSV that is absent from the checkout. Adapt these inputs before running it on another cohort.
+
+The combined pipeline currently produces integer-encoded k-mer dictionaries. Conversion and integration with the cohort-level Parquet workflow require separate verification.
+
+## Repository Layout
+
+```text
+kmers/
+├── data/
+├── notebooks/
+├── results/
+├── scripts/
+│   └── analysis/
+├── src/
+├── requirements.txt
+└── README.md
+```
+
+### Core Combined Pipeline
+
+| File | Description |
+|---|---|
+| `src/main.py` | Pipeline entry point and configuration |
+| `src/stream_canonical_kmers.py` | BAM preprocessing and syncmer selection |
+| `src/minimizer.py` | Minimizer computation, super-mer construction and partitioning |
+| `src/supermer_cqf.py` | Counting Quotient Filter implementation |
+| `src/process_cqf.py` | Per-bin CQF construction, recovery and persistence |
+| `scripts/analysis/validate_pipeline.py` | End-to-end frequency validation |
+
+### Additional Project Components
+
+- `src/` also contains baseline counting, aggregation and BAM statistics scripts.
+- `scripts/` contains analysis utilities and cluster job helpers.
+- `data/` contains example inputs and reference exclusion tracks.
+- `notebooks/` contains exploratory k-mer, cohort and distribution analyses.
+- `results/CSR_batched/` contains existing analysis summaries, tables, figures and a matrix manifest.
+
+## References
+
+[An alignment-free strategy for circulating tumor DNA detection and tumor fraction estimation from whole-genome sequencing data](https://doi.org/10.1371/journal.pcbi.1013356) · [Local PDF](journal.pcbi.1013356.pdf)
