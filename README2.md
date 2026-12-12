@@ -4,9 +4,9 @@ Fall 2026 Final Project
 
 ## Overview
 
-This project investigates alignment-free approaches for circulating tumor DNA analysis through the extraction and counting of canonical DNA k-mers from aligned sequencing reads in BAM files.
+This project investigates using k-mer frequency in circulating tumor DNA sequence analysis through the extraction and counting of canonical DNA k-mers from aligned sequencing reads in BAM files.
 
-We implement a combined pipeline using closed syncmer selection, minimizer-based partitioning, super-mer construction and Counting Quotient Filters (CQFs).
+We implement a combined pipeline using closed syncmer selection for the selection of consistent k-mers, minimizer-based partitioning, super-mer construction and Counting Quotient Filters (CQFs) for final storage.
 
 The repository also contains baseline k-mer counting implementations, sparse sample-by-k-mer matrix construction and exploratory analyses of k-mer prevalence and abundance across cancer and healthy-control samples.
 
@@ -14,7 +14,7 @@ The repository also contains baseline k-mer counting implementations, sparse sam
 
 The combined pipeline consists of the following stages:
 
-1. **Preprocessing:** Read aligned sequencing data from BAM files in batches and filter unsuitable reads.
+1. **Preprocessing:** Read aligned sequencing data from BAM files in batches and filter unsuitable reads, 2-bit enode and canonicalize.
 2. **Syncmer selection:** Extract canonical closed syncmers with their read positions and orientation information.
 3. **Minimizer computation:** Compute canonical minimizers for the selected k-mers using 2-bit nucleotide encoding.
 4. **Super-mer construction:** Merge consecutive overlapping k-mers sharing the same minimizer. Strict merging avoids introducing unselected k-mers.
