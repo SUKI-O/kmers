@@ -1,0 +1,7 @@
+experiment,metric,value,unit,provenance
+naive_100k,kmer_occurrences,2279128,records,historical project benchmark notes
+naive_100k,supermer_records,1500863,records,historical project benchmark notes
+v1,elapsed,57.63,minutes,historical comparison notes; raw metrics pending
+v2,elapsed,31.80,minutes,historical comparison notes; raw metrics pending
+cohort_v3,records_scanned,24043135753,reads,job 8356129 reported consolidated summary
+cohort_v3,accepted_reads,9647934087,reads,job 8356129 reported consolidated summary

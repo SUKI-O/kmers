@@ -252,6 +252,14 @@ kmers/
 | `src/process_cqf.py` | Per-bin CQF construction, recovery and persistence |
 | `scripts/analysis/validate_pipeline.py` | End-to-end frequency validation |
 
+### Standalone Minimizer Implementation
+
+The standalone minimizer implementation explores the evolution from disk-based super-mer counting to optimized, parallel, exact k-mer counting using rolling 2-bit encoding, repeated-segment computation reuse, and binary partitioned storage.
+
+The final implementation successfully processed 100 RealSeqS samples, counting approximately 228.4 billion eligible canonical k-mer occurrences.
+
+Detailed methodology, experimental comparisons, benchmark figures, reproduction instructions, and a demonstration notebook are available in [Standalone Minimizer Implementation](src/exploration/minimizers/README.md).
+
 ### Additional Project Components
 
 - `src/` also contains baseline counting, aggregation and BAM statistics scripts.
