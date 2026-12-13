@@ -3,43 +3,18 @@ import argparse
 import csv
 import subprocess
 import re
-import shutil
 import json
 import pickle
-import resource
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import perf_counter
 from uuid import uuid4
 
-from stream_canonical_kmers import stream_canonical_kmer_batches
-from minimizer import process_syncmers
+from bin_syncmers import bin_bam, retain_bins
+from pipeline_workers import peak_rss_mib
 from process_cqf import process_cqf_bins
-
-
-def reverse_complement(bits: int, k: int) -> int:
-    reverse = 0
-    for _ in range(k):
-        reverse = (reverse << 2) | ((bits & 3) ^ 3)
-        bits >>= 2
-    return reverse
-
-
-def adapt_syncmer_batches(syncmer_batches, k, metrics=None):
-    for batch, metadata in syncmer_batches:
-        if metrics is not None:
-            metrics['selected_syncmers'] += len(batch)
-        records = []
-        for bits, (read_id, position, is_reversed) in zip(batch, metadata, strict=True):
-            forward_bits = reverse_complement(bits, k) if is_reversed else bits
-            records.append((read_id, position, forward_bits))
-        yield records
-
-
-def peak_rss_mib():
-    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
-    return rss / (1024 ** 2 if sys.platform == 'darwin' else 1024)
 
 
 def main():
@@ -60,7 +35,14 @@ def main():
     parser.add_argument('--m', type=int, default=9)
     parser.add_argument('--q', type=int, default=20)
     parser.add_argument('--prefix-bits', type=int, default=6)
-    parser.add_argument('--batch-size', type=int, default=100_000)
+    parser.add_argument('--batch-size', type=int, default=100_000,
+                        help='syncmer batch size used by the independent BAM validator')
+    parser.add_argument('--read-batch-size', type=int, default=25_000,
+                        help='maximum whole alignments in one binning task')
+    parser.add_argument('--bin-workers', type=int, default=1)
+    parser.add_argument('--cqf-workers', type=int, default=1)
+    parser.add_argument('--scratch-dir', type=Path,
+                        help='existing directory for temporary bin shards (default: run directory)')
     parser.add_argument('--min-mapq', type=int, default=0)
     parser.add_argument('--skip-duplicates', action='store_true')
     args = parser.parse_args()
@@ -69,6 +51,10 @@ def main():
     if not (1 <= args.prefix_bits <= 2 * args.m and 1 <= args.q < 64
             and args.batch_size > 0 and 0 <= args.min_mapq <= 255):
         parser.error('Invalid prefix-bits, q, batch-size or min-mapq')
+    if min(args.read_batch_size, args.bin_workers, args.cqf_workers) < 1:
+        parser.error('read-batch-size and worker counts must be positive')
+    if args.scratch_dir is not None and not args.scratch_dir.is_dir():
+        parser.error(f'Scratch directory not found: {args.scratch_dir}')
     if args.samples_csv:
         run_samples(args, parser)
         return
@@ -85,34 +71,39 @@ def main():
         'k': args.k, 's': args.s, 'm': args.m, 'q': args.q,
         'prefix_bits': args.prefix_bits, 'max_gap': 0,
         'batch_size': args.batch_size, 'min_mapq': args.min_mapq,
+        'read_batch_size': args.read_batch_size, 'bin_workers': args.bin_workers,
+        'cqf_workers': args.cqf_workers, 'peak_binning_process_rss_mib': 0.0,
         'skip_duplicates': args.skip_duplicates,
         'require_contiguous_mapping': True, 'selected_syncmers': 0,
     }
     start = perf_counter()
     print(f'Run directory: {run_dir}', flush=True)
     try:
-        stage = perf_counter()
-        stream = stream_canonical_kmer_batches(
-            bam_paths=[args.bam], k=args.k, s=args.s,
-            batch_size=args.batch_size, min_mapq=args.min_mapq,
-            skip_duplicates=args.skip_duplicates, require_contiguous_mapping=True)
-        try:
-            bins = process_syncmers(adapt_syncmer_batches(stream, args.k, metrics),
-                k=args.k, m=args.m, max_gap=0, prefix_bits=args.prefix_bits,
-                bin_files=True, output_dir=bin_dir)
-        finally:
-            stream.close()
-        metrics['preprocessing_and_binning_seconds'] = perf_counter() - stage
-        metrics['peak_rss_after_binning_mib'] = peak_rss_mib()
-        metrics['nonempty_bins'] = len(bins)
-        metrics['bin_bytes'] = sum(p.stat().st_size for p in bins.values())
-        stage = perf_counter()
-        counts = process_cqf_bins(bin_dir=bin_dir, k=args.k, q=args.q, metrics=metrics, integer_keys=True, cqf_dir=run_dir / "cqf") if bins else {}
-        if not bins:
-            metrics.update(total_supermers=0, total_fragments=0, distinct_fragments=0, largest_bin=0, max_cqf_load=0.0, cqf_bytes=0, cqf_files=0, cqf_save_seconds=0.0)
+        with TemporaryDirectory(prefix='bin-shards-', dir=args.scratch_dir or run_dir) as scratch:
+            stage = perf_counter()
+            shards = bin_bam(
+                args.bam, Path(scratch), k=args.k, s=args.s, m=args.m,
+                prefix_bits=args.prefix_bits, min_mapq=args.min_mapq,
+                skip_duplicates=args.skip_duplicates, workers=args.bin_workers,
+                read_batch_size=args.read_batch_size, metrics=metrics,
+            )
+            metrics['preprocessing_and_binning_seconds'] = perf_counter() - stage
+            metrics['peak_rss_after_binning_mib'] = peak_rss_mib()
+            metrics['nonempty_bins'] = len(shards)
+            metrics['bin_bytes'] = sum(path.stat().st_size for paths in shards.values() for path in paths)
+
+            stage = perf_counter()
+            counts = process_cqf_bins(
+                bin_shards=shards, k=args.k, q=args.q, metrics=metrics,
+                integer_keys=True, cqf_dir=run_dir / 'cqf', workers=args.cqf_workers,
+            )
+            metrics['cqf_seconds'] = perf_counter() - stage
+            metrics['peak_rss_after_cqf_mib'] = peak_rss_mib()
+            if args.keep_bins:
+                stage = perf_counter()
+                retain_bins(shards, bin_dir)
+                metrics['bin_retention_seconds'] = perf_counter() - stage
         metrics['supermer_reduction_pct'] = 100 * (1 - metrics['total_supermers'] / metrics['selected_syncmers']) if metrics['selected_syncmers'] else 0.0
-        metrics['cqf_seconds'] = perf_counter() - stage
-        metrics['peak_rss_after_cqf_mib'] = peak_rss_mib()
         metrics['distinct_kmers'] = len(counts)
         metrics['recovered_occurrences'] = sum(counts.values())
         if metrics['recovered_occurrences'] != metrics['selected_syncmers']:
@@ -124,8 +115,6 @@ def main():
             pickle.dump(integer_counts, f, protocol=pickle.HIGHEST_PROTOCOL)
         metrics['serialization_seconds'] = perf_counter() - stage
         metrics['output_bytes'] = output_path.stat().st_size
-        if not args.keep_bins:
-            shutil.rmtree(bin_dir)
         metrics['bins_retained'] = args.keep_bins
         metrics['status'] = 'success'
         print(f'Final counts saved: {output_path}', flush=True)
@@ -136,6 +125,7 @@ def main():
     finally:
         metrics['total_seconds'] = perf_counter() - start
         metrics['peak_rss_mib'] = peak_rss_mib()
+        metrics['peak_rss_scope'] = 'parent process only; stage process peaks are not aggregate job RSS'
         with (run_dir / 'metrics.json').open('x') as f:
             json.dump(metrics, f, indent=2)
         print(json.dumps(metrics, indent=2), flush=True)
@@ -180,7 +170,10 @@ def run_samples(args, parser):
     for sid, bam in samples:
         cmd = [sys.executable, '-u', str(Path(__file__).resolve()), '--bam', str(bam),
                '--sample-id', sid, '--output-dir', str(root / sid)]
-        for name in ('k', 's', 'm', 'q', 'prefix_bits', 'batch_size', 'min_mapq'):
+        for name in ('k', 's', 'm', 'q', 'prefix_bits', 'batch_size', 'min_mapq',
+                     'read_batch_size', 'bin_workers', 'cqf_workers', 'scratch_dir'):
+            if getattr(args, name) is None:
+                continue
             cmd.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])
         if args.skip_duplicates:
             cmd.append('--skip-duplicates')

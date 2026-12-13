@@ -198,6 +198,17 @@ def iter_closed_syncmers(
     reference_positions: Sequence[int | None] | None = None,
 ) -> Iterator[Tuple[int, int, bool]]:
     """Yield the read offset, closed syncmer encoding, and reverse-complement flag."""
+    for position, forward, reverse in iter_closed_syncmer_bits(seq, k, s, reference_positions):
+        yield position, min(forward, reverse), reverse < forward
+
+
+def iter_closed_syncmer_bits(
+    seq: str,
+    k: int,
+    s: int,
+    reference_positions: Sequence[int | None] | None = None,
+) -> Iterator[tuple[int, int, int]]:
+    """Yield read offsets and both encodings of selected closed syncmers."""
     if not 1 <= s <= k:
         raise ValueError("Require 1 <= s <= k")
 
@@ -245,7 +256,21 @@ def iter_closed_syncmers(
         ):
             continue
 
-        yield left, min(k_forward, k_reverse), k_reverse < k_forward
+        yield left, k_forward, k_reverse
+
+
+def iter_eligible_alignments(bam, k, min_mapq, skip_duplicates):
+    """Yield primary mapped alignments and uppercase sequences of length >= k."""
+    for read in bam.fetch(until_eof=True):
+        if read.is_unmapped or read.is_secondary or read.is_supplementary:
+            continue
+        if skip_duplicates and read.is_duplicate:
+            continue
+        if read.mapping_quality < min_mapq:
+            continue
+        seq = read.query_sequence
+        if seq is not None and len(seq) >= k:
+            yield read, seq.upper()
 
 
 def stream_canonical_kmer_batches(
@@ -317,21 +342,7 @@ def stream_canonical_kmer_batches(
         print(f"Processing: {bam_path}", flush=True)
 
         with pysam.AlignmentFile(bam_path, "rb") as bam:
-            for read in bam.fetch(until_eof=True):
-                if read.is_unmapped:
-                    continue
-                if read.is_secondary or read.is_supplementary:
-                    continue
-                if skip_duplicates and read.is_duplicate:
-                    continue
-                if read.mapping_quality < min_mapq:
-                    continue
-
-                seq = read.query_sequence
-                if seq is None or len(seq) < k:
-                    continue
-
-                seq = seq.upper()
+            for read, seq in iter_eligible_alignments(bam, k, min_mapq, skip_duplicates):
                 accepted_reads += 1
 
                 reference_positions = None

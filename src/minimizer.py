@@ -129,10 +129,10 @@ def stream_supermers(batches, k=21, m=9, max_gap=0):
         yield format(bits, f"0{2 * length}b")
 
 
-def write_bin_files(supermers, output_dir, m=9, prefix_bits=6):
-    """Write (bits, length, minimizer) records to minimizer-based bins."""
+def write_bin_files(supermers, output_dir, m=9, prefix_bits=6, *, append=False):
+    """Write super-mers to bins. Append only in a worker-owned directory."""
     output_dir = Path(output_dir)
-    output_dir.mkdir(parents=True, exist_ok=False)
+    output_dir.mkdir(parents=True, exist_ok=append)
     paths = {}
     handles = {}
     with ExitStack() as stack:
@@ -141,7 +141,7 @@ def write_bin_files(supermers, output_dir, m=9, prefix_bits=6):
             if bin_id not in handles:
                 path = output_dir / f"bin_{bin_id:03d}.txt"
                 paths[bin_id] = path
-                handles[bin_id] = stack.enter_context(path.open("x", encoding="ascii"))
+                handles[bin_id] = stack.enter_context(path.open("a" if append else "x", encoding="ascii"))
             handles[bin_id].write(format(bits, f"0{2 * length}b") + "\n")
     return dict(sorted(paths.items()))
 

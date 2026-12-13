@@ -82,7 +82,10 @@ For the cohort labels format used in this project, the sample identifier column 
 | `--m` | 9 | Minimizer length |
 | `--q` | 20 | CQF quotient width |
 | `--prefix-bits` | 6 | Number of partitioning bits, producing 64 possible bins |
-| `--batch-size` | 100000 | Streaming batch size |
+| `--batch-size` | 100000 | Syncmer batch size used by the independent BAM validator |
+| `--read-batch-size` | 25000 | Whole alignments per binning task |
+| `--bin-workers`, `--cqf-workers` | 1 each | Worker limits for the two successive stages |
+| `--scratch-dir` | Run directory | Existing directory for temporary worker bin shards |
 | `--min-mapq` | 0 | Minimum mapping quality |
 | `--skip-duplicates` | Disabled | Optionally exclude duplicate reads |
 
@@ -92,7 +95,29 @@ Additional options are available through:
 python src/main.py --help
 ```
 
-Use `--no-keep-bins` to remove intermediate bin files after successful processing.
+For example, run four binning workers and four CQF workers in successive
+stages. The example uses node-local scratch when the scheduler provides it:
+
+```bash
+python src/main.py \
+    --bam data/test_1M.bam \
+    --output-dir results/combined_parallel_test_1M \
+    --bin-workers 4 --cqf-workers 4 \
+    --scratch-dir "${SLURM_TMPDIR:-${TMPDIR:-/tmp}}" \
+    --no-keep-bins
+```
+
+Each binning worker owns its shard files and receives whole alignments.
+CQF workers consume all shards for a logical bin, starting with the largest
+bins. The parent merges counts as workers finish. Parallel modes can change
+bin line order and pickle key order. Per-k-mer counts are equivalent.
+
+Use `--no-keep-bins` to discard temporary shards after counting. With the
+default `--keep-bins`, shards are consolidated into the usual
+`bins/bin_*.txt` files for the analysis scripts. CQF snapshots are retained
+in either mode. Reserve scratch space for the bin text and use the scheduler
+to measure aggregate job memory. `peak_rss_mib` measures the parent, and
+the stage process peaks are per-process measurements.
 
 Use a new output directory for each experiment to avoid overwriting existing results.
 

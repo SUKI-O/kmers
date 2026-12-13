@@ -4,95 +4,96 @@ from pathlib import Path
 from collections import Counter
 from time import perf_counter
 
+from pipeline_workers import peak_rss_mib, run_tasks
 from supermer_cqf import SupermerCQF, split_supermer
 
 
-def process_cqf_bins(bin_dir, k=21, q=20, *, metrics=None, integer_keys=False, cqf_dir=None):
+def _count_bin(task):
+    name, shards, k, q, integer_keys, cqf_dir = task
+    cqf = SupermerCQF(k=k, q=q)
+    supermers = fragments = expected = 0
+    for path in shards:
+        with path.open() as source:
+            for line in source:
+                supermer = line.strip()
+                supermers += 1
+                expected += len(supermer) // 2 - k + 1
+                for fragment in split_supermer(supermer, k=k):
+                    cqf.insert(fragment)
+                    fragments += 1
 
-    global_counts = Counter()
-    total_supermers = 0
-    total_fragments = 0
-    total_distinct_fragments = 0
-    expected_kmers = 0
-    largest_bin = 0
-    max_cqf_load = 0.0
+    counts = cqf.kmer_counts()
+    if sum(counts.values()) != expected:
+        raise ValueError(f"Count mismatch in {name}")
+    if integer_keys:
+        counts = {int(bits, 2): count for bits, count in counts.items()}
 
-    cqf_bytes = 0
-    cqf_files = 0
-    cqf_save_seconds = 0.0
-    start = perf_counter()
-
-    bin_paths = sorted(Path(bin_dir).glob("bin_*.txt"))
-
-    if not bin_paths:
-        raise FileNotFoundError(f"No bins found in {bin_dir}")
-
+    saved_bytes = saved_files = 0
+    save_seconds = 0.0
     if cqf_dir is not None:
+        start = perf_counter()
+        path = cqf_dir / f"cqf_{name.removeprefix('bin_')}.pkl.gz"
+        with gzip.open(path, "xb", compresslevel=1) as output:
+            pickle.dump(cqf, output, protocol=pickle.HIGHEST_PROTOCOL)
+        saved_bytes = path.stat().st_size
+        saved_files = 1
+        save_seconds = perf_counter() - start
+
+    load = cqf.size / cqf.capacity
+    print(
+        f"{name}.txt | Super-mers: {supermers:,} | Distinct fragments: {cqf.size:,} | "
+        f"Load: {load:.2%} | Validation: PASS",
+        flush=True,
+    )
+    return counts, supermers, fragments, cqf.size, expected, load, saved_bytes, saved_files, save_seconds, peak_rss_mib()
+
+
+def process_cqf_bins(bin_dir=None, k=21, q=20, *, metrics=None, integer_keys=False,
+                     cqf_dir=None, workers=1, bin_shards=None):
+    """Count either ordinary bin files or grouped shards of logical bins."""
+    if (bin_dir is None) == (bin_shards is None):
+        raise ValueError("Provide exactly one of bin_dir or bin_shards")
+    if bin_shards is None:
+        bins = [(p.stem, [p]) for p in sorted(Path(bin_dir).glob("bin_*.txt"))]
+        if not bins:
+            raise FileNotFoundError(f"No bins found in {bin_dir}")
+    else:
+        bins = [(f"bin_{bin_id:03d}", paths) for bin_id, paths in bin_shards.items()]
+
+    if cqf_dir is not None and bins:
         cqf_dir = Path(cqf_dir)
         cqf_dir.mkdir(parents=True, exist_ok=False)
 
-    for bin_path in bin_paths:
+    global_counts = Counter()
+    total_supermers = total_fragments = total_distinct_fragments = expected_kmers = 0
+    largest_bin = cqf_bytes = cqf_files = 0
+    max_cqf_load = cqf_save_seconds = peak_process_rss = 0.0
+    start = perf_counter()
 
-        cqf = SupermerCQF(k=k, q=q)
-
-        bin_supermers = 0
-        bin_expected = 0
-
-        with open(bin_path) as f:
-            for line in f:
-
-                supermer = line.strip()
-
-                bin_supermers += 1
-                bin_expected += len(supermer) // 2 - k + 1
-
-                for fragment in split_supermer(supermer, k=k):
-                    cqf.insert(fragment)
-                    total_fragments += 1
-
-        bin_counts = cqf.kmer_counts()
-        bin_recovered = sum(bin_counts.values())
-
-        assert bin_expected == bin_recovered, (
-            f"Count mismatch in {bin_path.name}"
-        )
-
-        if integer_keys:
-            global_counts.update({int(bits, 2): count for bits, count in bin_counts.items()})
-        else:
-            global_counts.update(bin_counts)
-        largest_bin = max(largest_bin, bin_supermers)
-        max_cqf_load = max(max_cqf_load, cqf.size / cqf.capacity)
-
-        total_supermers += bin_supermers
-        total_distinct_fragments += cqf.size
-        expected_kmers += bin_expected
-
-        print(
-            f"{bin_path.name} | "
-            f"Super-mers: {bin_supermers:,} | "
-            f"Distinct fragments: {cqf.size:,} | "
-            f"Load: {cqf.size / cqf.capacity:.2%} | "
-            f"Validation: PASS",
-            flush=True
-        )
-
-        if cqf_dir is not None:
-            save_start = perf_counter()
-            path = cqf_dir / (bin_path.stem.replace("bin_", "cqf_", 1) + ".pkl.gz")
-            with gzip.open(path, "xb", compresslevel=1) as f:
-                pickle.dump(cqf, f, protocol=pickle.HIGHEST_PROTOCOL)
-            cqf_bytes += path.stat().st_size
-            cqf_files += 1
-            cqf_save_seconds += perf_counter() - save_start
-
-        del cqf
-        del bin_counts
+    # Submit expensive bins first, then let the next free worker take a bin.
+    bins.sort(key=lambda item: -sum(path.stat().st_size for path in item[1]))
+    tasks = ((name, paths, k, q, integer_keys, cqf_dir) for name, paths in bins)
+    for result in run_tasks(_count_bin, tasks, workers):
+        (counts, supermers, fragments, distinct, expected, load,
+         saved_bytes, saved_files, save_seconds, rss) = result
+        global_counts.update(counts)
+        total_supermers += supermers
+        total_fragments += fragments
+        total_distinct_fragments += distinct
+        expected_kmers += expected
+        largest_bin = max(largest_bin, supermers)
+        max_cqf_load = max(max_cqf_load, load)
+        cqf_bytes += saved_bytes
+        cqf_files += saved_files
+        cqf_save_seconds += save_seconds
+        peak_process_rss = max(peak_process_rss, rss)
 
     recovered_kmers = sum(global_counts.values())
+    if expected_kmers != recovered_kmers:
+        raise ValueError("Global CQF occurrence-count mismatch")
 
     print("\nFinal CQF metrics:")
-    print(f"Bins processed: {len(bin_paths)}")
+    print(f"Bins processed: {len(bins)}")
     print(f"Total super-mers: {total_supermers:,}")
     print(f"Total fragments: {total_fragments:,}")
     print(f"Distinct fragments across bins: {total_distinct_fragments:,}")
@@ -100,23 +101,15 @@ def process_cqf_bins(bin_dir, k=21, q=20, *, metrics=None, integer_keys=False, c
     print(f"Expected k-mers: {expected_kmers:,}")
     print(f"Recovered k-mers: {recovered_kmers:,}")
     print(f"Runtime: {perf_counter() - start:.2f} seconds")
-
-    assert expected_kmers == recovered_kmers
-
     print("Global occurrence-count validation: PASS")
 
     if metrics is not None:
         metrics.update(total_supermers=total_supermers, total_fragments=total_fragments,
                        distinct_fragments=total_distinct_fragments, largest_bin=largest_bin,
-                       max_cqf_load=max_cqf_load, cqf_bytes=cqf_bytes,
-                       cqf_files=cqf_files, cqf_save_seconds=cqf_save_seconds)
+                       max_cqf_load=max_cqf_load, cqf_bytes=cqf_bytes, cqf_files=cqf_files,
+                       cqf_save_seconds=cqf_save_seconds, peak_cqf_process_rss_mib=peak_process_rss)
     return global_counts
 
 
 if __name__ == "__main__":
-
-    counts = process_cqf_bins(
-        bin_dir="results/combined_bins_splitmix64",
-        k=21,
-        q=20
-    )
+    process_cqf_bins(bin_dir="results/combined_bins_splitmix64", k=21, q=20)
