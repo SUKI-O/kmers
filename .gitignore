@@ -5,6 +5,7 @@ __pycache__/
 *.npz
 *.parquet
 .DS_Store
+*.pkl
 
 # C extensions
 *.so
