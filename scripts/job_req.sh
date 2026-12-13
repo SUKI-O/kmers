@@ -1,9 +1,9 @@
 #!/bin/bash
-#SBATCH --job-name=kmer_counts_WGS 
-#SBATCH --output=kmer_counts_WGS_%j.log
-#SBATCH --error=kmer_counts_WGS_%j.err
+#SBATCH --job-name=kmer_test_naive 
+#SBATCH --output=kmer_ctest_naive_%j.log
+#SBATCH --error=kmer_test_naive_%j.err
 #SBATCH --time=48:00:00
-#SBATCH --cpus-per-task=96
+#SBATCH --cpus-per-task=8
 #SBATCH --mem=128G
 
 # Optional: load modules if your cluster uses them
@@ -20,7 +20,8 @@ source ~/miniconda3/etc/profile.d/conda.sh
 # Activate the environment (change the name of env if necessary)
 conda activate kmer
 # Execute the Python script (add argument as necessary)
-python ../src/process_bams_to_kmer.py 
+bash test_naive.sh
+# python ../src/process_bams_to_kmer.py 
 # python get_bam_stats.py '../bams/' '../data/'
 # python kmer_analysis_CRS.py
 
