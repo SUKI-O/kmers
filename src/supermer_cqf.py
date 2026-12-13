@@ -2,10 +2,7 @@
 from array import array
 from collections import Counter
 
-<<<<<<< Updated upstream
-=======
 _COMPLEMENT = str.maketrans("01", "10")
->>>>>>> Stashed changes
 
 def split_supermer(bits, k):
     # Split into <=31-base fragments, preserving every k-mer window.
@@ -17,14 +14,8 @@ def split_supermer(bits, k):
 
 
 def canonical(bits):
-<<<<<<< Updated upstream
-    pairs = [bits[i:i+2] for i in range(0, len(bits), 2)]
-    reverse_complement = ''.join(reversed(pairs)).translate(str.maketrans('01', '10'))
-    return min(bits, reverse_complement)
-=======
     pairs = (bits[i:i + 2] for i in range(len(bits) - 2, -1, -2))
     return min(bits, "".join(pairs).translate(_COMPLEMENT))
->>>>>>> Stashed changes
 
 
 class SupermerCQF:
@@ -140,11 +131,5 @@ class SupermerCQF:
         width = 2 * self.k
         for bits, count in self.items():
             for start in range(0, len(bits) - width + 1, 2):
-<<<<<<< Updated upstream
                 result[canonical(bits[start:start + width])] += count
         return result
-=======
-                kmer = bits[start:start + width]
-                result[canonical(kmer)] += count
-        return result
->>>>>>> Stashed changes
