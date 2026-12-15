@@ -6,7 +6,11 @@ __pycache__/
 *.parquet
 .DS_Store
 *.pkl
+*.pkl.gz
 
+# log files
+*.err
+*.log
 # C extensions
 *.so
 
