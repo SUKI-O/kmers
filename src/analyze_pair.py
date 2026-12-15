@@ -139,9 +139,9 @@ def main():
     parser.add_argument('--partitions', type=int, default=64)
     parser.add_argument('--memory-limit', default='4GB')
     parser.add_argument('--threads', type=int, default=4)
-    parser.add_argument('--literal-notebook', action='store_true')
+    parser.add_argument('--min-count', type=int, default=1)
     args = parser.parse_args()
-    if not 1 <= args.s <= args.k <= 32 or min(args.batch_size, args.partitions, args.threads) < 1:
+    if not 1 <= args.s <= args.k <= 32 or min(args.batch_size, args.partitions, args.threads, args.min_count) < 1:
         parser.error('Require 1 <= s <= k <= 32 and positive batch size, partitions and threads')
     validate_labels(args.labels)
     paths = {g: (getattr(args, g + '_bam') or args.bam_dir / (sample + args.suffix)).resolve()
@@ -186,7 +186,7 @@ def main():
             print(f'{pq.ParquetFile(dest).metadata.num_rows:,} distinct keys')
     manifest['status'] = 'matrices_ready'
     manifest_path.write_text(json.dumps(manifest, indent=2))
-    generate_tables(out, args.literal_notebook)
+    generate_tables(out, min_count=args.min_count, workers=min(2, args.threads))
     print(out / 'comparison.csv')
 
 
