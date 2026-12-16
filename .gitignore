@@ -3,10 +3,7 @@ __pycache__/
 *.py[codz]
 *$py.class
 *.npz
-*.parquet
 .DS_Store
-*.pkl
-*.pkl.gz
 
 # log files
 *.err

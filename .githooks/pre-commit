@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly MAX_FILE_SIZE=$((1 * 1024 * 1024))
+readonly MAX_FILE_SIZE_LABEL="1 MiB"
+failed=0
+shopt -s nocasematch
+
+while IFS= read -r -d '' path; do
+    case "${path}" in
+        *.parquet|*.pkl)
+            blob_oid=$(git rev-parse --verify ":${path}")
+            blob_size=$(git cat-file -s "${blob_oid}")
+            if ((blob_size > MAX_FILE_SIZE)); then
+                printf 'ERROR: staged file exceeds %s: %s (%s bytes)\n' \
+                    "${MAX_FILE_SIZE_LABEL}" "${path}" "${blob_size}" >&2
+                failed=1
+            fi
+            ;;
+    esac
+done < <(git diff --cached --name-only --diff-filter=ACMR -z)
+
+if ((failed)); then
+    cat >&2 <<'EOF'
+
+Large Parquet and pickle files are not allowed in Git history.
+Remove the file from the staged changes, reduce its size, or use an approved
+large-file storage mechanism.
+EOF
+    exit 1
+fi
