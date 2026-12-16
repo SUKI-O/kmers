@@ -6,7 +6,9 @@
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=128G
 
-set -euo pipefail
+# Conda and some cluster /etc/bashrc files read optional unset variables, so
+# nounset (`set -u`) is intentionally not enabled here.
+set -eo pipefail
 
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 KMER_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"

@@ -502,6 +502,7 @@ def build_candidate_table(args: argparse.Namespace) -> dict[str, object]:
         temporary_summary.replace(summary_path)
     finally:
         temporary_summary.unlink(missing_ok=True)
+    # save summary as analysis_summary.json
 
     print(f"Candidate k-mers: {summary['candidate_rows_written']:,}", flush=True)
     print(f"Candidate table:  {output_path}", flush=True)
