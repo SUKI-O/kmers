@@ -240,3 +240,8 @@ __MACOSX/
 ._*
 
 *.pkl.gz
+
+*_index.pkl
+
+*cqf*
+
