@@ -4,6 +4,8 @@ __pycache__/
 *$py.class
 *.npz
 .DS_Store
+*.pkl.gz
+
 
 # log files
 *.err
