@@ -238,3 +238,5 @@ __marimo__/
 # macOS metadata
 __MACOSX/
 ._*
+
+*.pkl.gz
