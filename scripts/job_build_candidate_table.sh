@@ -10,24 +10,22 @@
 # nounset (`set -u`) is intentionally not enabled here.
 set -eo pipefail
 
-SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-KMER_ROOT="$(cd -- "${SCRIPT_DIR}/.." && pwd)"
-PROJECT_ROOT="$(cd -- "${KMER_ROOT}/.." && pwd)"
+# Optional: load modules if your cluster uses them
+# module load python
 
 # Activate your conda environment
 source ~/.bashrc
 
+# Load necessary modules if needed
+# module load python/3.x
+# module load samtools
+
 source ~/miniconda3/etc/profile.d/conda.sh
 # Activate the environment (change the name of env if necessary)
 conda activate kmer
-
-# PYTHON_BIN="${PYTHON_BIN:-python}"
-# export OMP_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-# export MKL_NUM_THREADS="${SLURM_CPUS_PER_TASK:-1}"
-
-"${PYTHON_BIN}" "${SCRIPT_DIR}/analysis/build_candidate_table.py" \
-    --csr-root "${KMER_ROOT}/results/CSR_batched" \
-    --labels "${PROJECT_ROOT}/data/20261026.labels.csv" \
-    --bam-stats "${PROJECT_ROOT}/data/bam_stats.csv" \
-    --output "${KMER_ROOT}/results/CSR_batched/analysis_distribution_patterns/candidate_kmers.parquet" \
-    "$@"
+# Execute the Python script (add argument as necessary
+python  "./analysis/build_candidate_table.py" \
+    --csr-root "../results/CSR_batched" \
+    --labels "../data/20261026.labels.csv" \
+    --bam-stats "../data/bam_stats.csv" \
+    --output "../results/CSR_batched/analysis_distribution_patterns/candidate_kmers.parquet" 
