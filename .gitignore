@@ -245,3 +245,7 @@ __MACOSX/
 
 *cqf*
 
+
+*.parquet
+*.pkl
+*.pkl.gz
