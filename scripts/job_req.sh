@@ -1,8 +1,8 @@
 #!/bin/bash
-#SBATCH --job-name=kmer_comb_parallel 
-#SBATCH --output=kmer_comb_parallel_%j.log
-#SBATCH --error=kmer_comb_parallel_%j.err
-#SBATCH --time=48:00:00
+#SBATCH --job-name=kmer_WGS 
+#SBATCH --output=kmer_WGS_%j.log
+#SBATCH --error=kmer_WGS_%j.err
+#SBATCH --time=72:00:00
 #SBATCH --cpus-per-task=32
 #SBATCH --mem=128G
 
@@ -21,16 +21,9 @@ source ~/miniconda3/etc/profile.d/conda.sh
 conda activate kmer
 # Execute the Python script (add argument as necessary)
 python ../src/main.py \
-  --bam ../../bams/S0515.530.hg38.RG.bam \
-  --output-dir ../results/comb_ \
+  --bam ./groups/ludwigcenterprojects1/HiDepthWGS/INDIA_2077_PLS1/demultiplexed_results/INDIA_2077_PLS1.C1.markDupRem.bam \
+  --output-dir ../results/WGS_INDIA_2077_PLS1 \
   --bin-workers 32 \
   --cqf-workers 32 \
   --scratch-dir "${SLURM_TMPDIR:-${TMPDIR:-/tmp}}" \
   --no-keep-bins
-# python ../src/process_bams_to_kmer.py 
-# python get_bam_stats.py '../bams/' '../data/'
-# python kmer_analysis_CRS.py
-
-# Example:
-# (from your terminal)
-# sbatch job_req.sh 

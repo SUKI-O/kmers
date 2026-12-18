@@ -4,12 +4,13 @@ from pathlib import Path
 from collections import Counter
 from time import perf_counter
 
-from pipeline_workers import peak_rss_mib, run_tasks
+from pipeline_workers import format_duration, peak_rss_mib, progress_summary, run_tasks
 from supermer_cqf import SupermerCQF, split_supermer
 
 
 def _count_bin(task):
     name, shards, k, q, integer_keys, cqf_dir = task
+    source_bytes = sum(path.stat().st_size for path in shards)
     cqf = SupermerCQF(k=k, q=q)
     supermers = fragments = expected = 0
     for path in shards:
@@ -45,7 +46,8 @@ def _count_bin(task):
         f"Load: {load:.2%} | Validation: PASS",
         flush=True,
     )
-    return counts, supermers, fragments, cqf.size, expected, load, saved_bytes, saved_files, save_seconds, peak_rss_mib()
+    return (counts, supermers, fragments, cqf.size, expected, load, saved_bytes,
+            saved_files, save_seconds, peak_rss_mib(), source_bytes)
 
 
 def process_cqf_bins(bin_dir=None, k=21, q=20, *, metrics=None, integer_keys=False,
@@ -72,10 +74,13 @@ def process_cqf_bins(bin_dir=None, k=21, q=20, *, metrics=None, integer_keys=Fal
 
     # Submit expensive bins first, then let the next free worker take a bin.
     bins.sort(key=lambda item: -sum(path.stat().st_size for path in item[1]))
+    total_source_bytes = sum(path.stat().st_size for _, paths in bins for path in paths)
+    completed_source_bytes = 0
+    completed_bins = 0
     tasks = ((name, paths, k, q, integer_keys, cqf_dir) for name, paths in bins)
     for result in run_tasks(_count_bin, tasks, workers):
         (counts, supermers, fragments, distinct, expected, load,
-         saved_bytes, saved_files, save_seconds, rss) = result
+         saved_bytes, saved_files, save_seconds, rss, source_bytes) = result
         global_counts.update(counts)
         total_supermers += supermers
         total_fragments += fragments
@@ -87,6 +92,13 @@ def process_cqf_bins(bin_dir=None, k=21, q=20, *, metrics=None, integer_keys=Fal
         cqf_files += saved_files
         cqf_save_seconds += save_seconds
         peak_process_rss = max(peak_process_rss, rss)
+        completed_bins += 1
+        completed_source_bytes += source_bytes
+        print(
+            f"CQF progress: {completed_bins}/{len(bins)} bins | "
+            f"{progress_summary(completed_source_bytes, total_source_bytes, perf_counter() - start)}",
+            flush=True,
+        )
 
     recovered_kmers = sum(global_counts.values())
     if expected_kmers != recovered_kmers:
@@ -100,7 +112,7 @@ def process_cqf_bins(bin_dir=None, k=21, q=20, *, metrics=None, integer_keys=Fal
     print(f"Distinct canonical k-mers: {len(global_counts):,}")
     print(f"Expected k-mers: {expected_kmers:,}")
     print(f"Recovered k-mers: {recovered_kmers:,}")
-    print(f"Runtime: {perf_counter() - start:.2f} seconds")
+    print(f"Runtime: {format_duration(perf_counter() - start)}")
     print("Global occurrence-count validation: PASS")
 
     if metrics is not None:
