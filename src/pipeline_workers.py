@@ -1,6 +1,7 @@
 """Bounded process scheduling for the counting pipeline."""
 
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
+from multiprocessing import get_context
 import resource
 import sys
 
@@ -34,7 +35,8 @@ def peak_rss_mib():
     return rss / (1024 ** 2 if sys.platform == "darwin" else 1024)
 
 
-def run_tasks(function, tasks, workers, *, max_tasks_per_worker=None, label="worker"):
+def run_tasks(function, tasks, workers, *, max_tasks_per_worker=None, label="worker",
+              process_start_method=None):
     """Yield results from a bounded pool, optionally recycling its processes.
 
     Recycling is performed by closing and recreating the entire executor after
@@ -51,6 +53,9 @@ def run_tasks(function, tasks, workers, *, max_tasks_per_worker=None, label="wor
         return
 
     tasks = iter(tasks)
+    process_context = (
+        get_context(process_start_method) if process_start_method is not None else None
+    )
     sentinel = object()
     generation = 0
     while True:
@@ -61,7 +66,9 @@ def run_tasks(function, tasks, workers, *, max_tasks_per_worker=None, label="wor
             workers * max_tasks_per_worker
             if max_tasks_per_worker is not None else None
         )
-        with ProcessPoolExecutor(max_workers=workers) as pool:
+        with ProcessPoolExecutor(
+            max_workers=workers, mp_context=process_context
+        ) as pool:
             pending = set()
 
             def submit_next():

@@ -3,6 +3,11 @@ from collections.abc import Iterable, Iterator
 from contextlib import ExitStack
 from pathlib import Path
 from itertools import chain
+from shutil import copyfileobj
+from struct import Struct
+
+_PACKED_BIN_MAGIC = b"SMB1"
+_PACKED_LENGTH = Struct(">I")
 
 def splitmix64(value: int) -> int:
     """Deterministic 64-bit hash for minimizer partitioning."""
@@ -129,8 +134,15 @@ def stream_supermers(batches, k=21, m=9, max_gap=0):
         yield format(bits, f"0{2 * length}b")
 
 
+def _open_packed_bin(stack, path, append):
+    handle = stack.enter_context(path.open("a+b" if append else "x+b"))
+    if handle.tell() == 0:
+        handle.write(_PACKED_BIN_MAGIC)
+    return handle
+
+
 def write_bin_files(supermers, output_dir, m=9, prefix_bits=6, *, append=False):
-    """Write super-mers to bins. Append only in a worker-owned directory."""
+    """Write length-prefixed, two-bit packed super-mers to binary bins."""
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=append)
     paths = {}
@@ -139,11 +151,47 @@ def write_bin_files(supermers, output_dir, m=9, prefix_bits=6, *, append=False):
         for bits, length, minimizer in supermers:
             bin_id = allocate_bin(minimizer, m, prefix_bits)
             if bin_id not in handles:
-                path = output_dir / f"bin_{bin_id:03d}.txt"
+                path = output_dir / f"bin_{bin_id:03d}.bin"
                 paths[bin_id] = path
-                handles[bin_id] = stack.enter_context(path.open("a" if append else "x", encoding="ascii"))
-            handles[bin_id].write(format(bits, f"0{2 * length}b") + "\n")
+                handles[bin_id] = _open_packed_bin(stack, path, append)
+            byte_width = (2 * length + 7) // 8
+            handles[bin_id].write(_PACKED_LENGTH.pack(length))
+            handles[bin_id].write(bits.to_bytes(byte_width, "big"))
     return dict(sorted(paths.items()))
+
+
+def iter_packed_supermers(path):
+    """Yield ``(encoded_bases, base_count)`` records from a packed bin."""
+    path = Path(path)
+    with path.open("rb") as source:
+        if source.read(len(_PACKED_BIN_MAGIC)) != _PACKED_BIN_MAGIC:
+            raise ValueError(f"Invalid packed super-mer bin header: {path}")
+        while header := source.read(_PACKED_LENGTH.size):
+            if len(header) != _PACKED_LENGTH.size:
+                raise ValueError(f"Truncated packed record length: {path}")
+            length = _PACKED_LENGTH.unpack(header)[0]
+            if length < 1:
+                raise ValueError(f"Invalid packed super-mer length in {path}")
+            byte_width = (2 * length + 7) // 8
+            encoded = source.read(byte_width)
+            if len(encoded) != byte_width:
+                raise ValueError(f"Truncated packed super-mer record: {path}")
+            bits = int.from_bytes(encoded, "big")
+            if bits >= 1 << (2 * length):
+                raise ValueError(f"Nonzero padding bits in packed super-mer: {path}")
+            yield bits, length
+
+
+def merge_packed_bins(paths, destination):
+    """Merge packed shards into one packed bin without duplicating headers."""
+    destination = Path(destination)
+    with destination.open("xb") as output:
+        output.write(_PACKED_BIN_MAGIC)
+        for path in paths:
+            with Path(path).open("rb") as source:
+                if source.read(len(_PACKED_BIN_MAGIC)) != _PACKED_BIN_MAGIC:
+                    raise ValueError(f"Invalid packed super-mer bin header: {path}")
+                copyfileobj(source, output, length=1024 * 1024)
 
 
 def process_syncmers(

@@ -13,6 +13,19 @@ def split_supermer(bits, k):
         yield bits[start:start + 62]
 
 
+def split_packed_supermer(bits, length, k):
+    """Split an integer-encoded super-mer into <=31-base binary fragments."""
+    if (not 1 <= k <= 31 or length < k or bits < 0
+            or bits >= 1 << (2 * length)):
+        raise ValueError('Invalid packed super-mer or k')
+    step = 32 - k
+    for start in range(0, length - k + 1, step):
+        fragment_length = min(31, length - start)
+        shift = 2 * (length - start - fragment_length)
+        fragment = (bits >> shift) & ((1 << (2 * fragment_length)) - 1)
+        yield format(fragment, f'0{2 * fragment_length}b')
+
+
 def canonical(bits):
     pairs = (bits[i:i + 2] for i in range(len(bits) - 2, -1, -2))
     return min(bits, "".join(pairs).translate(_COMPLEMENT))

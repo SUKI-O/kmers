@@ -3,12 +3,12 @@
 from collections import defaultdict
 from itertools import islice
 from os import getpid
-from shutil import copyfileobj, move
+from shutil import move
 from time import perf_counter
 
 import pysam
 
-from minimizer import build_supermers, write_bin_files
+from minimizer import build_supermers, merge_packed_bins, write_bin_files
 from pipeline_workers import format_duration, peak_rss_mib, progress_summary, run_tasks
 from stream_canonical_kmers import iter_closed_syncmer_bits, iter_eligible_alignments
 
@@ -45,12 +45,13 @@ def _estimated_mapped_reads(bam):
 
 
 def bin_bam(bam_path, scratch, *, k, s, m, prefix_bits, min_mapq,
-            skip_duplicates, workers, read_batch_size, worker_max_tasks, metrics):
+            skip_duplicates, workers, read_batch_size, worker_max_tasks,
+            bam_threads, require_contiguous_mapping, metrics):
     shards = defaultdict(set)
     reads_processed = 0
     next_report = 5_000_000
     start = perf_counter()
-    with pysam.AlignmentFile(str(bam_path), "rb") as bam:
+    with pysam.AlignmentFile(str(bam_path), "rb", threads=bam_threads) as bam:
         estimated_reads = _estimated_mapped_reads(bam)
         metrics["estimated_mapped_reads"] = estimated_reads
         if estimated_reads:
@@ -58,7 +59,11 @@ def bin_bam(bam_path, scratch, *, k, s, m, prefix_bits, min_mapq,
         else:
             print("BAM index read estimate unavailable; ETA will not be shown", flush=True)
         reads = (
-            (seq, read.get_reference_positions(full_length=True))
+            (
+                seq,
+                read.get_reference_positions(full_length=True)
+                if require_contiguous_mapping else None,
+            )
             for read, seq in iter_eligible_alignments(bam, k, min_mapq, skip_duplicates)
         )
 
@@ -72,6 +77,7 @@ def bin_bam(bam_path, scratch, *, k, s, m, prefix_bits, min_mapq,
             workers,
             max_tasks_per_worker=worker_max_tasks,
             label="binning worker",
+            process_start_method="spawn",
         ):
             metrics["selected_syncmers"] += selected
             metrics["peak_binning_process_rss_mib"] = max(metrics["peak_binning_process_rss_mib"], rss)
@@ -102,12 +108,10 @@ def retain_bins(shards, output_dir):
     """Consolidate shards into the original flat bin format for analysis tools."""
     output_dir.mkdir()
     for bin_id, paths in shards.items():
-        destination = output_dir / f"bin_{bin_id:03d}.txt"
+        destination = output_dir / f"bin_{bin_id:03d}.bin"
         if len(paths) == 1:
             move(paths[0], destination)
             continue
-        with destination.open("xb") as output:
-            for path in paths:
-                with path.open("rb") as source:
-                    copyfileobj(source, output, length=1024 * 1024)
-                path.unlink()
+        merge_packed_bins(paths, destination)
+        for path in paths:
+            path.unlink()

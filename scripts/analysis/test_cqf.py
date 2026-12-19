@@ -6,7 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from time import perf_counter
 from collections import Counter
-from supermer_cqf import SupermerCQF, split_supermer, canonical
+from minimizer import iter_packed_supermers
+from supermer_cqf import SupermerCQF, split_packed_supermer, canonical
 
 parser = argparse.ArgumentParser(description="Validate CQF counting for one bin")
 parser.add_argument("--bin", type=Path, required=True)
@@ -24,16 +25,13 @@ expected_kmers = 0
 
 start = perf_counter()
 
-with open(bin_path) as f:
-    for line in f:
-        supermer = line.strip()
+for supermer, length in iter_packed_supermers(bin_path):
+    total_supermers += 1
+    expected_kmers += length - k + 1
 
-        total_supermers += 1
-        expected_kmers += len(supermer) // 2 - k + 1
-
-        for fragment in split_supermer(supermer, k=k):
-            cqf.insert(fragment)
-            total_fragments += 1
+    for fragment in split_packed_supermer(supermer, length, k=k):
+        cqf.insert(fragment)
+        total_fragments += 1
 
 insertion_time = perf_counter() - start
 
@@ -64,13 +62,11 @@ print("Occurrence-count validation: PASS")
 
 direct_counts = Counter()
 
-with open(bin_path) as f:
-    for line in f:
-        supermer = line.strip()
-
-        for i in range(0, len(supermer) - 2 * k + 1, 2):
-            kmer = supermer[i:i + 2 * k]
-            direct_counts[canonical(kmer)] += 1
+for supermer, length in iter_packed_supermers(bin_path):
+    encoded = format(supermer, f"0{2 * length}b")
+    for i in range(0, len(encoded) - 2 * k + 1, 2):
+        kmer = encoded[i:i + 2 * k]
+        direct_counts[canonical(kmer)] += 1
 
 assert direct_counts == kmer_counts, "Frequency mismatch"
 

@@ -5,7 +5,8 @@ from collections import Counter
 from time import perf_counter
 
 from pipeline_workers import format_duration, peak_rss_mib, progress_summary, run_tasks
-from supermer_cqf import SupermerCQF, split_supermer
+from minimizer import iter_packed_supermers
+from supermer_cqf import SupermerCQF, split_packed_supermer
 
 
 def _count_bin(task):
@@ -14,14 +15,12 @@ def _count_bin(task):
     cqf = SupermerCQF(k=k, q=q)
     supermers = fragments = expected = 0
     for path in shards:
-        with path.open() as source:
-            for line in source:
-                supermer = line.strip()
-                supermers += 1
-                expected += len(supermer) // 2 - k + 1
-                for fragment in split_supermer(supermer, k=k):
-                    cqf.insert(fragment)
-                    fragments += 1
+        for supermer, length in iter_packed_supermers(path):
+            supermers += 1
+            expected += length - k + 1
+            for fragment in split_packed_supermer(supermer, length, k=k):
+                cqf.insert(fragment)
+                fragments += 1
 
     counts = cqf.kmer_counts()
     if sum(counts.values()) != expected:
@@ -42,7 +41,7 @@ def _count_bin(task):
 
     load = cqf.size / cqf.capacity
     print(
-        f"{name}.txt | Super-mers: {supermers:,} | Distinct fragments: {cqf.size:,} | "
+        f"{name}.bin | Super-mers: {supermers:,} | Distinct fragments: {cqf.size:,} | "
         f"Load: {load:.2%} | Validation: PASS",
         flush=True,
     )
@@ -56,7 +55,7 @@ def process_cqf_bins(bin_dir=None, k=21, q=20, *, metrics=None, integer_keys=Fal
     if (bin_dir is None) == (bin_shards is None):
         raise ValueError("Provide exactly one of bin_dir or bin_shards")
     if bin_shards is None:
-        bins = [(p.stem, [p]) for p in sorted(Path(bin_dir).glob("bin_*.txt"))]
+        bins = [(p.stem, [p]) for p in sorted(Path(bin_dir).glob("bin_*.bin"))]
         if not bins:
             raise FileNotFoundError(f"No bins found in {bin_dir}")
     else:

@@ -84,11 +84,13 @@ For the cohort labels format used in this project, the sample identifier column 
 | `--prefix-bits` | 6 | Number of partitioning bits, producing 64 possible bins |
 | `--batch-size` | 100000 | Syncmer batch size used by the independent BAM validator |
 | `--read-batch-size` | 25000 | Whole alignments per binning task |
+| `--bam-threads` | 4 | HTSlib threads used for BAM decompression |
 | `--bin-workers`, `--cqf-workers` | 1 each | Worker limits for the two successive stages |
 | `--bin-worker-max-tasks` | 50 | Recycle binning workers after this many batches each; use 0 to disable |
 | `--scratch-dir` | Run directory | Existing directory for temporary worker bin shards |
 | `--min-mapq` | 0 | Minimum mapping quality |
 | `--skip-duplicates` | Disabled | Optionally exclude duplicate reads |
+| `--no-require-contiguous-mapping` | Disabled | Fast mode: skip reference-position materialization and allow k-mers across alignment gaps/indels |
 
 Additional options are available through:
 
@@ -117,8 +119,8 @@ bin line order and pickle key order. Per-k-mer counts are equivalent.
 
 Use `--no-keep-bins` to discard temporary shards after counting. With the
 default `--keep-bins`, shards are consolidated into the usual
-`bins/bin_*.txt` files for the analysis scripts. CQF snapshots are retained
-in either mode. Reserve scratch space for the bin text and use the scheduler
+`bins/bin_*.bin` packed files for the analysis scripts. CQF snapshots are retained
+in either mode. Reserve scratch space for the packed bins and use the scheduler
 to measure aggregate job memory. `peak_rss_mib` measures the parent, and
 the stage process peaks are per-process measurements.
 
@@ -131,7 +133,7 @@ The published benchmark is stored in the following directory. Reproduction runs 
 ```text
 results/combined_final/test_1M/
 ├── bins/
-│   ├── bin_000.txt
+│   ├── bin_000.bin
 │   └── ...
 ├── cqf/
 │   ├── cqf_000.pkl.gz
@@ -190,7 +192,7 @@ The following commands inspect the published benchmark. Substitute your reproduc
 
 ```bash
 python scripts/analysis/analyze_bins.py \
-    --bin results/combined_final/test_1M/bins/bin_000.txt \
+    --bin results/combined_final/test_1M/bins/bin_000.bin \
     --m 9 \
     --top 10
 ```
@@ -199,7 +201,7 @@ python scripts/analysis/analyze_bins.py \
 
 ```bash
 python scripts/analysis/test_cqf.py \
-    --bin results/combined_final/test_1M/bins/bin_000.txt \
+    --bin results/combined_final/test_1M/bins/bin_000.bin \
     --k 21 \
     --q 20
 ```
