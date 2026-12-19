@@ -34,30 +34,67 @@ def peak_rss_mib():
     return rss / (1024 ** 2 if sys.platform == "darwin" else 1024)
 
 
-def run_tasks(function, tasks, workers):
-    """Yield completed results with at most one outstanding task per worker."""
+def run_tasks(function, tasks, workers, *, max_tasks_per_worker=None, label="worker"):
+    """Yield results from a bounded pool, optionally recycling its processes.
+
+    Recycling is performed by closing and recreating the entire executor after
+    ``workers * max_tasks_per_worker`` submissions. This works on Python
+    versions that predate ProcessPoolExecutor's max_tasks_per_child option and
+    ensures retained worker heaps are returned to the operating system.
+    """
     if workers < 1:
         raise ValueError("workers must be positive")
-    if workers == 1:
+    if max_tasks_per_worker is not None and max_tasks_per_worker < 1:
+        raise ValueError("max_tasks_per_worker must be positive or None")
+    if workers == 1 and max_tasks_per_worker is None:
         yield from map(function, tasks)
         return
 
     tasks = iter(tasks)
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        pending = set()
-        for _ in range(workers):
-            args = next(tasks, None)
-            if args is None:
-                break
-            pending.add(pool.submit(function, args))
-        try:
-            while pending:
-                done, pending = wait(pending, return_when=FIRST_COMPLETED)
-                while done:
-                    yield done.pop().result()
-                    args = next(tasks, None)
-                    if args is not None:
-                        pending.add(pool.submit(function, args))
-        finally:
-            for future in pending:
-                future.cancel()
+    sentinel = object()
+    generation = 0
+    while True:
+        generation += 1
+        submitted = 0
+        exhausted = False
+        generation_limit = (
+            workers * max_tasks_per_worker
+            if max_tasks_per_worker is not None else None
+        )
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            pending = set()
+
+            def submit_next():
+                nonlocal submitted, exhausted
+                if generation_limit is not None and submitted >= generation_limit:
+                    return False
+                args = next(tasks, sentinel)
+                if args is sentinel:
+                    exhausted = True
+                    return False
+                pending.add(pool.submit(function, args))
+                submitted += 1
+                return True
+
+            for _ in range(workers):
+                if not submit_next():
+                    break
+            if not pending:
+                return
+            try:
+                while pending:
+                    done, pending = wait(pending, return_when=FIRST_COMPLETED)
+                    while done:
+                        yield done.pop().result()
+                        submit_next()
+            finally:
+                for future in pending:
+                    future.cancel()
+
+        if exhausted:
+            return
+        print(
+            f"Recycling {label} pool after generation {generation} "
+            f"({submitted:,} completed tasks)",
+            flush=True,
+        )

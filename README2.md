@@ -85,6 +85,7 @@ For the cohort labels format used in this project, the sample identifier column 
 | `--batch-size` | 100000 | Syncmer batch size used by the independent BAM validator |
 | `--read-batch-size` | 25000 | Whole alignments per binning task |
 | `--bin-workers`, `--cqf-workers` | 1 each | Worker limits for the two successive stages |
+| `--bin-worker-max-tasks` | 50 | Recycle binning workers after this many batches each; use 0 to disable |
 | `--scratch-dir` | Run directory | Existing directory for temporary worker bin shards |
 | `--min-mapq` | 0 | Minimum mapping quality |
 | `--skip-duplicates` | Disabled | Optionally exclude duplicate reads |
@@ -107,7 +108,9 @@ python src/main.py \
     --no-keep-bins
 ```
 
-Each binning worker owns its shard files and receives whole alignments.
+Each binning worker owns its shard files and receives whole alignments. Binning
+workers are periodically replaced so their retained Python heaps are returned
+to the operating system. Pool recycling may create additional shard files.
 CQF workers consume all shards for a logical bin, starting with the largest
 bins. The parent merges counts as workers finish. Parallel modes can change
 bin line order and pickle key order. Per-k-mer counts are equivalent.

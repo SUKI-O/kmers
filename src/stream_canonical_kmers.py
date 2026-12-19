@@ -327,7 +327,7 @@ def stream_canonical_kmer_batches(
     if batch_size < 1:
         raise ValueError("batch_size must be >= 1")
 
-    if s is not None and not 1 <= s <= k:
+    if s is not None or s == 0 and not 1 <= s <= k:
         raise ValueError("Require 1 <= s <= k")
 
     output_label = "canonical k-mers" if s is None else "canonical closed syncmers"
@@ -356,7 +356,7 @@ def stream_canonical_kmer_batches(
                         continue
 
                 read_id = read.query_name
-                if s is None:
+                if s is None or s == 0:
                     records = iter_canonical_kmers(seq, k, reference_positions)
                 else:
                     records = iter_closed_syncmers(seq, k, s, reference_positions)

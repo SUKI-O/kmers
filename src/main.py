@@ -40,6 +40,12 @@ def main():
     parser.add_argument('--read-batch-size', type=int, default=25_000,
                         help='maximum whole alignments in one binning task')
     parser.add_argument('--bin-workers', type=int, default=1)
+    parser.add_argument(
+        '--bin-worker-max-tasks',
+        type=int,
+        default=50,
+        help='recycle binning workers after this many batches each (0 disables recycling)',
+    )
     parser.add_argument('--cqf-workers', type=int, default=1)
     parser.add_argument('--scratch-dir', type=Path,
                         help='existing directory for temporary bin shards (default: run directory)')
@@ -53,6 +59,8 @@ def main():
         parser.error('Invalid prefix-bits, q, batch-size or min-mapq')
     if min(args.read_batch_size, args.bin_workers, args.cqf_workers) < 1:
         parser.error('read-batch-size and worker counts must be positive')
+    if args.bin_worker_max_tasks < 0:
+        parser.error('bin-worker-max-tasks must be nonnegative')
     if args.scratch_dir is not None and not args.scratch_dir.is_dir():
         parser.error(f'Scratch directory not found: {args.scratch_dir}')
     if args.samples_csv:
@@ -72,6 +80,7 @@ def main():
         'prefix_bits': args.prefix_bits, 'max_gap': 0,
         'batch_size': args.batch_size, 'min_mapq': args.min_mapq,
         'read_batch_size': args.read_batch_size, 'bin_workers': args.bin_workers,
+        'bin_worker_max_tasks': args.bin_worker_max_tasks,
         'cqf_workers': args.cqf_workers, 'peak_binning_process_rss_mib': 0.0,
         'skip_duplicates': args.skip_duplicates,
         'require_contiguous_mapping': True, 'selected_syncmers': 0,
@@ -85,7 +94,9 @@ def main():
                 args.bam, Path(scratch), k=args.k, s=args.s, m=args.m,
                 prefix_bits=args.prefix_bits, min_mapq=args.min_mapq,
                 skip_duplicates=args.skip_duplicates, workers=args.bin_workers,
-                read_batch_size=args.read_batch_size, metrics=metrics,
+                read_batch_size=args.read_batch_size,
+                worker_max_tasks=args.bin_worker_max_tasks or None,
+                metrics=metrics,
             )
             metrics['preprocessing_and_binning_seconds'] = perf_counter() - stage
             metrics['peak_rss_after_binning_mib'] = peak_rss_mib()
@@ -171,7 +182,8 @@ def run_samples(args, parser):
         cmd = [sys.executable, '-u', str(Path(__file__).resolve()), '--bam', str(bam),
                '--sample-id', sid, '--output-dir', str(root / sid)]
         for name in ('k', 's', 'm', 'q', 'prefix_bits', 'batch_size', 'min_mapq',
-                     'read_batch_size', 'bin_workers', 'cqf_workers', 'scratch_dir'):
+                     'read_batch_size', 'bin_workers', 'bin_worker_max_tasks',
+                     'cqf_workers', 'scratch_dir'):
             if getattr(args, name) is None:
                 continue
             cmd.extend(['--' + name.replace('_', '-'), str(getattr(args, name))])

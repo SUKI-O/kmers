@@ -20,9 +20,14 @@ def _bin_batch(task):
     def records():
         nonlocal selected
         for alignment_id, (sequence, positions) in enumerate(reads):
-            for position, forward, _ in iter_closed_syncmer_bits(sequence, k, s, positions):
-                selected += 1
-                yield alignment_id, position, forward
+            if s is None or s == 0:
+                for position, forward, _ in iter_closed_syncmer_bits(sequence, k, s, positions):
+                    selected += 1
+                    yield alignment_id, position, forward
+            else:
+                for position, forward, _ in iter_closed_syncmer_bits(sequence, k, s, positions):
+                    selected += 1
+                    yield alignment_id, position, forward
 
     paths = write_bin_files(
         build_supermers(records(), k, m),
@@ -40,7 +45,7 @@ def _estimated_mapped_reads(bam):
 
 
 def bin_bam(bam_path, scratch, *, k, s, m, prefix_bits, min_mapq,
-            skip_duplicates, workers, read_batch_size, metrics):
+            skip_duplicates, workers, read_batch_size, worker_max_tasks, metrics):
     shards = defaultdict(set)
     reads_processed = 0
     next_report = 5_000_000
@@ -61,7 +66,13 @@ def bin_bam(bam_path, scratch, *, k, s, m, prefix_bits, min_mapq,
             while batch := list(islice(reads, read_batch_size)):
                 yield batch, scratch, k, s, m, prefix_bits
 
-        for paths, selected, read_count, rss in run_tasks(_bin_batch, tasks(), workers):
+        for paths, selected, read_count, rss in run_tasks(
+            _bin_batch,
+            tasks(),
+            workers,
+            max_tasks_per_worker=worker_max_tasks,
+            label="binning worker",
+        ):
             metrics["selected_syncmers"] += selected
             metrics["peak_binning_process_rss_mib"] = max(metrics["peak_binning_process_rss_mib"], rss)
             for bin_id, path in paths.items():
