@@ -249,3 +249,5 @@ __MACOSX/
 *.parquet
 *.pkl
 *.pkl.gz
+
+results/INDI*
