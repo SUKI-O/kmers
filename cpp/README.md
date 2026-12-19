@@ -1,0 +1,108 @@
+# C++ k-mer pipeline
+
+`kmer_pipeline` is an end-to-end HTSlib implementation of the closed-syncmer,
+minimizer, packed-bin and canonical k-mer counting pipeline. It keeps reads in
+a bounded queue, uses threads rather than Python worker processes, checks
+reference continuity directly from CIGAR operations, and writes partitioned
+counts rather than constructing one global dictionary.
+
+## Build
+
+HTSlib and a C++17 compiler are required. If HTSlib is available through
+`pkg-config` or the active Conda environment, build with:
+
+```bash
+make -C cpp
+```
+
+An explicit cluster build can provide the prefix:
+
+```bash
+make -C cpp \
+    CPPFLAGS="-I${CONDA_PREFIX}/include" \
+    LDFLAGS="-L${CONDA_PREFIX}/lib -Wl,-rpath,${CONDA_PREFIX}/lib" \
+    LDLIBS="-lhts"
+```
+
+## Run
+
+```bash
+cpp/kmer_pipeline \
+    --bam data/test_1M.bam \
+    --output-dir results/test_1M_cpp \
+    --bam-threads 4 \
+    --threads 12 \
+    --count-threads 4 \
+    --no-require-contiguous-mapping
+```
+
+The output directory must not already exist. By default, packed intermediate
+bins are removed after their count partitions are validated. Pass
+`--keep-bins` to retain them.
+
+The three thread settings apply to successive/overlapping stages as follows:
+
+- `--bam-threads`: HTSlib BGZF decompression threads.
+- `--threads`: syncmer/minimizer consumer threads; these overlap BAM reading.
+- `--count-threads`: per-bin counting threads; this stage begins after binning.
+
+For a 16-CPU allocation, `--bam-threads 4 --threads 12` uses the allocation
+during binning. `--count-threads 4` is deliberately conservative because each
+counter owns an in-memory hash table for one bin.
+
+## Output formats
+
+`bins/bin_NNN.bin`, when retained, uses the Python-compatible `SMB1` format:
+
+1. four bytes: `SMB1`;
+2. four-byte big-endian base count;
+3. `ceil(2 * base_count / 8)` bytes of two-bit DNA;
+4. repeated length and DNA records until EOF.
+
+`counts/bin_NNN.kct` uses the partitioned `KCT1` format:
+
+1. four bytes: `KCT1`;
+2. four-byte big-endian k;
+3. eight-byte big-endian record count;
+4. repeated `(uint64 kmer, uint64 count)` big-endian records sorted by k-mer.
+
+Summarize counts without loading them all into memory:
+
+```bash
+python scripts/analysis/load_cpp_counts.py \
+    --counts-dir results/test_1M_cpp/counts
+```
+
+For a small validation dataset, compare every result with a Python pickle:
+
+```bash
+python scripts/analysis/load_cpp_counts.py \
+    --counts-dir results/test_1M_cpp/counts \
+    --compare-pickle results/python_test/kmer_counts.pkl
+```
+
+`--compare-pickle` intentionally materializes all counts and should not be used
+for a full WGS result.
+
+## Slurm
+
+Submit the included job script from the repository root so
+`SLURM_SUBMIT_DIR` identifies the correct checkout or Git worktree:
+
+```bash
+sbatch scripts/job_req_cpp.sh \
+    /absolute/path/sample.bam \
+    /disk-backed/results/sample_cpp
+```
+
+If submitting from another directory, export the checkout explicitly:
+
+```bash
+sbatch --export=ALL,KMER_REPO_ROOT=/absolute/path/kmers \
+    /absolute/path/kmers/scripts/job_req_cpp.sh \
+    /absolute/path/sample.bam \
+    /disk-backed/results/sample_cpp
+```
+
+Each simultaneous BAM must use a different output directory. The output path
+should be on disk-backed storage, not the cluster's `tmpfs` `/tmp`.

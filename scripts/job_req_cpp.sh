@@ -1,0 +1,32 @@
+#!/bin/bash
+#SBATCH --job-name=kmer_cpp
+#SBATCH --output=kmer_cpp_%j.log
+#SBATCH --error=kmer_cpp_%j.err
+#SBATCH --time=72:00:00
+#SBATCH --cpus-per-task=32
+#SBATCH --mem=128G
+
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+    echo "Usage: sbatch scripts/job_req_cpp.sh INPUT.bam OUTPUT_DIR" >&2
+    exit 2
+fi
+
+BAM=$1
+OUTPUT_DIR=$2
+REPO_ROOT=${KMER_REPO_ROOT:-$SLURM_SUBMIT_DIR}
+
+source ~/miniconda3/etc/profile.d/conda.sh
+conda activate kmer
+
+make -C "$REPO_ROOT/cpp"
+
+srun "$REPO_ROOT/cpp/kmer_pipeline" \
+    --bam "$BAM" \
+    --output-dir "$OUTPUT_DIR" \
+    --bam-threads 4 \
+    --threads 28 \
+    --count-threads 4 \
+    --no-require-contiguous-mapping \
+    --no-keep-bins

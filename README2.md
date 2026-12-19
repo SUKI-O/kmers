@@ -2,6 +2,10 @@
 
 Fall 2026 Final Project
 
+For the high-throughput C++17/HTSlib implementation and its partitioned
+WGS-scale count format, see [`cpp/README.md`](cpp/README.md). The Python
+implementation remains the reference and validation pipeline.
+
 ## Overview
 
 This project investigates using k-mer frequency in circulating tumor DNA sequence analysis through the extraction and counting of canonical DNA k-mers from aligned sequencing reads in BAM files.
