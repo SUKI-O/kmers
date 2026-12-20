@@ -22,6 +22,7 @@ conda activate kmer
 
 make -C "$REPO_ROOT/cpp"
 
+# Run the multithreaded executable inside the existing batch allocation.
 exec "$REPO_ROOT/cpp/kmer_pipeline" \
     --bam "$BAM" \
     --output-dir "$OUTPUT_DIR" \
