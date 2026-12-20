@@ -16,9 +16,16 @@ results=$2
 bam=$(sed -n "$((SLURM_ARRAY_TASK_ID + 1))p" "$manifest")
 [[ -n "$bam" && -f "$bam" ]] || { echo "Missing BAM: $bam" >&2; exit 1; }
 sample=$(basename "$bam" .bam)
+output_dir="$results/${SLURM_ARRAY_TASK_ID}_${sample}"
+
+if [[ -e "$output_dir" || -L "$output_dir" ]]; then
+  exec python "$SLURM_SUBMIT_DIR/scripts/analysis/load_cpp_counts.py" \
+    --counts-dir "$output_dir/counts" --check-complete "$bam"
+fi
 
 exec "$SLURM_SUBMIT_DIR/cpp/kmer_pipeline" \
   --bam "$bam" \
-  --output-dir "$results/${SLURM_ARRAY_TASK_ID}_${sample}" \
+  --output-dir "$output_dir" \
   --bam-threads 4 --threads 28 --count-threads 4 \
-  --no-require-contiguous-mapping --no-keep-bins
+  --no-require-contiguous-mapping --no-keep-bins \
+  --compact-shards

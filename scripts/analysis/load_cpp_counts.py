@@ -1,23 +1,69 @@
 """Inspect or validate partitioned KCT1 files produced by the C++ pipeline."""
 
 import argparse
+import json
 import pickle
 import struct
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
+
+from minimizer import allocate_bin, compute_minimizer, splitmix64
 
 _HEADER = struct.Struct(">4sIQ")
 _RECORD = struct.Struct(">QQ")
 
 
+def _read_header(source, path):
+    header = source.read(_HEADER.size)
+    if len(header) != _HEADER.size:
+        raise ValueError(f"Truncated count header: {path}")
+    magic, k, record_count = _HEADER.unpack(header)
+    if magic != b"KCT1" or not 1 <= k <= 31:
+        raise ValueError(f"Invalid KCT1 header: {path}")
+    return k, record_count
+
+
+def _read_sized_header(source, path):
+    k, records = _read_header(source, path)
+    if source.seek(0, 2) != _HEADER.size + _RECORD.size * records:
+        raise ValueError(f"Count file size doesn't match its header: {path}")
+    return k, records
+
+
+def check_completed_run(counts_dir: Path, bam: Path) -> None:
+    """Require a successful C++ run for this BAM with all count records present."""
+    run_dir = counts_dir.parent
+    metrics = json.loads((run_dir / "metrics.json").read_text())
+    if metrics.get("implementation") != "cpp" or metrics.get("status") != "success":
+        raise ValueError(f"No successful C++ run recorded in {run_dir}")
+    if Path(metrics["bam"]).resolve() != bam.resolve():
+        raise ValueError(f"{run_dir} contains results for a different BAM: {metrics['bam']}")
+    if metrics["selected_syncmers"] != metrics["total_occurrences"]:
+        raise ValueError(f"Occurrence totals disagree in {run_dir}/metrics.json")
+    if not counts_dir.is_dir():
+        raise FileNotFoundError(f"Count directory not found: {counts_dir}")
+
+    records = 0
+    for path in counts_dir.glob("bin_*.kct"):
+        with path.open("rb") as source:
+            k, file_records = _read_sized_header(source, path)
+        if k != metrics["k"]:
+            raise ValueError(f"K-mer length differs from run metadata: {path}")
+        records += file_records
+
+    if records != metrics["distinct_kmers"]:
+        raise ValueError(
+            f"Expected {metrics['distinct_kmers']:,} distinct k-mers in {counts_dir}, "
+            f"found {records:,} in count headers"
+        )
+
+
 def iter_count_file(path: Path):
     """Yield integer k-mer/count pairs from one KCT1 file."""
     with path.open("rb") as source:
-        header = source.read(_HEADER.size)
-        if len(header) != _HEADER.size:
-            raise ValueError(f"Truncated count header: {path}")
-        magic, k, record_count = _HEADER.unpack(header)
-        if magic != b"KCT1" or not 1 <= k <= 31:
-            raise ValueError(f"Invalid KCT1 header: {path}")
+        k, record_count = _read_header(source, path)
         for _ in range(record_count):
             record = source.read(_RECORD.size)
             if len(record) != _RECORD.size:
@@ -46,11 +92,75 @@ def load_count_directory(path: Path) -> tuple[int, dict[int, int]]:
     return expected_k, counts
 
 
+def lookup_kmer(counts_dir: Path, dna: str) -> int:
+    """Route a sequence using the run's partition settings and search one file."""
+    params = json.loads((counts_dir.parent / "metrics.json").read_text())
+    k = params["k"]
+    prefix = params["prefix_bits"]
+    dna = dna.upper()
+    if len(dna) != k or set(dna) - set("ACGT"):
+        raise ValueError(f"Enter exactly {k} bases using A, C, G, or T")
+    reverse = dna.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+    key = int(min(dna, reverse).translate(str.maketrans("ACGT", "0123")), 4)
+
+    partition = params.get("partition", "minimizer")
+    if partition == "minimizer":
+        m = params["m"]
+        bin_id = allocate_bin(compute_minimizer(key, k, m), m, prefix)
+    elif partition == "canonical-hash":
+        bin_id = splitmix64(key) & ((1 << prefix) - 1)
+    else:
+        raise ValueError(f"Unknown partition mode: {partition}")
+
+    path = counts_dir / f"bin_{bin_id:03d}.kct"
+    if not counts_dir.is_dir():
+        raise FileNotFoundError(f"Count directory not found: {counts_dir}")
+    if not path.exists():
+        return 0
+    with path.open("rb") as source:
+        file_k, hi = _read_sized_header(source, path)
+        if file_k != k:
+            raise ValueError(f"K-mer length differs from run metadata: {path}")
+        lo = 0
+        while lo < hi:
+            mid = (lo + hi) // 2
+            source.seek(_HEADER.size + _RECORD.size * mid)
+            stored_key, count = _RECORD.unpack(source.read(_RECORD.size))
+            if stored_key == key:
+                return count
+            if stored_key < key:
+                lo = mid + 1
+            else:
+                hi = mid
+    return 0
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--counts-dir", type=Path, required=True)
-    parser.add_argument("--compare-pickle", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--compare-pickle", type=Path)
+    mode.add_argument("--kmer", metavar="DNA", help="look up one k-mer using the run's metrics.json")
+    mode.add_argument(
+        "--check-complete", metavar="BAM", type=Path,
+        help="check whether this output directory has a completed run for BAM",
+    )
     args = parser.parse_args()
+    if args.check_complete is not None:
+        try:
+            check_completed_run(args.counts_dir, args.check_complete)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            parser.exit(1, f"Cannot skip {args.counts_dir.parent}: {exc}\n")
+        print(f"Skipping completed BAM: {args.check_complete} ({args.counts_dir.parent})")
+        return
+
+    if args.kmer is not None:
+        try:
+            count = lookup_kmer(args.counts_dir, args.kmer)
+        except (OSError, ValueError, KeyError) as exc:
+            parser.error(str(exc))
+        print(f"{args.kmer.upper()}\t{count}")
+        return
 
     files = sorted(args.counts_dir.glob("bin_*.kct"))
     if not files:

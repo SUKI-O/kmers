@@ -46,6 +46,18 @@ length prefix for super-mers of up to 254 bases. Longer records use an escape
 byte followed by the four-byte length. The option changes only the temporary
 shards. It uses the same `KCT1` count format and requires `--no-keep-bins`.
 
+Use `--partition canonical-hash` to write the selected canonical k-mers
+directly to temporary shards. It selects the same syncmers as the default
+`--partition minimizer`. The shard records are fixed-width, big-endian
+two-bit keys, six bytes each at `k=21`. Each key's bin is the low
+`--prefix-bits` bits of its SplitMix64 hash. This mode uses `--no-keep-bins`
+and takes neither `--compact-shards` nor `--keep-bins`.
+
+For a timing comparison, run both modes on the same BAM with fresh output
+directories and identical thread and read-filter settings. Use
+`--partition minimizer --compact-shards` as the super-mer baseline and
+`--partition canonical-hash` for direct keys.
+
 Use `metrics.json` to compare `binning_seconds`, `merge_seconds`,
 `counting_seconds`, and `peak_packed_bin_bytes` across runs. The peak-byte
 metric counts logical bytes in the temporary shards and any merged bins,
@@ -77,11 +89,23 @@ counter owns an in-memory hash table for one bin.
 3. eight-byte big-endian record count;
 4. repeated `(uint64 kmer, uint64 count)` big-endian records sorted by k-mer.
 
+The `KCT1` format is shared by both partition modes. The bin for a given key
+can differ, so join counts by key when comparing across modes.
+
 Summarize counts without loading them all into memory:
 
 ```bash
 python scripts/analysis/load_cpp_counts.py \
     --counts-dir results/test_1M_cpp/counts
+```
+
+Query one DNA sequence using the partition mode recorded in the run's
+`metrics.json`:
+
+```bash
+python scripts/analysis/load_cpp_counts.py \
+    --counts-dir results/test_1M_cpp/counts \
+    --kmer ACGTACGTACGTACGTACGTA
 ```
 
 For a small validation dataset, compare every result with a Python pickle:
@@ -117,3 +141,11 @@ sbatch --export=ALL,KMER_REPO_ROOT=/absolute/path/kmers \
 
 Each simultaneous BAM must use a different output directory. The output path
 should be on disk-backed storage, not the cluster's `tmpfs` `/tmp`.
+
+When resubmitting via `scripts/job_req_cpp.sh` or `scripts/job_cpp_array.sh`,
+an existing output directory is skipped if its `metrics.json` records a
+successful run for the same BAM and the count file sizes and record totals
+match the metadata. An incomplete or mismatched output directory stops that
+task with an error. Use the same manifest order when resubmitting an array
+because the task index is part of the output directory name. To use different
+counting settings for the same BAM, choose a new output directory.

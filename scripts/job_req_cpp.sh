@@ -20,6 +20,11 @@ REPO_ROOT=${KMER_REPO_ROOT:-$SLURM_SUBMIT_DIR}
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate kmer
 
+if [[ -e "$OUTPUT_DIR" || -L "$OUTPUT_DIR" ]]; then
+    exec python "$REPO_ROOT/scripts/analysis/load_cpp_counts.py" \
+        --counts-dir "$OUTPUT_DIR/counts" --check-complete "$BAM"
+fi
+
 make -C "$REPO_ROOT/cpp"
 
 # Run the multithreaded executable inside the existing batch allocation.
