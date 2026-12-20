@@ -1,0 +1,932 @@
+Run directory: /groups/ludwigcenterprojects1/cdouvil1/RealSeqS/exprs/kmers/kmers-5bfe7bd4/results/INDIA_2079_PLS1
+Estimated mapped alignments: 2,874,258,991
+Binning: 5,000,000 / ~2,874,258,991 eligible reads | 0.2% | elapsed 1m 46s | ETA 16h 53m 08s
+Recycling binning worker pool after generation 1 (800 completed tasks)
+Binning: 10,000,000 / ~2,874,258,991 eligible reads | 0.3% | elapsed 3m 31s | ETA 16h 45m 19s
+Binning: 15,000,000 / ~2,874,258,991 eligible reads | 0.5% | elapsed 5m 15s | ETA 16h 40m 21s
+Recycling binning worker pool after generation 2 (800 completed tasks)
+Binning: 20,000,000 / ~2,874,258,991 eligible reads | 0.7% | elapsed 7m 01s | ETA 16h 42m 16s
+Recycling binning worker pool after generation 3 (800 completed tasks)
+Binning: 25,000,000 / ~2,874,258,991 eligible reads | 0.9% | elapsed 8m 49s | ETA 16h 44m 25s
+Binning: 30,000,000 / ~2,874,258,991 eligible reads | 1.0% | elapsed 10m 33s | ETA 16h 40m 30s
+Recycling binning worker pool after generation 4 (800 completed tasks)
+Binning: 35,000,000 / ~2,874,258,991 eligible reads | 1.2% | elapsed 12m 18s | ETA 16h 38m 14s
+Binning: 40,000,000 / ~2,874,258,991 eligible reads | 1.4% | elapsed 14m 03s | ETA 16h 35m 03s
+Recycling binning worker pool after generation 5 (800 completed tasks)
+Binning: 45,000,000 / ~2,874,258,991 eligible reads | 1.6% | elapsed 15m 50s | ETA 16h 35m 45s
+Recycling binning worker pool after generation 6 (800 completed tasks)
+Binning: 50,000,000 / ~2,874,258,991 eligible reads | 1.7% | elapsed 17m 35s | ETA 16h 33m 25s
+Binning: 55,000,000 / ~2,874,258,991 eligible reads | 1.9% | elapsed 19m 19s | ETA 16h 30m 25s
+Recycling binning worker pool after generation 7 (800 completed tasks)
+Binning: 60,000,000 / ~2,874,258,991 eligible reads | 2.1% | elapsed 21m 05s | ETA 16h 28m 54s
+Recycling binning worker pool after generation 8 (800 completed tasks)
+Binning: 65,000,000 / ~2,874,258,991 eligible reads | 2.3% | elapsed 22m 53s | ETA 16h 29m 04s
+Binning: 70,000,000 / ~2,874,258,991 eligible reads | 2.4% | elapsed 24m 37s | ETA 16h 26m 27s
+Recycling binning worker pool after generation 9 (800 completed tasks)
+Binning: 75,000,000 / ~2,874,258,991 eligible reads | 2.6% | elapsed 26m 24s | ETA 16h 25m 05s
+Binning: 80,000,000 / ~2,874,258,991 eligible reads | 2.8% | elapsed 28m 08s | ETA 16h 22m 45s
+Recycling binning worker pool after generation 10 (800 completed tasks)
+Binning: 85,000,000 / ~2,874,258,991 eligible reads | 3.0% | elapsed 29m 57s | ETA 16h 22m 40s
+Recycling binning worker pool after generation 11 (800 completed tasks)
+Binning: 90,000,000 / ~2,874,258,991 eligible reads | 3.1% | elapsed 31m 42s | ETA 16h 20m 53s
+Binning: 95,000,000 / ~2,874,258,991 eligible reads | 3.3% | elapsed 33m 27s | ETA 16h 18m 46s
+Recycling binning worker pool after generation 12 (800 completed tasks)
+Binning: 100,000,000 / ~2,874,258,991 eligible reads | 3.5% | elapsed 35m 14s | ETA 16h 17m 15s
+Recycling binning worker pool after generation 13 (800 completed tasks)
+Binning: 105,000,000 / ~2,874,258,991 eligible reads | 3.7% | elapsed 37m 02s | ETA 16h 16m 32s
+Binning: 110,000,000 / ~2,874,258,991 eligible reads | 3.8% | elapsed 38m 47s | ETA 16h 14m 32s
+Recycling binning worker pool after generation 14 (800 completed tasks)
+Binning: 115,000,000 / ~2,874,258,991 eligible reads | 4.0% | elapsed 40m 32s | ETA 16h 12m 44s
+Binning: 120,000,000 / ~2,874,258,991 eligible reads | 4.2% | elapsed 42m 17s | ETA 16h 10m 29s
+Recycling binning worker pool after generation 15 (800 completed tasks)
+Binning: 125,000,000 / ~2,874,258,991 eligible reads | 4.3% | elapsed 44m 05s | ETA 16h 09m 36s
+Recycling binning worker pool after generation 16 (800 completed tasks)
+Binning: 130,000,000 / ~2,874,258,991 eligible reads | 4.5% | elapsed 45m 51s | ETA 16h 08m 02s
+Binning: 135,000,000 / ~2,874,258,991 eligible reads | 4.7% | elapsed 47m 32s | ETA 16h 04m 37s
+Recycling binning worker pool after generation 17 (800 completed tasks)
+Binning: 140,000,000 / ~2,874,258,991 eligible reads | 4.9% | elapsed 49m 16s | ETA 16h 02m 08s
+Recycling binning worker pool after generation 18 (800 completed tasks)
+Binning: 145,000,000 / ~2,874,258,991 eligible reads | 5.0% | elapsed 51m 03s | ETA 16h 00m 57s
+Binning: 150,000,000 / ~2,874,258,991 eligible reads | 5.2% | elapsed 52m 48s | ETA 15h 58m 48s
+Recycling binning worker pool after generation 19 (800 completed tasks)
+Binning: 155,000,000 / ~2,874,258,991 eligible reads | 5.4% | elapsed 54m 34s | ETA 15h 57m 17s
+Binning: 160,000,000 / ~2,874,258,991 eligible reads | 5.6% | elapsed 56m 19s | ETA 15h 55m 15s
+Recycling binning worker pool after generation 20 (800 completed tasks)
+Binning: 165,000,000 / ~2,874,258,991 eligible reads | 5.7% | elapsed 58m 08s | ETA 15h 54m 24s
+Recycling binning worker pool after generation 21 (800 completed tasks)
+Binning: 170,000,000 / ~2,874,258,991 eligible reads | 5.9% | elapsed 59m 53s | ETA 15h 52m 38s
+Binning: 175,000,000 / ~2,874,258,991 eligible reads | 6.1% | elapsed 1h 01m 38s | ETA 15h 50m 35s
+Recycling binning worker pool after generation 22 (800 completed tasks)
+Binning: 180,000,000 / ~2,874,258,991 eligible reads | 6.3% | elapsed 1h 03m 24s | ETA 15h 49m 01s
+Recycling binning worker pool after generation 23 (800 completed tasks)
+Binning: 185,000,000 / ~2,874,258,991 eligible reads | 6.4% | elapsed 1h 05m 12s | ETA 15h 47m 49s
+Binning: 190,000,000 / ~2,874,258,991 eligible reads | 6.6% | elapsed 1h 06m 57s | ETA 15h 45m 56s
+Recycling binning worker pool after generation 24 (800 completed tasks)
+Binning: 195,000,000 / ~2,874,258,991 eligible reads | 6.8% | elapsed 1h 08m 43s | ETA 15h 44m 04s
+Binning: 200,000,000 / ~2,874,258,991 eligible reads | 7.0% | elapsed 1h 10m 27s | ETA 15h 41m 58s
+Recycling binning worker pool after generation 25 (800 completed tasks)
+Binning: 205,000,000 / ~2,874,258,991 eligible reads | 7.1% | elapsed 1h 12m 15s | ETA 15h 40m 51s
+Recycling binning worker pool after generation 26 (800 completed tasks)
+Binning: 210,000,000 / ~2,874,258,991 eligible reads | 7.3% | elapsed 1h 14m 01s | ETA 15h 39m 07s
+Binning: 215,000,000 / ~2,874,258,991 eligible reads | 7.5% | elapsed 1h 15m 46s | ETA 15h 37m 08s
+Recycling binning worker pool after generation 27 (800 completed tasks)
+Binning: 220,000,000 / ~2,874,258,991 eligible reads | 7.7% | elapsed 1h 17m 31s | ETA 15h 35m 17s
+Recycling binning worker pool after generation 28 (800 completed tasks)
+Binning: 225,000,000 / ~2,874,258,991 eligible reads | 7.8% | elapsed 1h 19m 19s | ETA 15h 33m 51s
+Binning: 230,000,000 / ~2,874,258,991 eligible reads | 8.0% | elapsed 1h 21m 04s | ETA 15h 31m 58s
+Recycling binning worker pool after generation 29 (800 completed tasks)
+Binning: 235,000,000 / ~2,874,258,991 eligible reads | 8.2% | elapsed 1h 22m 50s | ETA 15h 30m 15s
+Binning: 240,000,000 / ~2,874,258,991 eligible reads | 8.3% | elapsed 1h 24m 34s | ETA 15h 28m 09s
+Recycling binning worker pool after generation 30 (800 completed tasks)
+Binning: 245,000,000 / ~2,874,258,991 eligible reads | 8.5% | elapsed 1h 26m 21s | ETA 15h 26m 46s
+Recycling binning worker pool after generation 31 (800 completed tasks)
+Binning: 250,000,000 / ~2,874,258,991 eligible reads | 8.7% | elapsed 1h 28m 06s | ETA 15h 24m 52s
+Binning: 255,000,000 / ~2,874,258,991 eligible reads | 8.9% | elapsed 1h 29m 51s | ETA 15h 22m 54s
+Recycling binning worker pool after generation 32 (800 completed tasks)
+Binning: 260,000,000 / ~2,874,258,991 eligible reads | 9.0% | elapsed 1h 31m 36s | ETA 15h 21m 05s
+Recycling binning worker pool after generation 33 (800 completed tasks)
+Binning: 265,000,000 / ~2,874,258,991 eligible reads | 9.2% | elapsed 1h 33m 24s | ETA 15h 19m 42s
+Binning: 270,000,000 / ~2,874,258,991 eligible reads | 9.4% | elapsed 1h 35m 09s | ETA 15h 17m 48s
+Recycling binning worker pool after generation 34 (800 completed tasks)
+Binning: 275,000,000 / ~2,874,258,991 eligible reads | 9.6% | elapsed 1h 36m 55s | ETA 15h 16m 04s
+Binning: 280,000,000 / ~2,874,258,991 eligible reads | 9.7% | elapsed 1h 38m 40s | ETA 15h 14m 12s
+Recycling binning worker pool after generation 35 (800 completed tasks)
+Binning: 285,000,000 / ~2,874,258,991 eligible reads | 9.9% | elapsed 1h 40m 29s | ETA 15h 12m 52s
+Recycling binning worker pool after generation 36 (800 completed tasks)
+Binning: 290,000,000 / ~2,874,258,991 eligible reads | 10.1% | elapsed 1h 42m 14s | ETA 15h 11m 06s
+Binning: 295,000,000 / ~2,874,258,991 eligible reads | 10.3% | elapsed 1h 44m 00s | ETA 15h 09m 15s
+Recycling binning worker pool after generation 37 (800 completed tasks)
+Binning: 300,000,000 / ~2,874,258,991 eligible reads | 10.4% | elapsed 1h 45m 46s | ETA 15h 07m 33s
+Recycling binning worker pool after generation 38 (800 completed tasks)
+Binning: 305,000,000 / ~2,874,258,991 eligible reads | 10.6% | elapsed 1h 47m 34s | ETA 15h 06m 10s
+Binning: 310,000,000 / ~2,874,258,991 eligible reads | 10.8% | elapsed 1h 49m 19s | ETA 15h 04m 16s
+Recycling binning worker pool after generation 39 (800 completed tasks)
+Binning: 315,000,000 / ~2,874,258,991 eligible reads | 11.0% | elapsed 1h 51m 05s | ETA 15h 02m 30s
+Binning: 320,000,000 / ~2,874,258,991 eligible reads | 11.1% | elapsed 1h 52m 50s | ETA 15h 00m 36s
+Recycling binning worker pool after generation 40 (800 completed tasks)
+Binning: 325,000,000 / ~2,874,258,991 eligible reads | 11.3% | elapsed 1h 54m 38s | ETA 14h 59m 09s
+Recycling binning worker pool after generation 41 (800 completed tasks)
+Binning: 330,000,000 / ~2,874,258,991 eligible reads | 11.5% | elapsed 1h 56m 23s | ETA 14h 57m 20s
+Binning: 335,000,000 / ~2,874,258,991 eligible reads | 11.7% | elapsed 1h 58m 08s | ETA 14h 55m 25s
+Recycling binning worker pool after generation 42 (800 completed tasks)
+Binning: 340,000,000 / ~2,874,258,991 eligible reads | 11.8% | elapsed 1h 59m 54s | ETA 14h 53m 46s
+Recycling binning worker pool after generation 43 (800 completed tasks)
+Binning: 345,000,000 / ~2,874,258,991 eligible reads | 12.0% | elapsed 2h 01m 42s | ETA 14h 52m 15s
+Binning: 350,000,000 / ~2,874,258,991 eligible reads | 12.2% | elapsed 2h 03m 27s | ETA 14h 50m 19s
+Recycling binning worker pool after generation 44 (800 completed tasks)
+Binning: 355,000,000 / ~2,874,258,991 eligible reads | 12.4% | elapsed 2h 05m 13s | ETA 14h 48m 33s
+Binning: 360,000,000 / ~2,874,258,991 eligible reads | 12.5% | elapsed 2h 06m 57s | ETA 14h 46m 36s
+Recycling binning worker pool after generation 45 (800 completed tasks)
+Binning: 365,000,000 / ~2,874,258,991 eligible reads | 12.7% | elapsed 2h 08m 45s | ETA 14h 45m 06s
+Recycling binning worker pool after generation 46 (800 completed tasks)
+Binning: 370,000,000 / ~2,874,258,991 eligible reads | 12.9% | elapsed 2h 10m 29s | ETA 14h 43m 10s
+Binning: 375,000,000 / ~2,874,258,991 eligible reads | 13.0% | elapsed 2h 12m 14s | ETA 14h 41m 16s
+Recycling binning worker pool after generation 47 (800 completed tasks)
+Binning: 380,000,000 / ~2,874,258,991 eligible reads | 13.2% | elapsed 2h 14m 01s | ETA 14h 39m 37s
+Recycling binning worker pool after generation 48 (800 completed tasks)
+Binning: 385,000,000 / ~2,874,258,991 eligible reads | 13.4% | elapsed 2h 15m 48s | ETA 14h 38m 05s
+Binning: 390,000,000 / ~2,874,258,991 eligible reads | 13.6% | elapsed 2h 17m 33s | ETA 14h 36m 13s
+Recycling binning worker pool after generation 49 (800 completed tasks)
+Binning: 395,000,000 / ~2,874,258,991 eligible reads | 13.7% | elapsed 2h 19m 19s | ETA 14h 34m 27s
+Binning: 400,000,000 / ~2,874,258,991 eligible reads | 13.9% | elapsed 2h 21m 04s | ETA 14h 32m 34s
+Recycling binning worker pool after generation 50 (800 completed tasks)
+Binning: 405,000,000 / ~2,874,258,991 eligible reads | 14.1% | elapsed 2h 22m 53s | ETA 14h 31m 08s
+Recycling binning worker pool after generation 51 (800 completed tasks)
+Binning: 410,000,000 / ~2,874,258,991 eligible reads | 14.3% | elapsed 2h 24m 39s | ETA 14h 29m 22s
+Binning: 415,000,000 / ~2,874,258,991 eligible reads | 14.4% | elapsed 2h 26m 24s | ETA 14h 27m 31s
+Recycling binning worker pool after generation 52 (800 completed tasks)
+Binning: 420,000,000 / ~2,874,258,991 eligible reads | 14.6% | elapsed 2h 28m 10s | ETA 14h 25m 47s
+Recycling binning worker pool after generation 53 (800 completed tasks)
+Binning: 425,000,000 / ~2,874,258,991 eligible reads | 14.8% | elapsed 2h 29m 58s | ETA 14h 24m 15s
+Binning: 430,000,000 / ~2,874,258,991 eligible reads | 15.0% | elapsed 2h 31m 43s | ETA 14h 22m 26s
+Recycling binning worker pool after generation 54 (800 completed tasks)
+Binning: 435,000,000 / ~2,874,258,991 eligible reads | 15.1% | elapsed 2h 33m 30s | ETA 14h 20m 42s
+Binning: 440,000,000 / ~2,874,258,991 eligible reads | 15.3% | elapsed 2h 35m 15s | ETA 14h 18m 52s
+Recycling binning worker pool after generation 55 (800 completed tasks)
+Binning: 445,000,000 / ~2,874,258,991 eligible reads | 15.5% | elapsed 2h 37m 03s | ETA 14h 17m 20s
+Recycling binning worker pool after generation 56 (800 completed tasks)
+Binning: 450,000,000 / ~2,874,258,991 eligible reads | 15.7% | elapsed 2h 38m 49s | ETA 14h 15m 33s
+Binning: 455,000,000 / ~2,874,258,991 eligible reads | 15.8% | elapsed 2h 40m 34s | ETA 14h 13m 42s
+Recycling binning worker pool after generation 57 (800 completed tasks)
+Binning: 460,000,000 / ~2,874,258,991 eligible reads | 16.0% | elapsed 2h 42m 19s | ETA 14h 11m 54s
+Recycling binning worker pool after generation 58 (800 completed tasks)
+Binning: 465,000,000 / ~2,874,258,991 eligible reads | 16.2% | elapsed 2h 44m 06s | ETA 14h 10m 14s
+Binning: 470,000,000 / ~2,874,258,991 eligible reads | 16.4% | elapsed 2h 45m 49s | ETA 14h 08m 14s
+Recycling binning worker pool after generation 59 (800 completed tasks)
+Binning: 475,000,000 / ~2,874,258,991 eligible reads | 16.5% | elapsed 2h 47m 36s | ETA 14h 06m 31s
+Binning: 480,000,000 / ~2,874,258,991 eligible reads | 16.7% | elapsed 2h 49m 20s | ETA 14h 04m 39s
+Recycling binning worker pool after generation 60 (800 completed tasks)
+Binning: 485,000,000 / ~2,874,258,991 eligible reads | 16.9% | elapsed 2h 51m 08s | ETA 14h 03m 01s
+Recycling binning worker pool after generation 61 (800 completed tasks)
+Binning: 490,000,000 / ~2,874,258,991 eligible reads | 17.0% | elapsed 2h 52m 53s | ETA 14h 01m 15s
+Binning: 495,000,000 / ~2,874,258,991 eligible reads | 17.2% | elapsed 2h 54m 39s | ETA 13h 59m 27s
+Recycling binning worker pool after generation 62 (800 completed tasks)
+Binning: 500,000,000 / ~2,874,258,991 eligible reads | 17.4% | elapsed 2h 56m 25s | ETA 13h 57m 42s
+Recycling binning worker pool after generation 63 (800 completed tasks)
+Binning: 505,000,000 / ~2,874,258,991 eligible reads | 17.6% | elapsed 2h 58m 13s | ETA 13h 56m 07s
+Binning: 510,000,000 / ~2,874,258,991 eligible reads | 17.7% | elapsed 2h 59m 57s | ETA 13h 54m 14s
+Recycling binning worker pool after generation 64 (800 completed tasks)
+Binning: 515,000,000 / ~2,874,258,991 eligible reads | 17.9% | elapsed 3h 01m 43s | ETA 13h 52m 28s
+Binning: 520,000,000 / ~2,874,258,991 eligible reads | 18.1% | elapsed 3h 03m 27s | ETA 13h 50m 34s
+Recycling binning worker pool after generation 65 (800 completed tasks)
+Binning: 525,000,000 / ~2,874,258,991 eligible reads | 18.3% | elapsed 3h 05m 15s | ETA 13h 48m 58s
+Recycling binning worker pool after generation 66 (800 completed tasks)
+Binning: 530,000,000 / ~2,874,258,991 eligible reads | 18.4% | elapsed 3h 07m 01s | ETA 13h 47m 13s
+Binning: 535,000,000 / ~2,874,258,991 eligible reads | 18.6% | elapsed 3h 08m 46s | ETA 13h 45m 23s
+Recycling binning worker pool after generation 67 (800 completed tasks)
+Binning: 540,000,000 / ~2,874,258,991 eligible reads | 18.8% | elapsed 3h 10m 32s | ETA 13h 43m 38s
+Recycling binning worker pool after generation 68 (800 completed tasks)
+Binning: 545,000,000 / ~2,874,258,991 eligible reads | 19.0% | elapsed 3h 12m 20s | ETA 13h 42m 01s
+Binning: 550,000,000 / ~2,874,258,991 eligible reads | 19.1% | elapsed 3h 14m 05s | ETA 13h 40m 13s
+Recycling binning worker pool after generation 69 (800 completed tasks)
+Binning: 555,000,000 / ~2,874,258,991 eligible reads | 19.3% | elapsed 3h 15m 52s | ETA 13h 38m 28s
+Binning: 560,000,000 / ~2,874,258,991 eligible reads | 19.5% | elapsed 3h 17m 40s | ETA 13h 36m 52s
+Recycling binning worker pool after generation 70 (800 completed tasks)
+Binning: 565,000,000 / ~2,874,258,991 eligible reads | 19.7% | elapsed 3h 19m 29s | ETA 13h 35m 19s
+Recycling binning worker pool after generation 71 (800 completed tasks)
+Binning: 570,000,000 / ~2,874,258,991 eligible reads | 19.8% | elapsed 3h 21m 15s | ETA 13h 33m 32s
+Binning: 575,000,000 / ~2,874,258,991 eligible reads | 20.0% | elapsed 3h 23m 00s | ETA 13h 31m 43s
+Recycling binning worker pool after generation 72 (800 completed tasks)
+Binning: 580,000,000 / ~2,874,258,991 eligible reads | 20.2% | elapsed 3h 24m 46s | ETA 13h 30m 01s
+Recycling binning worker pool after generation 73 (800 completed tasks)
+Binning: 585,000,000 / ~2,874,258,991 eligible reads | 20.4% | elapsed 3h 26m 34s | ETA 13h 28m 23s
+Binning: 590,000,000 / ~2,874,258,991 eligible reads | 20.5% | elapsed 3h 28m 19s | ETA 13h 26m 31s
+Recycling binning worker pool after generation 74 (800 completed tasks)
+Binning: 595,000,000 / ~2,874,258,991 eligible reads | 20.7% | elapsed 3h 30m 04s | ETA 13h 24m 43s
+Binning: 600,000,000 / ~2,874,258,991 eligible reads | 20.9% | elapsed 3h 31m 49s | ETA 13h 22m 52s
+Recycling binning worker pool after generation 75 (800 completed tasks)
+Binning: 605,000,000 / ~2,874,258,991 eligible reads | 21.0% | elapsed 3h 33m 37s | ETA 13h 21m 14s
+Recycling binning worker pool after generation 76 (800 completed tasks)
+Binning: 610,000,000 / ~2,874,258,991 eligible reads | 21.2% | elapsed 3h 35m 23s | ETA 13h 19m 29s
+Binning: 615,000,000 / ~2,874,258,991 eligible reads | 21.4% | elapsed 3h 37m 08s | ETA 13h 17m 39s
+Recycling binning worker pool after generation 77 (800 completed tasks)
+Binning: 620,000,000 / ~2,874,258,991 eligible reads | 21.6% | elapsed 3h 38m 55s | ETA 13h 15m 56s
+Recycling binning worker pool after generation 78 (800 completed tasks)
+Binning: 625,000,000 / ~2,874,258,991 eligible reads | 21.7% | elapsed 3h 40m 43s | ETA 13h 14m 18s
+Binning: 630,000,000 / ~2,874,258,991 eligible reads | 21.9% | elapsed 3h 42m 28s | ETA 13h 12m 30s
+Recycling binning worker pool after generation 79 (800 completed tasks)
+Binning: 635,000,000 / ~2,874,258,991 eligible reads | 22.1% | elapsed 3h 44m 14s | ETA 13h 10m 45s
+Binning: 640,000,000 / ~2,874,258,991 eligible reads | 22.3% | elapsed 3h 46m 00s | ETA 13h 08m 57s
+Recycling binning worker pool after generation 80 (800 completed tasks)
+Binning: 645,000,000 / ~2,874,258,991 eligible reads | 22.4% | elapsed 3h 47m 48s | ETA 13h 07m 19s
+Recycling binning worker pool after generation 81 (800 completed tasks)
+Binning: 650,000,000 / ~2,874,258,991 eligible reads | 22.6% | elapsed 3h 49m 34s | ETA 13h 05m 34s
+Binning: 655,000,000 / ~2,874,258,991 eligible reads | 22.8% | elapsed 3h 51m 19s | ETA 13h 03m 43s
+Recycling binning worker pool after generation 82 (800 completed tasks)
+Binning: 660,000,000 / ~2,874,258,991 eligible reads | 23.0% | elapsed 3h 53m 04s | ETA 13h 01m 54s
+Recycling binning worker pool after generation 83 (800 completed tasks)
+Binning: 665,000,000 / ~2,874,258,991 eligible reads | 23.1% | elapsed 3h 54m 50s | ETA 13h 00m 10s
+Binning: 670,000,000 / ~2,874,258,991 eligible reads | 23.3% | elapsed 3h 56m 34s | ETA 12h 58m 18s
+Recycling binning worker pool after generation 84 (800 completed tasks)
+Binning: 675,000,000 / ~2,874,258,991 eligible reads | 23.5% | elapsed 3h 58m 20s | ETA 12h 56m 32s
+Binning: 680,000,000 / ~2,874,258,991 eligible reads | 23.7% | elapsed 4h 00m 05s | ETA 12h 54m 43s
+Recycling binning worker pool after generation 85 (800 completed tasks)
+Binning: 685,000,000 / ~2,874,258,991 eligible reads | 23.8% | elapsed 4h 01m 54s | ETA 12h 53m 06s
+Recycling binning worker pool after generation 86 (800 completed tasks)
+Binning: 690,000,000 / ~2,874,258,991 eligible reads | 24.0% | elapsed 4h 03m 40s | ETA 12h 51m 20s
+Binning: 695,000,000 / ~2,874,258,991 eligible reads | 24.2% | elapsed 4h 05m 25s | ETA 12h 49m 31s
+Recycling binning worker pool after generation 87 (800 completed tasks)
+Binning: 700,000,000 / ~2,874,258,991 eligible reads | 24.4% | elapsed 4h 07m 12s | ETA 12h 47m 48s
+Recycling binning worker pool after generation 88 (800 completed tasks)
+Binning: 705,000,000 / ~2,874,258,991 eligible reads | 24.5% | elapsed 4h 08m 54s | ETA 12h 45m 52s
+Binning: 710,000,000 / ~2,874,258,991 eligible reads | 24.7% | elapsed 4h 10m 38s | ETA 12h 44m 00s
+Recycling binning worker pool after generation 89 (800 completed tasks)
+Binning: 715,000,000 / ~2,874,258,991 eligible reads | 24.9% | elapsed 4h 12m 25s | ETA 12h 42m 17s
+Binning: 720,000,000 / ~2,874,258,991 eligible reads | 25.0% | elapsed 4h 14m 10s | ETA 12h 40m 29s
+Recycling binning worker pool after generation 90 (800 completed tasks)
+Binning: 725,000,000 / ~2,874,258,991 eligible reads | 25.2% | elapsed 4h 15m 59s | ETA 12h 38m 51s
+Recycling binning worker pool after generation 91 (800 completed tasks)
+Binning: 730,000,000 / ~2,874,258,991 eligible reads | 25.4% | elapsed 4h 17m 45s | ETA 12h 37m 07s
+Binning: 735,000,000 / ~2,874,258,991 eligible reads | 25.6% | elapsed 4h 19m 30s | ETA 12h 35m 17s
+Recycling binning worker pool after generation 92 (800 completed tasks)
+Binning: 740,000,000 / ~2,874,258,991 eligible reads | 25.7% | elapsed 4h 21m 17s | ETA 12h 33m 34s
+Recycling binning worker pool after generation 93 (800 completed tasks)
+Binning: 745,000,000 / ~2,874,258,991 eligible reads | 25.9% | elapsed 4h 23m 05s | ETA 12h 31m 55s
+Binning: 750,000,000 / ~2,874,258,991 eligible reads | 26.1% | elapsed 4h 24m 50s | ETA 12h 30m 07s
+Recycling binning worker pool after generation 94 (800 completed tasks)
+Binning: 755,000,000 / ~2,874,258,991 eligible reads | 26.3% | elapsed 4h 26m 36s | ETA 12h 28m 21s
+Binning: 760,000,000 / ~2,874,258,991 eligible reads | 26.4% | elapsed 4h 28m 21s | ETA 12h 26m 32s
+Recycling binning worker pool after generation 95 (800 completed tasks)
+Binning: 765,000,000 / ~2,874,258,991 eligible reads | 26.6% | elapsed 4h 30m 10s | ETA 12h 24m 54s
+Recycling binning worker pool after generation 96 (800 completed tasks)
+Binning: 770,000,000 / ~2,874,258,991 eligible reads | 26.8% | elapsed 4h 31m 56s | ETA 12h 23m 07s
+Binning: 775,000,000 / ~2,874,258,991 eligible reads | 27.0% | elapsed 4h 33m 41s | ETA 12h 21m 19s
+Recycling binning worker pool after generation 97 (800 completed tasks)
+Binning: 780,000,000 / ~2,874,258,991 eligible reads | 27.1% | elapsed 4h 35m 27s | ETA 12h 19m 34s
+Recycling binning worker pool after generation 98 (800 completed tasks)
+Binning: 785,000,000 / ~2,874,258,991 eligible reads | 27.3% | elapsed 4h 37m 16s | ETA 12h 17m 57s
+Binning: 790,000,000 / ~2,874,258,991 eligible reads | 27.5% | elapsed 4h 39m 02s | ETA 12h 16m 10s
+Recycling binning worker pool after generation 99 (800 completed tasks)
+Binning: 795,000,000 / ~2,874,258,991 eligible reads | 27.7% | elapsed 4h 40m 48s | ETA 12h 14m 25s
+Binning: 800,000,000 / ~2,874,258,991 eligible reads | 27.8% | elapsed 4h 42m 33s | ETA 12h 12m 37s
+Recycling binning worker pool after generation 100 (800 completed tasks)
+Binning: 805,000,000 / ~2,874,258,991 eligible reads | 28.0% | elapsed 4h 44m 22s | ETA 12h 10m 59s
+Recycling binning worker pool after generation 101 (800 completed tasks)
+Binning: 810,000,000 / ~2,874,258,991 eligible reads | 28.2% | elapsed 4h 46m 08s | ETA 12h 09m 13s
+Binning: 815,000,000 / ~2,874,258,991 eligible reads | 28.4% | elapsed 4h 47m 54s | ETA 12h 07m 25s
+Recycling binning worker pool after generation 102 (800 completed tasks)
+Binning: 820,000,000 / ~2,874,258,991 eligible reads | 28.5% | elapsed 4h 49m 40s | ETA 12h 05m 40s
+Recycling binning worker pool after generation 103 (800 completed tasks)
+Binning: 825,000,000 / ~2,874,258,991 eligible reads | 28.7% | elapsed 4h 51m 28s | ETA 12h 03m 59s
+Binning: 830,000,000 / ~2,874,258,991 eligible reads | 28.9% | elapsed 4h 53m 11s | ETA 12h 02m 07s
+Recycling binning worker pool after generation 104 (800 completed tasks)
+Binning: 835,000,000 / ~2,874,258,991 eligible reads | 29.1% | elapsed 4h 54m 57s | ETA 12h 00m 20s
+Binning: 840,000,000 / ~2,874,258,991 eligible reads | 29.2% | elapsed 4h 56m 41s | ETA 11h 58m 29s
+Recycling binning worker pool after generation 105 (800 completed tasks)
+Binning: 845,000,000 / ~2,874,258,991 eligible reads | 29.4% | elapsed 4h 58m 29s | ETA 11h 56m 49s
+Recycling binning worker pool after generation 106 (800 completed tasks)
+Binning: 850,000,000 / ~2,874,258,991 eligible reads | 29.6% | elapsed 5h 00m 15s | ETA 11h 55m 03s
+Binning: 855,000,000 / ~2,874,258,991 eligible reads | 29.7% | elapsed 5h 02m 00s | ETA 11h 53m 14s
+Recycling binning worker pool after generation 107 (800 completed tasks)
+Binning: 860,000,000 / ~2,874,258,991 eligible reads | 29.9% | elapsed 5h 04m 16s | ETA 11h 52m 40s
+Recycling binning worker pool after generation 108 (800 completed tasks)
+Binning: 865,000,000 / ~2,874,258,991 eligible reads | 30.1% | elapsed 5h 06m 05s | ETA 11h 50m 58s
+Binning: 870,000,000 / ~2,874,258,991 eligible reads | 30.3% | elapsed 5h 07m 50s | ETA 11h 49m 10s
+Recycling binning worker pool after generation 109 (800 completed tasks)
+Binning: 875,000,000 / ~2,874,258,991 eligible reads | 30.4% | elapsed 5h 09m 34s | ETA 11h 47m 19s
+Binning: 880,000,000 / ~2,874,258,991 eligible reads | 30.6% | elapsed 5h 11m 18s | ETA 11h 45m 29s
+Recycling binning worker pool after generation 110 (800 completed tasks)
+Binning: 885,000,000 / ~2,874,258,991 eligible reads | 30.8% | elapsed 5h 13m 07s | ETA 11h 43m 48s
+Recycling binning worker pool after generation 111 (800 completed tasks)
+Binning: 890,000,000 / ~2,874,258,991 eligible reads | 31.0% | elapsed 5h 14m 53s | ETA 11h 42m 01s
+Binning: 895,000,000 / ~2,874,258,991 eligible reads | 31.1% | elapsed 5h 16m 37s | ETA 11h 40m 12s
+Recycling binning worker pool after generation 112 (800 completed tasks)
+Binning: 900,000,000 / ~2,874,258,991 eligible reads | 31.3% | elapsed 5h 18m 23s | ETA 11h 38m 25s
+Recycling binning worker pool after generation 113 (800 completed tasks)
+Binning: 905,000,000 / ~2,874,258,991 eligible reads | 31.5% | elapsed 5h 20m 11s | ETA 11h 36m 43s
+Binning: 910,000,000 / ~2,874,258,991 eligible reads | 31.7% | elapsed 5h 21m 56s | ETA 11h 34m 55s
+Recycling binning worker pool after generation 114 (800 completed tasks)
+Binning: 915,000,000 / ~2,874,258,991 eligible reads | 31.8% | elapsed 5h 23m 42s | ETA 11h 33m 07s
+Binning: 920,000,000 / ~2,874,258,991 eligible reads | 32.0% | elapsed 5h 25m 27s | ETA 11h 31m 19s
+Recycling binning worker pool after generation 115 (800 completed tasks)
+Binning: 925,000,000 / ~2,874,258,991 eligible reads | 32.2% | elapsed 5h 27m 15s | ETA 11h 29m 37s
+Recycling binning worker pool after generation 116 (800 completed tasks)
+Binning: 930,000,000 / ~2,874,258,991 eligible reads | 32.4% | elapsed 5h 29m 01s | ETA 11h 27m 50s
+Binning: 935,000,000 / ~2,874,258,991 eligible reads | 32.5% | elapsed 5h 30m 45s | ETA 11h 26m 01s
+Recycling binning worker pool after generation 117 (800 completed tasks)
+Binning: 940,000,000 / ~2,874,258,991 eligible reads | 32.7% | elapsed 5h 32m 31s | ETA 11h 24m 15s
+Recycling binning worker pool after generation 118 (800 completed tasks)
+Binning: 945,000,000 / ~2,874,258,991 eligible reads | 32.9% | elapsed 5h 34m 20s | ETA 11h 22m 34s
+Binning: 950,000,000 / ~2,874,258,991 eligible reads | 33.1% | elapsed 5h 36m 04s | ETA 11h 20m 43s
+Recycling binning worker pool after generation 119 (800 completed tasks)
+Binning: 955,000,000 / ~2,874,258,991 eligible reads | 33.2% | elapsed 5h 37m 49s | ETA 11h 18m 55s
+Binning: 960,000,000 / ~2,874,258,991 eligible reads | 33.4% | elapsed 5h 39m 34s | ETA 11h 17m 06s
+Recycling binning worker pool after generation 120 (800 completed tasks)
+Binning: 965,000,000 / ~2,874,258,991 eligible reads | 33.6% | elapsed 5h 41m 22s | ETA 11h 15m 23s
+Recycling binning worker pool after generation 121 (800 completed tasks)
+Binning: 970,000,000 / ~2,874,258,991 eligible reads | 33.7% | elapsed 5h 43m 08s | ETA 11h 13m 37s
+Binning: 975,000,000 / ~2,874,258,991 eligible reads | 33.9% | elapsed 5h 44m 52s | ETA 11h 11m 48s
+Recycling binning worker pool after generation 122 (800 completed tasks)
+Binning: 980,000,000 / ~2,874,258,991 eligible reads | 34.1% | elapsed 5h 46m 40s | ETA 11h 10m 04s
+Recycling binning worker pool after generation 123 (800 completed tasks)
+Binning: 985,000,000 / ~2,874,258,991 eligible reads | 34.3% | elapsed 5h 48m 26s | ETA 11h 08m 19s
+Binning: 990,000,000 / ~2,874,258,991 eligible reads | 34.4% | elapsed 5h 50m 10s | ETA 11h 06m 29s
+Recycling binning worker pool after generation 124 (800 completed tasks)
+Binning: 995,000,000 / ~2,874,258,991 eligible reads | 34.6% | elapsed 5h 51m 55s | ETA 11h 04m 41s
+Binning: 1,000,000,000 / ~2,874,258,991 eligible reads | 34.8% | elapsed 5h 53m 40s | ETA 11h 02m 51s
+Recycling binning worker pool after generation 125 (800 completed tasks)
+Binning: 1,005,000,000 / ~2,874,258,991 eligible reads | 35.0% | elapsed 5h 55m 28s | ETA 11h 01m 09s
+Recycling binning worker pool after generation 126 (800 completed tasks)
+Binning: 1,010,000,000 / ~2,874,258,991 eligible reads | 35.1% | elapsed 5h 57m 14s | ETA 10h 59m 23s
+Binning: 1,015,000,000 / ~2,874,258,991 eligible reads | 35.3% | elapsed 5h 58m 58s | ETA 10h 57m 34s
+Recycling binning worker pool after generation 127 (800 completed tasks)
+Binning: 1,020,000,000 / ~2,874,258,991 eligible reads | 35.5% | elapsed 6h 00m 45s | ETA 10h 55m 48s
+Recycling binning worker pool after generation 128 (800 completed tasks)
+Binning: 1,025,000,000 / ~2,874,258,991 eligible reads | 35.7% | elapsed 6h 02m 33s | ETA 10h 54m 05s
+Binning: 1,030,000,000 / ~2,874,258,991 eligible reads | 35.8% | elapsed 6h 04m 17s | ETA 10h 52m 16s
+Recycling binning worker pool after generation 129 (800 completed tasks)
+Binning: 1,035,000,000 / ~2,874,258,991 eligible reads | 36.0% | elapsed 6h 06m 02s | ETA 10h 50m 29s
+Binning: 1,040,000,000 / ~2,874,258,991 eligible reads | 36.2% | elapsed 6h 07m 46s | ETA 10h 48m 39s
+Recycling binning worker pool after generation 130 (800 completed tasks)
+Binning: 1,045,000,000 / ~2,874,258,991 eligible reads | 36.4% | elapsed 6h 09m 35s | ETA 10h 46m 56s
+Recycling binning worker pool after generation 131 (800 completed tasks)
+Binning: 1,050,000,000 / ~2,874,258,991 eligible reads | 36.5% | elapsed 6h 11m 20s | ETA 10h 45m 09s
+Binning: 1,055,000,000 / ~2,874,258,991 eligible reads | 36.7% | elapsed 6h 13m 06s | ETA 10h 43m 22s
+Recycling binning worker pool after generation 132 (800 completed tasks)
+Binning: 1,060,000,000 / ~2,874,258,991 eligible reads | 36.9% | elapsed 6h 14m 51s | ETA 10h 41m 36s
+Recycling binning worker pool after generation 133 (800 completed tasks)
+Binning: 1,065,000,000 / ~2,874,258,991 eligible reads | 37.1% | elapsed 6h 16m 40s | ETA 10h 39m 54s
+Binning: 1,070,000,000 / ~2,874,258,991 eligible reads | 37.2% | elapsed 6h 18m 25s | ETA 10h 38m 05s
+Recycling binning worker pool after generation 134 (800 completed tasks)
+Binning: 1,075,000,000 / ~2,874,258,991 eligible reads | 37.4% | elapsed 6h 20m 11s | ETA 10h 36m 20s
+Binning: 1,080,000,000 / ~2,874,258,991 eligible reads | 37.6% | elapsed 6h 21m 56s | ETA 10h 34m 31s
+Recycling binning worker pool after generation 135 (800 completed tasks)
+Binning: 1,085,000,000 / ~2,874,258,991 eligible reads | 37.7% | elapsed 6h 23m 44s | ETA 10h 32m 49s
+Recycling binning worker pool after generation 136 (800 completed tasks)
+Binning: 1,090,000,000 / ~2,874,258,991 eligible reads | 37.9% | elapsed 6h 25m 30s | ETA 10h 31m 02s
+Binning: 1,095,000,000 / ~2,874,258,991 eligible reads | 38.1% | elapsed 6h 27m 15s | ETA 10h 29m 14s
+Recycling binning worker pool after generation 137 (800 completed tasks)
+Binning: 1,100,000,000 / ~2,874,258,991 eligible reads | 38.3% | elapsed 6h 29m 01s | ETA 10h 27m 27s
+Recycling binning worker pool after generation 138 (800 completed tasks)
+Binning: 1,105,000,000 / ~2,874,258,991 eligible reads | 38.4% | elapsed 6h 30m 49s | ETA 10h 25m 45s
+Binning: 1,110,000,000 / ~2,874,258,991 eligible reads | 38.6% | elapsed 6h 32m 34s | ETA 10h 23m 57s
+Recycling binning worker pool after generation 139 (800 completed tasks)
+Binning: 1,115,000,000 / ~2,874,258,991 eligible reads | 38.8% | elapsed 6h 34m 20s | ETA 10h 22m 10s
+Binning: 1,120,000,000 / ~2,874,258,991 eligible reads | 39.0% | elapsed 6h 36m 04s | ETA 10h 20m 22s
+Recycling binning worker pool after generation 140 (800 completed tasks)
+Binning: 1,125,000,000 / ~2,874,258,991 eligible reads | 39.1% | elapsed 6h 37m 53s | ETA 10h 18m 39s
+Recycling binning worker pool after generation 141 (800 completed tasks)
+Binning: 1,130,000,000 / ~2,874,258,991 eligible reads | 39.3% | elapsed 6h 39m 38s | ETA 10h 16m 53s
+Binning: 1,135,000,000 / ~2,874,258,991 eligible reads | 39.5% | elapsed 6h 41m 23s | ETA 10h 15m 04s
+Recycling binning worker pool after generation 142 (800 completed tasks)
+Binning: 1,140,000,000 / ~2,874,258,991 eligible reads | 39.7% | elapsed 6h 43m 09s | ETA 10h 13m 19s
+Recycling binning worker pool after generation 143 (800 completed tasks)
+Binning: 1,145,000,000 / ~2,874,258,991 eligible reads | 39.8% | elapsed 6h 44m 56s | ETA 10h 11m 34s
+Binning: 1,150,000,000 / ~2,874,258,991 eligible reads | 40.0% | elapsed 6h 46m 41s | ETA 10h 09m 45s
+Recycling binning worker pool after generation 144 (800 completed tasks)
+Binning: 1,155,000,000 / ~2,874,258,991 eligible reads | 40.2% | elapsed 6h 48m 25s | ETA 10h 07m 56s
+Binning: 1,160,000,000 / ~2,874,258,991 eligible reads | 40.4% | elapsed 6h 50m 09s | ETA 10h 06m 07s
+Recycling binning worker pool after generation 145 (800 completed tasks)
+Binning: 1,165,000,000 / ~2,874,258,991 eligible reads | 40.5% | elapsed 6h 51m 57s | ETA 10h 04m 24s
+Recycling binning worker pool after generation 146 (800 completed tasks)
+Binning: 1,170,000,000 / ~2,874,258,991 eligible reads | 40.7% | elapsed 6h 53m 43s | ETA 10h 02m 38s
+Binning: 1,175,000,000 / ~2,874,258,991 eligible reads | 40.9% | elapsed 6h 55m 28s | ETA 10h 00m 50s
+Recycling binning worker pool after generation 147 (800 completed tasks)
+Binning: 1,180,000,000 / ~2,874,258,991 eligible reads | 41.1% | elapsed 6h 57m 14s | ETA 9h 59m 04s
+Recycling binning worker pool after generation 148 (800 completed tasks)
+Binning: 1,185,000,000 / ~2,874,258,991 eligible reads | 41.2% | elapsed 6h 59m 02s | ETA 9h 57m 20s
+Binning: 1,190,000,000 / ~2,874,258,991 eligible reads | 41.4% | elapsed 7h 00m 46s | ETA 9h 55m 32s
+Recycling binning worker pool after generation 149 (800 completed tasks)
+Binning: 1,195,000,000 / ~2,874,258,991 eligible reads | 41.6% | elapsed 7h 02m 32s | ETA 9h 53m 45s
+Binning: 1,200,000,000 / ~2,874,258,991 eligible reads | 41.7% | elapsed 7h 04m 16s | ETA 9h 51m 57s
+Recycling binning worker pool after generation 150 (800 completed tasks)
+Binning: 1,205,000,000 / ~2,874,258,991 eligible reads | 41.9% | elapsed 7h 06m 04s | ETA 9h 50m 13s
+Recycling binning worker pool after generation 151 (800 completed tasks)
+Binning: 1,210,000,000 / ~2,874,258,991 eligible reads | 42.1% | elapsed 7h 07m 50s | ETA 9h 48m 27s
+Binning: 1,215,000,000 / ~2,874,258,991 eligible reads | 42.3% | elapsed 7h 09m 36s | ETA 9h 46m 41s
+Recycling binning worker pool after generation 152 (800 completed tasks)
+Binning: 1,220,000,000 / ~2,874,258,991 eligible reads | 42.4% | elapsed 7h 11m 23s | ETA 9h 44m 56s
+Recycling binning worker pool after generation 153 (800 completed tasks)
+Binning: 1,225,000,000 / ~2,874,258,991 eligible reads | 42.6% | elapsed 7h 13m 10s | ETA 9h 43m 12s
+Binning: 1,230,000,000 / ~2,874,258,991 eligible reads | 42.8% | elapsed 7h 14m 55s | ETA 9h 41m 24s
+Recycling binning worker pool after generation 154 (800 completed tasks)
+Binning: 1,235,000,000 / ~2,874,258,991 eligible reads | 43.0% | elapsed 7h 16m 42s | ETA 9h 39m 39s
+Binning: 1,240,000,000 / ~2,874,258,991 eligible reads | 43.1% | elapsed 7h 18m 26s | ETA 9h 37m 50s
+Recycling binning worker pool after generation 155 (800 completed tasks)
+Binning: 1,245,000,000 / ~2,874,258,991 eligible reads | 43.3% | elapsed 7h 20m 15s | ETA 9h 36m 07s
+Recycling binning worker pool after generation 156 (800 completed tasks)
+Binning: 1,250,000,000 / ~2,874,258,991 eligible reads | 43.5% | elapsed 7h 22m 00s | ETA 9h 34m 21s
+Binning: 1,255,000,000 / ~2,874,258,991 eligible reads | 43.7% | elapsed 7h 23m 44s | ETA 9h 32m 32s
+Recycling binning worker pool after generation 157 (800 completed tasks)
+Binning: 1,260,000,000 / ~2,874,258,991 eligible reads | 43.8% | elapsed 7h 25m 30s | ETA 9h 30m 46s
+Recycling binning worker pool after generation 158 (800 completed tasks)
+Binning: 1,265,000,000 / ~2,874,258,991 eligible reads | 44.0% | elapsed 7h 27m 18s | ETA 9h 29m 02s
+Binning: 1,270,000,000 / ~2,874,258,991 eligible reads | 44.2% | elapsed 7h 29m 03s | ETA 9h 27m 15s
+Recycling binning worker pool after generation 159 (800 completed tasks)
+Binning: 1,275,000,000 / ~2,874,258,991 eligible reads | 44.4% | elapsed 7h 30m 49s | ETA 9h 25m 28s
+Binning: 1,280,000,000 / ~2,874,258,991 eligible reads | 44.5% | elapsed 7h 32m 33s | ETA 9h 23m 40s
+Recycling binning worker pool after generation 160 (800 completed tasks)
+Binning: 1,285,000,000 / ~2,874,258,991 eligible reads | 44.7% | elapsed 7h 34m 22s | ETA 9h 21m 57s
+Recycling binning worker pool after generation 161 (800 completed tasks)
+Binning: 1,290,000,000 / ~2,874,258,991 eligible reads | 44.9% | elapsed 7h 36m 07s | ETA 9h 20m 09s
+Binning: 1,295,000,000 / ~2,874,258,991 eligible reads | 45.1% | elapsed 7h 37m 51s | ETA 9h 18m 21s
+Recycling binning worker pool after generation 162 (800 completed tasks)
+Binning: 1,300,000,000 / ~2,874,258,991 eligible reads | 45.2% | elapsed 7h 39m 37s | ETA 9h 16m 35s
+Recycling binning worker pool after generation 163 (800 completed tasks)
+Binning: 1,305,000,000 / ~2,874,258,991 eligible reads | 45.4% | elapsed 7h 41m 23s | ETA 9h 14m 49s
+Binning: 1,310,000,000 / ~2,874,258,991 eligible reads | 45.6% | elapsed 7h 43m 08s | ETA 9h 13m 01s
+Recycling binning worker pool after generation 164 (800 completed tasks)
+Binning: 1,315,000,000 / ~2,874,258,991 eligible reads | 45.8% | elapsed 7h 44m 53s | ETA 9h 11m 14s
+Binning: 1,320,000,000 / ~2,874,258,991 eligible reads | 45.9% | elapsed 7h 46m 38s | ETA 9h 09m 27s
+Recycling binning worker pool after generation 165 (800 completed tasks)
+Binning: 1,325,000,000 / ~2,874,258,991 eligible reads | 46.1% | elapsed 7h 48m 27s | ETA 9h 07m 44s
+Recycling binning worker pool after generation 166 (800 completed tasks)
+Binning: 1,330,000,000 / ~2,874,258,991 eligible reads | 46.3% | elapsed 7h 50m 11s | ETA 9h 05m 56s
+Binning: 1,335,000,000 / ~2,874,258,991 eligible reads | 46.4% | elapsed 7h 51m 56s | ETA 9h 04m 08s
+Recycling binning worker pool after generation 167 (800 completed tasks)
+Binning: 1,340,000,000 / ~2,874,258,991 eligible reads | 46.6% | elapsed 7h 53m 43s | ETA 9h 02m 23s
+Recycling binning worker pool after generation 168 (800 completed tasks)
+Binning: 1,345,000,000 / ~2,874,258,991 eligible reads | 46.8% | elapsed 7h 55m 31s | ETA 9h 00m 39s
+Binning: 1,350,000,000 / ~2,874,258,991 eligible reads | 47.0% | elapsed 7h 57m 17s | ETA 8h 58m 53s
+Recycling binning worker pool after generation 169 (800 completed tasks)
+Binning: 1,355,000,000 / ~2,874,258,991 eligible reads | 47.1% | elapsed 7h 59m 05s | ETA 8h 57m 09s
+Binning: 1,360,000,000 / ~2,874,258,991 eligible reads | 47.3% | elapsed 8h 00m 49s | ETA 8h 55m 22s
+Recycling binning worker pool after generation 170 (800 completed tasks)
+Binning: 1,365,000,000 / ~2,874,258,991 eligible reads | 47.5% | elapsed 8h 02m 38s | ETA 8h 53m 38s
+Recycling binning worker pool after generation 171 (800 completed tasks)
+Binning: 1,370,000,000 / ~2,874,258,991 eligible reads | 47.7% | elapsed 8h 04m 23s | ETA 8h 51m 51s
+Binning: 1,375,000,000 / ~2,874,258,991 eligible reads | 47.8% | elapsed 8h 06m 08s | ETA 8h 50m 04s
+Recycling binning worker pool after generation 172 (800 completed tasks)
+Binning: 1,380,000,000 / ~2,874,258,991 eligible reads | 48.0% | elapsed 8h 07m 55s | ETA 8h 48m 18s
+Recycling binning worker pool after generation 173 (800 completed tasks)
+Binning: 1,385,000,000 / ~2,874,258,991 eligible reads | 48.2% | elapsed 8h 09m 43s | ETA 8h 46m 35s
+Binning: 1,390,000,000 / ~2,874,258,991 eligible reads | 48.4% | elapsed 8h 11m 27s | ETA 8h 44m 46s
+Recycling binning worker pool after generation 174 (800 completed tasks)
+Binning: 1,395,000,000 / ~2,874,258,991 eligible reads | 48.5% | elapsed 8h 13m 12s | ETA 8h 43m 00s
+Binning: 1,400,000,000 / ~2,874,258,991 eligible reads | 48.7% | elapsed 8h 14m 57s | ETA 8h 41m 12s
+Recycling binning worker pool after generation 175 (800 completed tasks)
+Binning: 1,405,000,000 / ~2,874,258,991 eligible reads | 48.9% | elapsed 8h 16m 45s | ETA 8h 39m 28s
+Recycling binning worker pool after generation 176 (800 completed tasks)
+Binning: 1,410,000,000 / ~2,874,258,991 eligible reads | 49.1% | elapsed 8h 18m 31s | ETA 8h 37m 42s
+Binning: 1,415,000,000 / ~2,874,258,991 eligible reads | 49.2% | elapsed 8h 20m 16s | ETA 8h 35m 54s
+Recycling binning worker pool after generation 177 (800 completed tasks)
+Binning: 1,420,000,000 / ~2,874,258,991 eligible reads | 49.4% | elapsed 8h 22m 02s | ETA 8h 34m 09s
+Recycling binning worker pool after generation 178 (800 completed tasks)
+Binning: 1,425,000,000 / ~2,874,258,991 eligible reads | 49.6% | elapsed 8h 23m 49s | ETA 8h 32m 24s
+Binning: 1,430,000,000 / ~2,874,258,991 eligible reads | 49.8% | elapsed 8h 25m 34s | ETA 8h 30m 36s
+Recycling binning worker pool after generation 179 (800 completed tasks)
+Binning: 1,435,000,000 / ~2,874,258,991 eligible reads | 49.9% | elapsed 8h 27m 19s | ETA 8h 28m 50s
+Binning: 1,440,000,000 / ~2,874,258,991 eligible reads | 50.1% | elapsed 8h 29m 03s | ETA 8h 27m 01s
+Recycling binning worker pool after generation 180 (800 completed tasks)
+Binning: 1,445,000,000 / ~2,874,258,991 eligible reads | 50.3% | elapsed 8h 30m 49s | ETA 8h 25m 15s
+Recycling binning worker pool after generation 181 (800 completed tasks)
+Binning: 1,450,000,000 / ~2,874,258,991 eligible reads | 50.4% | elapsed 8h 32m 35s | ETA 8h 23m 29s
+Binning: 1,455,000,000 / ~2,874,258,991 eligible reads | 50.6% | elapsed 8h 34m 19s | ETA 8h 21m 41s
+Recycling binning worker pool after generation 182 (800 completed tasks)
+Binning: 1,460,000,000 / ~2,874,258,991 eligible reads | 50.8% | elapsed 8h 36m 06s | ETA 8h 19m 56s
+Recycling binning worker pool after generation 183 (800 completed tasks)
+Binning: 1,465,000,000 / ~2,874,258,991 eligible reads | 51.0% | elapsed 8h 37m 54s | ETA 8h 18m 11s
+Binning: 1,470,000,000 / ~2,874,258,991 eligible reads | 51.1% | elapsed 8h 39m 39s | ETA 8h 16m 24s
+Recycling binning worker pool after generation 184 (800 completed tasks)
+Binning: 1,475,000,000 / ~2,874,258,991 eligible reads | 51.3% | elapsed 8h 41m 25s | ETA 8h 14m 38s
+Binning: 1,480,000,000 / ~2,874,258,991 eligible reads | 51.5% | elapsed 8h 43m 09s | ETA 8h 12m 51s
+Recycling binning worker pool after generation 185 (800 completed tasks)
+Binning: 1,485,000,000 / ~2,874,258,991 eligible reads | 51.7% | elapsed 8h 44m 58s | ETA 8h 11m 08s
+Recycling binning worker pool after generation 186 (800 completed tasks)
+Binning: 1,490,000,000 / ~2,874,258,991 eligible reads | 51.8% | elapsed 8h 46m 45s | ETA 8h 09m 22s
+Binning: 1,495,000,000 / ~2,874,258,991 eligible reads | 52.0% | elapsed 8h 48m 29s | ETA 8h 07m 34s
+Recycling binning worker pool after generation 187 (800 completed tasks)
+Binning: 1,500,000,000 / ~2,874,258,991 eligible reads | 52.2% | elapsed 8h 50m 16s | ETA 8h 05m 49s
+Recycling binning worker pool after generation 188 (800 completed tasks)
+Binning: 1,505,000,000 / ~2,874,258,991 eligible reads | 52.4% | elapsed 8h 52m 03s | ETA 8h 04m 04s
+Binning: 1,510,000,000 / ~2,874,258,991 eligible reads | 52.5% | elapsed 8h 53m 48s | ETA 8h 02m 16s
+Recycling binning worker pool after generation 189 (800 completed tasks)
+Binning: 1,515,000,000 / ~2,874,258,991 eligible reads | 52.7% | elapsed 8h 55m 33s | ETA 8h 00m 30s
+Binning: 1,520,000,000 / ~2,874,258,991 eligible reads | 52.9% | elapsed 8h 57m 17s | ETA 7h 58m 42s
+Recycling binning worker pool after generation 190 (800 completed tasks)
+Binning: 1,525,000,000 / ~2,874,258,991 eligible reads | 53.1% | elapsed 8h 59m 05s | ETA 7h 56m 57s
+Recycling binning worker pool after generation 191 (800 completed tasks)
+Binning: 1,530,000,000 / ~2,874,258,991 eligible reads | 53.2% | elapsed 9h 00m 52s | ETA 7h 55m 13s
+Binning: 1,535,000,000 / ~2,874,258,991 eligible reads | 53.4% | elapsed 9h 02m 37s | ETA 7h 53m 25s
+Recycling binning worker pool after generation 192 (800 completed tasks)
+Binning: 1,540,000,000 / ~2,874,258,991 eligible reads | 53.6% | elapsed 9h 04m 22s | ETA 7h 51m 38s
+Recycling binning worker pool after generation 193 (800 completed tasks)
+Binning: 1,545,000,000 / ~2,874,258,991 eligible reads | 53.8% | elapsed 9h 06m 10s | ETA 7h 49m 54s
+Binning: 1,550,000,000 / ~2,874,258,991 eligible reads | 53.9% | elapsed 9h 07m 54s | ETA 7h 48m 06s
+Recycling binning worker pool after generation 194 (800 completed tasks)
+Binning: 1,555,000,000 / ~2,874,258,991 eligible reads | 54.1% | elapsed 9h 09m 39s | ETA 7h 46m 19s
+Binning: 1,560,000,000 / ~2,874,258,991 eligible reads | 54.3% | elapsed 9h 11m 22s | ETA 7h 44m 31s
+Recycling binning worker pool after generation 195 (800 completed tasks)
+Binning: 1,565,000,000 / ~2,874,258,991 eligible reads | 54.4% | elapsed 9h 13m 08s | ETA 7h 42m 45s
+Recycling binning worker pool after generation 196 (800 completed tasks)
+Binning: 1,570,000,000 / ~2,874,258,991 eligible reads | 54.6% | elapsed 9h 14m 53s | ETA 7h 40m 58s
+Binning: 1,575,000,000 / ~2,874,258,991 eligible reads | 54.8% | elapsed 9h 16m 37s | ETA 7h 39m 10s
+Recycling binning worker pool after generation 197 (800 completed tasks)
+Binning: 1,580,000,000 / ~2,874,258,991 eligible reads | 55.0% | elapsed 9h 18m 23s | ETA 7h 37m 24s
+Recycling binning worker pool after generation 198 (800 completed tasks)
+Binning: 1,585,000,000 / ~2,874,258,991 eligible reads | 55.1% | elapsed 9h 20m 12s | ETA 7h 35m 41s
+Binning: 1,590,000,000 / ~2,874,258,991 eligible reads | 55.3% | elapsed 9h 22m 07s | ETA 7h 34m 01s
+Recycling binning worker pool after generation 199 (800 completed tasks)
+Binning: 1,595,000,000 / ~2,874,258,991 eligible reads | 55.5% | elapsed 9h 23m 58s | ETA 7h 32m 19s
+Binning: 1,600,000,000 / ~2,874,258,991 eligible reads | 55.7% | elapsed 9h 25m 42s | ETA 7h 30m 32s
+Recycling binning worker pool after generation 200 (800 completed tasks)
+Binning: 1,605,000,000 / ~2,874,258,991 eligible reads | 55.8% | elapsed 9h 27m 30s | ETA 7h 28m 47s
+Recycling binning worker pool after generation 201 (800 completed tasks)
+Binning: 1,610,000,000 / ~2,874,258,991 eligible reads | 56.0% | elapsed 9h 29m 09s | ETA 7h 26m 56s
+Binning: 1,615,000,000 / ~2,874,258,991 eligible reads | 56.2% | elapsed 9h 30m 53s | ETA 7h 25m 08s
+Recycling binning worker pool after generation 202 (800 completed tasks)
+Binning: 1,620,000,000 / ~2,874,258,991 eligible reads | 56.4% | elapsed 9h 32m 39s | ETA 7h 23m 22s
+Recycling binning worker pool after generation 203 (800 completed tasks)
+Binning: 1,625,000,000 / ~2,874,258,991 eligible reads | 56.5% | elapsed 9h 34m 27s | ETA 7h 21m 37s
+Binning: 1,630,000,000 / ~2,874,258,991 eligible reads | 56.7% | elapsed 9h 36m 12s | ETA 7h 19m 51s
+Recycling binning worker pool after generation 204 (800 completed tasks)
+Binning: 1,635,000,000 / ~2,874,258,991 eligible reads | 56.9% | elapsed 9h 37m 58s | ETA 7h 18m 04s
+Binning: 1,640,000,000 / ~2,874,258,991 eligible reads | 57.1% | elapsed 9h 39m 42s | ETA 7h 16m 17s
+Recycling binning worker pool after generation 205 (800 completed tasks)
+Binning: 1,645,000,000 / ~2,874,258,991 eligible reads | 57.2% | elapsed 9h 41m 30s | ETA 7h 14m 32s
+Recycling binning worker pool after generation 206 (800 completed tasks)
+Binning: 1,650,000,000 / ~2,874,258,991 eligible reads | 57.4% | elapsed 9h 43m 15s | ETA 7h 12m 45s
+Binning: 1,655,000,000 / ~2,874,258,991 eligible reads | 57.6% | elapsed 9h 44m 59s | ETA 7h 10m 58s
+Recycling binning worker pool after generation 207 (800 completed tasks)
+Binning: 1,660,000,000 / ~2,874,258,991 eligible reads | 57.8% | elapsed 9h 46m 46s | ETA 7h 09m 13s
+Recycling binning worker pool after generation 208 (800 completed tasks)
+Binning: 1,665,000,000 / ~2,874,258,991 eligible reads | 57.9% | elapsed 9h 48m 34s | ETA 7h 07m 28s
+Binning: 1,670,000,000 / ~2,874,258,991 eligible reads | 58.1% | elapsed 9h 50m 19s | ETA 7h 05m 41s
+Recycling binning worker pool after generation 209 (800 completed tasks)
+Binning: 1,675,000,000 / ~2,874,258,991 eligible reads | 58.3% | elapsed 9h 52m 05s | ETA 7h 03m 55s
+Binning: 1,680,000,000 / ~2,874,258,991 eligible reads | 58.4% | elapsed 9h 53m 50s | ETA 7h 02m 08s
+Recycling binning worker pool after generation 210 (800 completed tasks)
+Binning: 1,685,000,000 / ~2,874,258,991 eligible reads | 58.6% | elapsed 9h 55m 38s | ETA 7h 00m 24s
+Recycling binning worker pool after generation 211 (800 completed tasks)
+Binning: 1,690,000,000 / ~2,874,258,991 eligible reads | 58.8% | elapsed 9h 57m 23s | ETA 6h 58m 37s
+Binning: 1,695,000,000 / ~2,874,258,991 eligible reads | 59.0% | elapsed 9h 59m 07s | ETA 6h 56m 49s
+Recycling binning worker pool after generation 212 (800 completed tasks)
+Binning: 1,700,000,000 / ~2,874,258,991 eligible reads | 59.1% | elapsed 10h 00m 52s | ETA 6h 55m 03s
+Recycling binning worker pool after generation 213 (800 completed tasks)
+Binning: 1,705,000,000 / ~2,874,258,991 eligible reads | 59.3% | elapsed 10h 02m 38s | ETA 6h 53m 17s
+Binning: 1,710,000,000 / ~2,874,258,991 eligible reads | 59.5% | elapsed 10h 04m 22s | ETA 6h 51m 29s
+Recycling binning worker pool after generation 214 (800 completed tasks)
+Binning: 1,715,000,000 / ~2,874,258,991 eligible reads | 59.7% | elapsed 10h 06m 07s | ETA 6h 49m 43s
+Binning: 1,720,000,000 / ~2,874,258,991 eligible reads | 59.8% | elapsed 10h 07m 51s | ETA 6h 47m 55s
+Recycling binning worker pool after generation 215 (800 completed tasks)
+Binning: 1,725,000,000 / ~2,874,258,991 eligible reads | 60.0% | elapsed 10h 09m 40s | ETA 6h 46m 11s
+Recycling binning worker pool after generation 216 (800 completed tasks)
+Binning: 1,730,000,000 / ~2,874,258,991 eligible reads | 60.2% | elapsed 10h 11m 25s | ETA 6h 44m 24s
+Binning: 1,735,000,000 / ~2,874,258,991 eligible reads | 60.4% | elapsed 10h 13m 10s | ETA 6h 42m 37s
+Recycling binning worker pool after generation 217 (800 completed tasks)
+Binning: 1,740,000,000 / ~2,874,258,991 eligible reads | 60.5% | elapsed 10h 14m 57s | ETA 6h 40m 52s
+Recycling binning worker pool after generation 218 (800 completed tasks)
+Binning: 1,745,000,000 / ~2,874,258,991 eligible reads | 60.7% | elapsed 10h 16m 44s | ETA 6h 39m 07s
+Binning: 1,750,000,000 / ~2,874,258,991 eligible reads | 60.9% | elapsed 10h 18m 29s | ETA 6h 37m 20s
+Recycling binning worker pool after generation 219 (800 completed tasks)
+Binning: 1,755,000,000 / ~2,874,258,991 eligible reads | 61.1% | elapsed 10h 20m 17s | ETA 6h 35m 35s
+Binning: 1,760,000,000 / ~2,874,258,991 eligible reads | 61.2% | elapsed 10h 22m 02s | ETA 6h 33m 49s
+Recycling binning worker pool after generation 220 (800 completed tasks)
+Binning: 1,765,000,000 / ~2,874,258,991 eligible reads | 61.4% | elapsed 10h 23m 50s | ETA 6h 32m 04s
+Recycling binning worker pool after generation 221 (800 completed tasks)
+Binning: 1,770,000,000 / ~2,874,258,991 eligible reads | 61.6% | elapsed 10h 25m 34s | ETA 6h 30m 17s
+Binning: 1,775,000,000 / ~2,874,258,991 eligible reads | 61.8% | elapsed 10h 27m 18s | ETA 6h 28m 29s
+Recycling binning worker pool after generation 222 (800 completed tasks)
+Binning: 1,780,000,000 / ~2,874,258,991 eligible reads | 61.9% | elapsed 10h 29m 04s | ETA 6h 26m 43s
+Recycling binning worker pool after generation 223 (800 completed tasks)
+Binning: 1,785,000,000 / ~2,874,258,991 eligible reads | 62.1% | elapsed 10h 30m 51s | ETA 6h 24m 58s
+Binning: 1,790,000,000 / ~2,874,258,991 eligible reads | 62.3% | elapsed 10h 32m 36s | ETA 6h 23m 11s
+Recycling binning worker pool after generation 224 (800 completed tasks)
+Binning: 1,795,000,000 / ~2,874,258,991 eligible reads | 62.5% | elapsed 10h 34m 23s | ETA 6h 21m 26s
+Binning: 1,800,000,000 / ~2,874,258,991 eligible reads | 62.6% | elapsed 10h 36m 08s | ETA 6h 19m 39s
+Recycling binning worker pool after generation 225 (800 completed tasks)
+Binning: 1,805,000,000 / ~2,874,258,991 eligible reads | 62.8% | elapsed 10h 37m 56s | ETA 6h 17m 54s
+Recycling binning worker pool after generation 226 (800 completed tasks)
+Binning: 1,810,000,000 / ~2,874,258,991 eligible reads | 63.0% | elapsed 10h 39m 41s | ETA 6h 16m 08s
+Binning: 1,815,000,000 / ~2,874,258,991 eligible reads | 63.1% | elapsed 10h 41m 26s | ETA 6h 14m 21s
+Recycling binning worker pool after generation 227 (800 completed tasks)
+Binning: 1,820,000,000 / ~2,874,258,991 eligible reads | 63.3% | elapsed 10h 43m 13s | ETA 6h 12m 35s
+Recycling binning worker pool after generation 228 (800 completed tasks)
+Binning: 1,825,000,000 / ~2,874,258,991 eligible reads | 63.5% | elapsed 10h 45m 00s | ETA 6h 10m 50s
+Binning: 1,830,000,000 / ~2,874,258,991 eligible reads | 63.7% | elapsed 10h 46m 44s | ETA 6h 09m 03s
+Recycling binning worker pool after generation 229 (800 completed tasks)
+Binning: 1,835,000,000 / ~2,874,258,991 eligible reads | 63.8% | elapsed 10h 48m 30s | ETA 6h 07m 17s
+Binning: 1,840,000,000 / ~2,874,258,991 eligible reads | 64.0% | elapsed 10h 50m 14s | ETA 6h 05m 30s
+Recycling binning worker pool after generation 230 (800 completed tasks)
+Binning: 1,845,000,000 / ~2,874,258,991 eligible reads | 64.2% | elapsed 10h 52m 02s | ETA 6h 03m 45s
+Recycling binning worker pool after generation 231 (800 completed tasks)
+Binning: 1,850,000,000 / ~2,874,258,991 eligible reads | 64.4% | elapsed 10h 53m 48s | ETA 6h 01m 59s
+Binning: 1,855,000,000 / ~2,874,258,991 eligible reads | 64.5% | elapsed 10h 55m 33s | ETA 6h 00m 12s
+Recycling binning worker pool after generation 232 (800 completed tasks)
+Binning: 1,860,000,000 / ~2,874,258,991 eligible reads | 64.7% | elapsed 10h 57m 20s | ETA 5h 58m 27s
+Recycling binning worker pool after generation 233 (800 completed tasks)
+Binning: 1,865,000,000 / ~2,874,258,991 eligible reads | 64.9% | elapsed 10h 59m 09s | ETA 5h 56m 42s
+Binning: 1,870,000,000 / ~2,874,258,991 eligible reads | 65.1% | elapsed 11h 00m 54s | ETA 5h 54m 56s
+Recycling binning worker pool after generation 234 (800 completed tasks)
+Binning: 1,875,000,000 / ~2,874,258,991 eligible reads | 65.2% | elapsed 11h 02m 43s | ETA 5h 53m 11s
+Binning: 1,880,000,000 / ~2,874,258,991 eligible reads | 65.4% | elapsed 11h 04m 29s | ETA 5h 51m 25s
+Recycling binning worker pool after generation 235 (800 completed tasks)
+Binning: 1,885,000,000 / ~2,874,258,991 eligible reads | 65.6% | elapsed 11h 06m 17s | ETA 5h 49m 40s
+Recycling binning worker pool after generation 236 (800 completed tasks)
+Binning: 1,890,000,000 / ~2,874,258,991 eligible reads | 65.8% | elapsed 11h 08m 03s | ETA 5h 47m 54s
+Binning: 1,895,000,000 / ~2,874,258,991 eligible reads | 65.9% | elapsed 11h 09m 48s | ETA 5h 46m 07s
+Recycling binning worker pool after generation 237 (800 completed tasks)
+Binning: 1,900,000,000 / ~2,874,258,991 eligible reads | 66.1% | elapsed 11h 11m 35s | ETA 5h 44m 22s
+Recycling binning worker pool after generation 238 (800 completed tasks)
+Binning: 1,905,000,000 / ~2,874,258,991 eligible reads | 66.3% | elapsed 11h 13m 24s | ETA 5h 42m 37s
+Binning: 1,910,000,000 / ~2,874,258,991 eligible reads | 66.5% | elapsed 11h 15m 09s | ETA 5h 40m 51s
+Recycling binning worker pool after generation 239 (800 completed tasks)
+Binning: 1,915,000,000 / ~2,874,258,991 eligible reads | 66.6% | elapsed 11h 16m 56s | ETA 5h 39m 05s
+Binning: 1,920,000,000 / ~2,874,258,991 eligible reads | 66.8% | elapsed 11h 18m 41s | ETA 5h 37m 19s
+Recycling binning worker pool after generation 240 (800 completed tasks)
+Binning: 1,925,000,000 / ~2,874,258,991 eligible reads | 67.0% | elapsed 11h 20m 31s | ETA 5h 35m 34s
+Recycling binning worker pool after generation 241 (800 completed tasks)
+Binning: 1,930,000,000 / ~2,874,258,991 eligible reads | 67.1% | elapsed 11h 22m 17s | ETA 5h 33m 49s
+Binning: 1,935,000,000 / ~2,874,258,991 eligible reads | 67.3% | elapsed 11h 24m 03s | ETA 5h 32m 02s
+Recycling binning worker pool after generation 242 (800 completed tasks)
+Binning: 1,940,000,000 / ~2,874,258,991 eligible reads | 67.5% | elapsed 11h 25m 49s | ETA 5h 30m 16s
+Recycling binning worker pool after generation 243 (800 completed tasks)
+Binning: 1,945,000,000 / ~2,874,258,991 eligible reads | 67.7% | elapsed 11h 27m 37s | ETA 5h 28m 31s
+Binning: 1,950,000,000 / ~2,874,258,991 eligible reads | 67.8% | elapsed 11h 29m 22s | ETA 5h 26m 45s
+Recycling binning worker pool after generation 244 (800 completed tasks)
+Binning: 1,955,000,000 / ~2,874,258,991 eligible reads | 68.0% | elapsed 11h 31m 09s | ETA 5h 24m 59s
+Binning: 1,960,000,000 / ~2,874,258,991 eligible reads | 68.2% | elapsed 11h 32m 53s | ETA 5h 23m 12s
+Recycling binning worker pool after generation 245 (800 completed tasks)
+Binning: 1,965,000,000 / ~2,874,258,991 eligible reads | 68.4% | elapsed 11h 34m 42s | ETA 5h 21m 27s
+Recycling binning worker pool after generation 246 (800 completed tasks)
+Binning: 1,970,000,000 / ~2,874,258,991 eligible reads | 68.5% | elapsed 11h 36m 31s | ETA 5h 19m 43s
+Binning: 1,975,000,000 / ~2,874,258,991 eligible reads | 68.7% | elapsed 11h 38m 18s | ETA 5h 17m 57s
+Recycling binning worker pool after generation 247 (800 completed tasks)
+Binning: 1,980,000,000 / ~2,874,258,991 eligible reads | 68.9% | elapsed 11h 40m 05s | ETA 5h 16m 11s
+Recycling binning worker pool after generation 248 (800 completed tasks)
+Binning: 1,985,000,000 / ~2,874,258,991 eligible reads | 69.1% | elapsed 11h 41m 53s | ETA 5h 14m 26s
+Binning: 1,990,000,000 / ~2,874,258,991 eligible reads | 69.2% | elapsed 11h 43m 38s | ETA 5h 12m 40s
+Recycling binning worker pool after generation 249 (800 completed tasks)
+Binning: 1,995,000,000 / ~2,874,258,991 eligible reads | 69.4% | elapsed 11h 45m 24s | ETA 5h 10m 54s
+Binning: 2,000,000,000 / ~2,874,258,991 eligible reads | 69.6% | elapsed 11h 47m 09s | ETA 5h 09m 07s
+Recycling binning worker pool after generation 250 (800 completed tasks)
+Binning: 2,005,000,000 / ~2,874,258,991 eligible reads | 69.8% | elapsed 11h 48m 58s | ETA 5h 07m 22s
+Recycling binning worker pool after generation 251 (800 completed tasks)
+Binning: 2,010,000,000 / ~2,874,258,991 eligible reads | 69.9% | elapsed 11h 50m 44s | ETA 5h 05m 36s
+Binning: 2,015,000,000 / ~2,874,258,991 eligible reads | 70.1% | elapsed 11h 52m 29s | ETA 5h 03m 49s
+Recycling binning worker pool after generation 252 (800 completed tasks)
+Binning: 2,020,000,000 / ~2,874,258,991 eligible reads | 70.3% | elapsed 11h 54m 16s | ETA 5h 02m 04s
+Recycling binning worker pool after generation 253 (800 completed tasks)
+Binning: 2,025,000,000 / ~2,874,258,991 eligible reads | 70.5% | elapsed 11h 56m 04s | ETA 5h 00m 19s
+Binning: 2,030,000,000 / ~2,874,258,991 eligible reads | 70.6% | elapsed 11h 57m 50s | ETA 4h 58m 32s
+Recycling binning worker pool after generation 254 (800 completed tasks)
+Binning: 2,035,000,000 / ~2,874,258,991 eligible reads | 70.8% | elapsed 11h 59m 36s | ETA 4h 56m 46s
+Binning: 2,040,000,000 / ~2,874,258,991 eligible reads | 71.0% | elapsed 12h 01m 21s | ETA 4h 55m 00s
+Recycling binning worker pool after generation 255 (800 completed tasks)
+Binning: 2,045,000,000 / ~2,874,258,991 eligible reads | 71.1% | elapsed 12h 03m 09s | ETA 4h 53m 15s
+Recycling binning worker pool after generation 256 (800 completed tasks)
+Binning: 2,050,000,000 / ~2,874,258,991 eligible reads | 71.3% | elapsed 12h 04m 55s | ETA 4h 51m 28s
+Binning: 2,055,000,000 / ~2,874,258,991 eligible reads | 71.5% | elapsed 12h 06m 39s | ETA 4h 49m 41s
+Recycling binning worker pool after generation 257 (800 completed tasks)
+Binning: 2,060,000,000 / ~2,874,258,991 eligible reads | 71.7% | elapsed 12h 08m 24s | ETA 4h 47m 55s
+Recycling binning worker pool after generation 258 (800 completed tasks)
+Binning: 2,065,000,000 / ~2,874,258,991 eligible reads | 71.8% | elapsed 12h 10m 12s | ETA 4h 46m 10s
+Binning: 2,070,000,000 / ~2,874,258,991 eligible reads | 72.0% | elapsed 12h 11m 57s | ETA 4h 44m 23s
+Recycling binning worker pool after generation 259 (800 completed tasks)
+Binning: 2,075,000,000 / ~2,874,258,991 eligible reads | 72.2% | elapsed 12h 13m 45s | ETA 4h 42m 38s
+Binning: 2,080,000,000 / ~2,874,258,991 eligible reads | 72.4% | elapsed 12h 15m 30s | ETA 4h 40m 51s
+Recycling binning worker pool after generation 260 (800 completed tasks)
+Binning: 2,085,000,000 / ~2,874,258,991 eligible reads | 72.5% | elapsed 12h 17m 19s | ETA 4h 39m 06s
+Recycling binning worker pool after generation 261 (800 completed tasks)
+Binning: 2,090,000,000 / ~2,874,258,991 eligible reads | 72.7% | elapsed 12h 19m 04s | ETA 4h 37m 20s
+Binning: 2,095,000,000 / ~2,874,258,991 eligible reads | 72.9% | elapsed 12h 20m 50s | ETA 4h 35m 34s
+Recycling binning worker pool after generation 262 (800 completed tasks)
+Binning: 2,100,000,000 / ~2,874,258,991 eligible reads | 73.1% | elapsed 12h 22m 36s | ETA 4h 33m 47s
+Recycling binning worker pool after generation 263 (800 completed tasks)
+Binning: 2,105,000,000 / ~2,874,258,991 eligible reads | 73.2% | elapsed 12h 24m 24s | ETA 4h 32m 02s
+Binning: 2,110,000,000 / ~2,874,258,991 eligible reads | 73.4% | elapsed 12h 26m 09s | ETA 4h 30m 16s
+Recycling binning worker pool after generation 264 (800 completed tasks)
+Binning: 2,115,000,000 / ~2,874,258,991 eligible reads | 73.6% | elapsed 12h 27m 54s | ETA 4h 28m 29s
+Binning: 2,120,000,000 / ~2,874,258,991 eligible reads | 73.8% | elapsed 12h 29m 39s | ETA 4h 26m 43s
+Recycling binning worker pool after generation 265 (800 completed tasks)
+Binning: 2,125,000,000 / ~2,874,258,991 eligible reads | 73.9% | elapsed 12h 31m 28s | ETA 4h 24m 58s
+Recycling binning worker pool after generation 266 (800 completed tasks)
+Binning: 2,130,000,000 / ~2,874,258,991 eligible reads | 74.1% | elapsed 12h 33m 13s | ETA 4h 23m 11s
+Binning: 2,135,000,000 / ~2,874,258,991 eligible reads | 74.3% | elapsed 12h 34m 57s | ETA 4h 21m 24s
+Recycling binning worker pool after generation 267 (800 completed tasks)
+Binning: 2,140,000,000 / ~2,874,258,991 eligible reads | 74.5% | elapsed 12h 36m 43s | ETA 4h 19m 38s
+Recycling binning worker pool after generation 268 (800 completed tasks)
+Binning: 2,145,000,000 / ~2,874,258,991 eligible reads | 74.6% | elapsed 12h 38m 29s | ETA 4h 17m 52s
+Binning: 2,150,000,000 / ~2,874,258,991 eligible reads | 74.8% | elapsed 12h 40m 16s | ETA 4h 16m 06s
+Recycling binning worker pool after generation 269 (800 completed tasks)
+Binning: 2,155,000,000 / ~2,874,258,991 eligible reads | 75.0% | elapsed 12h 42m 02s | ETA 4h 14m 20s
+Binning: 2,160,000,000 / ~2,874,258,991 eligible reads | 75.1% | elapsed 12h 43m 46s | ETA 4h 12m 34s
+Recycling binning worker pool after generation 270 (800 completed tasks)
+Binning: 2,165,000,000 / ~2,874,258,991 eligible reads | 75.3% | elapsed 12h 45m 35s | ETA 4h 10m 48s
+Recycling binning worker pool after generation 271 (800 completed tasks)
+Binning: 2,170,000,000 / ~2,874,258,991 eligible reads | 75.5% | elapsed 12h 47m 20s | ETA 4h 09m 02s
+Binning: 2,175,000,000 / ~2,874,258,991 eligible reads | 75.7% | elapsed 12h 49m 06s | ETA 4h 07m 16s
+Recycling binning worker pool after generation 272 (800 completed tasks)
+Binning: 2,180,000,000 / ~2,874,258,991 eligible reads | 75.8% | elapsed 12h 50m 53s | ETA 4h 05m 30s
+Recycling binning worker pool after generation 273 (800 completed tasks)
+Binning: 2,185,000,000 / ~2,874,258,991 eligible reads | 76.0% | elapsed 12h 52m 41s | ETA 4h 03m 45s
+Binning: 2,190,000,000 / ~2,874,258,991 eligible reads | 76.2% | elapsed 12h 54m 27s | ETA 4h 01m 58s
+Recycling binning worker pool after generation 274 (800 completed tasks)
+Binning: 2,195,000,000 / ~2,874,258,991 eligible reads | 76.4% | elapsed 12h 56m 13s | ETA 4h 00m 12s
+Binning: 2,200,000,000 / ~2,874,258,991 eligible reads | 76.5% | elapsed 12h 57m 57s | ETA 3h 58m 26s
+Recycling binning worker pool after generation 275 (800 completed tasks)
+Binning: 2,205,000,000 / ~2,874,258,991 eligible reads | 76.7% | elapsed 12h 59m 46s | ETA 3h 56m 40s
+Recycling binning worker pool after generation 276 (800 completed tasks)
+Binning: 2,210,000,000 / ~2,874,258,991 eligible reads | 76.9% | elapsed 13h 01m 32s | ETA 3h 54m 54s
+Binning: 2,215,000,000 / ~2,874,258,991 eligible reads | 77.1% | elapsed 13h 03m 16s | ETA 3h 53m 08s
+Recycling binning worker pool after generation 277 (800 completed tasks)
+Binning: 2,220,000,000 / ~2,874,258,991 eligible reads | 77.2% | elapsed 13h 05m 02s | ETA 3h 51m 21s
+Recycling binning worker pool after generation 278 (800 completed tasks)
+Binning: 2,225,000,000 / ~2,874,258,991 eligible reads | 77.4% | elapsed 13h 06m 50s | ETA 3h 49m 36s
+Binning: 2,230,000,000 / ~2,874,258,991 eligible reads | 77.6% | elapsed 13h 08m 36s | ETA 3h 47m 50s
+Recycling binning worker pool after generation 279 (800 completed tasks)
+Binning: 2,235,000,000 / ~2,874,258,991 eligible reads | 77.8% | elapsed 13h 10m 20s | ETA 3h 46m 03s
+Binning: 2,240,000,000 / ~2,874,258,991 eligible reads | 77.9% | elapsed 13h 12m 04s | ETA 3h 44m 16s
+Recycling binning worker pool after generation 280 (800 completed tasks)
+Binning: 2,245,000,000 / ~2,874,258,991 eligible reads | 78.1% | elapsed 13h 13m 53s | ETA 3h 42m 31s
+Recycling binning worker pool after generation 281 (800 completed tasks)
+Binning: 2,250,000,000 / ~2,874,258,991 eligible reads | 78.3% | elapsed 13h 15m 38s | ETA 3h 40m 45s
+Binning: 2,255,000,000 / ~2,874,258,991 eligible reads | 78.5% | elapsed 13h 17m 23s | ETA 3h 38m 59s
+Recycling binning worker pool after generation 282 (800 completed tasks)
+Binning: 2,260,000,000 / ~2,874,258,991 eligible reads | 78.6% | elapsed 13h 19m 10s | ETA 3h 37m 13s
+Recycling binning worker pool after generation 283 (800 completed tasks)
+Binning: 2,265,000,000 / ~2,874,258,991 eligible reads | 78.8% | elapsed 13h 20m 57s | ETA 3h 35m 27s
+Binning: 2,270,000,000 / ~2,874,258,991 eligible reads | 79.0% | elapsed 13h 22m 42s | ETA 3h 33m 41s
+Recycling binning worker pool after generation 284 (800 completed tasks)
+Binning: 2,275,000,000 / ~2,874,258,991 eligible reads | 79.2% | elapsed 13h 24m 26s | ETA 3h 31m 54s
+Binning: 2,280,000,000 / ~2,874,258,991 eligible reads | 79.3% | elapsed 13h 26m 08s | ETA 3h 30m 07s
+Recycling binning worker pool after generation 285 (800 completed tasks)
+Binning: 2,285,000,000 / ~2,874,258,991 eligible reads | 79.5% | elapsed 13h 27m 56s | ETA 3h 28m 21s
+Recycling binning worker pool after generation 286 (800 completed tasks)
+Binning: 2,290,000,000 / ~2,874,258,991 eligible reads | 79.7% | elapsed 13h 29m 42s | ETA 3h 26m 35s
+Binning: 2,295,000,000 / ~2,874,258,991 eligible reads | 79.8% | elapsed 13h 31m 27s | ETA 3h 24m 49s
+Recycling binning worker pool after generation 287 (800 completed tasks)
+Binning: 2,300,000,000 / ~2,874,258,991 eligible reads | 80.0% | elapsed 13h 33m 14s | ETA 3h 23m 03s
+Recycling binning worker pool after generation 288 (800 completed tasks)
+Binning: 2,305,000,000 / ~2,874,258,991 eligible reads | 80.2% | elapsed 13h 35m 02s | ETA 3h 21m 17s
+Binning: 2,310,000,000 / ~2,874,258,991 eligible reads | 80.4% | elapsed 13h 36m 47s | ETA 3h 19m 31s
+Recycling binning worker pool after generation 289 (800 completed tasks)
+Binning: 2,315,000,000 / ~2,874,258,991 eligible reads | 80.5% | elapsed 13h 38m 33s | ETA 3h 17m 45s
+Binning: 2,320,000,000 / ~2,874,258,991 eligible reads | 80.7% | elapsed 13h 40m 17s | ETA 3h 15m 58s
+Recycling binning worker pool after generation 290 (800 completed tasks)
+Binning: 2,325,000,000 / ~2,874,258,991 eligible reads | 80.9% | elapsed 13h 42m 04s | ETA 3h 14m 12s
+Recycling binning worker pool after generation 291 (800 completed tasks)
+Binning: 2,330,000,000 / ~2,874,258,991 eligible reads | 81.1% | elapsed 13h 43m 50s | ETA 3h 12m 26s
+Binning: 2,335,000,000 / ~2,874,258,991 eligible reads | 81.2% | elapsed 13h 45m 34s | ETA 3h 10m 40s
+Recycling binning worker pool after generation 292 (800 completed tasks)
+Binning: 2,340,000,000 / ~2,874,258,991 eligible reads | 81.4% | elapsed 13h 47m 20s | ETA 3h 08m 54s
+Recycling binning worker pool after generation 293 (800 completed tasks)
+Binning: 2,345,000,000 / ~2,874,258,991 eligible reads | 81.6% | elapsed 13h 49m 08s | ETA 3h 07m 08s
+Binning: 2,350,000,000 / ~2,874,258,991 eligible reads | 81.8% | elapsed 13h 50m 52s | ETA 3h 05m 21s
+Recycling binning worker pool after generation 294 (800 completed tasks)
+Binning: 2,355,000,000 / ~2,874,258,991 eligible reads | 81.9% | elapsed 13h 52m 39s | ETA 3h 03m 35s
+Binning: 2,360,000,000 / ~2,874,258,991 eligible reads | 82.1% | elapsed 13h 54m 23s | ETA 3h 01m 49s
+Recycling binning worker pool after generation 295 (800 completed tasks)
+Binning: 2,365,000,000 / ~2,874,258,991 eligible reads | 82.3% | elapsed 13h 56m 11s | ETA 3h 00m 03s
+Recycling binning worker pool after generation 296 (800 completed tasks)
+Binning: 2,370,000,000 / ~2,874,258,991 eligible reads | 82.5% | elapsed 13h 57m 57s | ETA 2h 58m 17s
+Binning: 2,375,000,000 / ~2,874,258,991 eligible reads | 82.6% | elapsed 13h 59m 41s | ETA 2h 56m 31s
+Recycling binning worker pool after generation 297 (800 completed tasks)
+Binning: 2,380,000,000 / ~2,874,258,991 eligible reads | 82.8% | elapsed 14h 01m 27s | ETA 2h 54m 45s
+Recycling binning worker pool after generation 298 (800 completed tasks)
+Binning: 2,385,000,000 / ~2,874,258,991 eligible reads | 83.0% | elapsed 14h 03m 15s | ETA 2h 52m 59s
+Binning: 2,390,000,000 / ~2,874,258,991 eligible reads | 83.2% | elapsed 14h 05m 00s | ETA 2h 51m 13s
+Recycling binning worker pool after generation 299 (800 completed tasks)
+Binning: 2,395,000,000 / ~2,874,258,991 eligible reads | 83.3% | elapsed 14h 06m 46s | ETA 2h 49m 27s
+Binning: 2,400,000,000 / ~2,874,258,991 eligible reads | 83.5% | elapsed 14h 08m 31s | ETA 2h 47m 40s
+Recycling binning worker pool after generation 300 (800 completed tasks)
+Binning: 2,405,000,000 / ~2,874,258,991 eligible reads | 83.7% | elapsed 14h 10m 20s | ETA 2h 45m 55s
+Recycling binning worker pool after generation 301 (800 completed tasks)
+Binning: 2,410,000,000 / ~2,874,258,991 eligible reads | 83.8% | elapsed 14h 12m 05s | ETA 2h 44m 09s
+Binning: 2,415,000,000 / ~2,874,258,991 eligible reads | 84.0% | elapsed 14h 13m 48s | ETA 2h 42m 22s
+Recycling binning worker pool after generation 302 (800 completed tasks)
+Binning: 2,420,000,000 / ~2,874,258,991 eligible reads | 84.2% | elapsed 14h 15m 35s | ETA 2h 40m 36s
+Recycling binning worker pool after generation 303 (800 completed tasks)
+Binning: 2,425,000,000 / ~2,874,258,991 eligible reads | 84.4% | elapsed 14h 17m 22s | ETA 2h 38m 50s
+Binning: 2,430,000,000 / ~2,874,258,991 eligible reads | 84.5% | elapsed 14h 19m 07s | ETA 2h 37m 04s
+Recycling binning worker pool after generation 304 (800 completed tasks)
+Binning: 2,435,000,000 / ~2,874,258,991 eligible reads | 84.7% | elapsed 14h 20m 56s | ETA 2h 35m 18s
+Binning: 2,440,000,000 / ~2,874,258,991 eligible reads | 84.9% | elapsed 14h 22m 42s | ETA 2h 33m 32s
+Recycling binning worker pool after generation 305 (800 completed tasks)
+Binning: 2,445,000,000 / ~2,874,258,991 eligible reads | 85.1% | elapsed 14h 24m 31s | ETA 2h 31m 47s
+Recycling binning worker pool after generation 306 (800 completed tasks)
+Binning: 2,450,000,000 / ~2,874,258,991 eligible reads | 85.2% | elapsed 14h 26m 17s | ETA 2h 30m 01s
+Binning: 2,455,000,000 / ~2,874,258,991 eligible reads | 85.4% | elapsed 14h 28m 02s | ETA 2h 28m 14s
+Recycling binning worker pool after generation 307 (800 completed tasks)
+Binning: 2,460,000,000 / ~2,874,258,991 eligible reads | 85.6% | elapsed 14h 29m 47s | ETA 2h 26m 28s
+Recycling binning worker pool after generation 308 (800 completed tasks)
+Binning: 2,465,000,000 / ~2,874,258,991 eligible reads | 85.8% | elapsed 14h 31m 35s | ETA 2h 24m 42s
+Binning: 2,470,000,000 / ~2,874,258,991 eligible reads | 85.9% | elapsed 14h 33m 20s | ETA 2h 22m 56s
+Recycling binning worker pool after generation 309 (800 completed tasks)
+Binning: 2,475,000,000 / ~2,874,258,991 eligible reads | 86.1% | elapsed 14h 35m 06s | ETA 2h 21m 10s
+Binning: 2,480,000,000 / ~2,874,258,991 eligible reads | 86.3% | elapsed 14h 36m 51s | ETA 2h 19m 24s
+Recycling binning worker pool after generation 310 (800 completed tasks)
+Binning: 2,485,000,000 / ~2,874,258,991 eligible reads | 86.5% | elapsed 14h 38m 40s | ETA 2h 17m 38s
+Recycling binning worker pool after generation 311 (800 completed tasks)
+Binning: 2,490,000,000 / ~2,874,258,991 eligible reads | 86.6% | elapsed 14h 40m 25s | ETA 2h 15m 52s
+Binning: 2,495,000,000 / ~2,874,258,991 eligible reads | 86.8% | elapsed 14h 42m 09s | ETA 2h 14m 06s
+Recycling binning worker pool after generation 312 (800 completed tasks)
+Binning: 2,500,000,000 / ~2,874,258,991 eligible reads | 87.0% | elapsed 14h 43m 56s | ETA 2h 12m 20s
+Recycling binning worker pool after generation 313 (800 completed tasks)
+Binning: 2,505,000,000 / ~2,874,258,991 eligible reads | 87.2% | elapsed 14h 45m 44s | ETA 2h 10m 34s
+Binning: 2,510,000,000 / ~2,874,258,991 eligible reads | 87.3% | elapsed 14h 47m 28s | ETA 2h 08m 48s
+Recycling binning worker pool after generation 314 (800 completed tasks)
+Binning: 2,515,000,000 / ~2,874,258,991 eligible reads | 87.5% | elapsed 14h 49m 14s | ETA 2h 07m 01s
+Binning: 2,520,000,000 / ~2,874,258,991 eligible reads | 87.7% | elapsed 14h 51m 00s | ETA 2h 05m 15s
+Recycling binning worker pool after generation 315 (800 completed tasks)
+Binning: 2,525,000,000 / ~2,874,258,991 eligible reads | 87.8% | elapsed 14h 52m 48s | ETA 2h 03m 30s
+Recycling binning worker pool after generation 316 (800 completed tasks)
+Binning: 2,530,000,000 / ~2,874,258,991 eligible reads | 88.0% | elapsed 14h 54m 33s | ETA 2h 01m 43s
+Binning: 2,535,000,000 / ~2,874,258,991 eligible reads | 88.2% | elapsed 14h 56m 18s | ETA 1h 59m 57s
+Recycling binning worker pool after generation 317 (800 completed tasks)
+Binning: 2,540,000,000 / ~2,874,258,991 eligible reads | 88.4% | elapsed 14h 58m 04s | ETA 1h 58m 11s
+Recycling binning worker pool after generation 318 (800 completed tasks)
+Binning: 2,545,000,000 / ~2,874,258,991 eligible reads | 88.5% | elapsed 14h 59m 52s | ETA 1h 56m 25s
+Binning: 2,550,000,000 / ~2,874,258,991 eligible reads | 88.7% | elapsed 15h 01m 36s | ETA 1h 54m 39s
+Recycling binning worker pool after generation 319 (800 completed tasks)
+Binning: 2,555,000,000 / ~2,874,258,991 eligible reads | 88.9% | elapsed 15h 03m 22s | ETA 1h 52m 53s
+Binning: 2,560,000,000 / ~2,874,258,991 eligible reads | 89.1% | elapsed 15h 05m 06s | ETA 1h 51m 06s
+Recycling binning worker pool after generation 320 (800 completed tasks)
+Binning: 2,565,000,000 / ~2,874,258,991 eligible reads | 89.2% | elapsed 15h 06m 55s | ETA 1h 49m 21s
+Recycling binning worker pool after generation 321 (800 completed tasks)
+Binning: 2,570,000,000 / ~2,874,258,991 eligible reads | 89.4% | elapsed 15h 08m 40s | ETA 1h 47m 35s
+Binning: 2,575,000,000 / ~2,874,258,991 eligible reads | 89.6% | elapsed 15h 10m 25s | ETA 1h 45m 48s
+Recycling binning worker pool after generation 322 (800 completed tasks)
+Binning: 2,580,000,000 / ~2,874,258,991 eligible reads | 89.8% | elapsed 15h 12m 11s | ETA 1h 44m 02s
+Recycling binning worker pool after generation 323 (800 completed tasks)
+Binning: 2,585,000,000 / ~2,874,258,991 eligible reads | 89.9% | elapsed 15h 14m 02s | ETA 1h 42m 17s
+Binning: 2,590,000,000 / ~2,874,258,991 eligible reads | 90.1% | elapsed 15h 15m 46s | ETA 1h 40m 30s
+Recycling binning worker pool after generation 324 (800 completed tasks)
+Binning: 2,595,000,000 / ~2,874,258,991 eligible reads | 90.3% | elapsed 15h 17m 31s | ETA 1h 38m 44s
+Binning: 2,600,000,000 / ~2,874,258,991 eligible reads | 90.5% | elapsed 15h 19m 16s | ETA 1h 36m 58s
+Recycling binning worker pool after generation 325 (800 completed tasks)
+Binning: 2,605,000,000 / ~2,874,258,991 eligible reads | 90.6% | elapsed 15h 21m 04s | ETA 1h 35m 12s
+Recycling binning worker pool after generation 326 (800 completed tasks)
+Binning: 2,610,000,000 / ~2,874,258,991 eligible reads | 90.8% | elapsed 15h 22m 49s | ETA 1h 33m 26s
+Binning: 2,615,000,000 / ~2,874,258,991 eligible reads | 91.0% | elapsed 15h 24m 33s | ETA 1h 31m 40s
+Recycling binning worker pool after generation 327 (800 completed tasks)
+Binning: 2,620,000,000 / ~2,874,258,991 eligible reads | 91.2% | elapsed 15h 26m 20s | ETA 1h 29m 54s
+Recycling binning worker pool after generation 328 (800 completed tasks)
+Binning: 2,625,000,000 / ~2,874,258,991 eligible reads | 91.3% | elapsed 15h 28m 07s | ETA 1h 28m 08s
+Binning: 2,630,000,000 / ~2,874,258,991 eligible reads | 91.5% | elapsed 15h 29m 50s | ETA 1h 26m 21s
+Recycling binning worker pool after generation 329 (800 completed tasks)
+Binning: 2,635,000,000 / ~2,874,258,991 eligible reads | 91.7% | elapsed 15h 31m 37s | ETA 1h 24m 35s
+Binning: 2,640,000,000 / ~2,874,258,991 eligible reads | 91.8% | elapsed 15h 33m 20s | ETA 1h 22m 49s
+Recycling binning worker pool after generation 330 (800 completed tasks)
+Binning: 2,645,000,000 / ~2,874,258,991 eligible reads | 92.0% | elapsed 15h 35m 09s | ETA 1h 21m 03s
+Recycling binning worker pool after generation 331 (800 completed tasks)
+Binning: 2,650,000,000 / ~2,874,258,991 eligible reads | 92.2% | elapsed 15h 36m 55s | ETA 1h 19m 17s
+Binning: 2,655,000,000 / ~2,874,258,991 eligible reads | 92.4% | elapsed 15h 38m 40s | ETA 1h 17m 31s
+Recycling binning worker pool after generation 332 (800 completed tasks)
+Binning: 2,660,000,000 / ~2,874,258,991 eligible reads | 92.5% | elapsed 15h 40m 26s | ETA 1h 15m 45s
+Recycling binning worker pool after generation 333 (800 completed tasks)
+Binning: 2,665,000,000 / ~2,874,258,991 eligible reads | 92.7% | elapsed 15h 42m 14s | ETA 1h 13m 59s
+Binning: 2,670,000,000 / ~2,874,258,991 eligible reads | 92.9% | elapsed 15h 43m 57s | ETA 1h 12m 13s
+Recycling binning worker pool after generation 334 (800 completed tasks)
+Binning: 2,675,000,000 / ~2,874,258,991 eligible reads | 93.1% | elapsed 15h 45m 44s | ETA 1h 10m 27s
+Binning: 2,680,000,000 / ~2,874,258,991 eligible reads | 93.2% | elapsed 15h 47m 27s | ETA 1h 08m 41s
+Recycling binning worker pool after generation 335 (800 completed tasks)
+Binning: 2,685,000,000 / ~2,874,258,991 eligible reads | 93.4% | elapsed 15h 49m 15s | ETA 1h 06m 55s
+Recycling binning worker pool after generation 336 (800 completed tasks)
+Binning: 2,690,000,000 / ~2,874,258,991 eligible reads | 93.6% | elapsed 15h 51m 01s | ETA 1h 05m 09s
+Binning: 2,695,000,000 / ~2,874,258,991 eligible reads | 93.8% | elapsed 15h 52m 45s | ETA 1h 03m 22s
+Recycling binning worker pool after generation 337 (800 completed tasks)
+Binning: 2,700,000,000 / ~2,874,258,991 eligible reads | 93.9% | elapsed 15h 54m 30s | ETA 1h 01m 36s
+Recycling binning worker pool after generation 338 (800 completed tasks)
+Binning: 2,705,000,000 / ~2,874,258,991 eligible reads | 94.1% | elapsed 15h 56m 18s | ETA 59m 50s
+Binning: 2,710,000,000 / ~2,874,258,991 eligible reads | 94.3% | elapsed 15h 58m 02s | ETA 58m 04s
+Recycling binning worker pool after generation 339 (800 completed tasks)
+Binning: 2,715,000,000 / ~2,874,258,991 eligible reads | 94.5% | elapsed 15h 59m 47s | ETA 56m 18s
+Binning: 2,720,000,000 / ~2,874,258,991 eligible reads | 94.6% | elapsed 16h 01m 30s | ETA 54m 32s
+Recycling binning worker pool after generation 340 (800 completed tasks)
+Binning: 2,725,000,000 / ~2,874,258,991 eligible reads | 94.8% | elapsed 16h 03m 19s | ETA 52m 46s
+Recycling binning worker pool after generation 341 (800 completed tasks)
+Binning: 2,730,000,000 / ~2,874,258,991 eligible reads | 95.0% | elapsed 16h 05m 05s | ETA 51m 00s
+Binning: 2,735,000,000 / ~2,874,258,991 eligible reads | 95.2% | elapsed 16h 06m 49s | ETA 49m 14s
+Recycling binning worker pool after generation 342 (800 completed tasks)
+Binning: 2,740,000,000 / ~2,874,258,991 eligible reads | 95.3% | elapsed 16h 08m 36s | ETA 47m 28s
+Recycling binning worker pool after generation 343 (800 completed tasks)
+Binning: 2,745,000,000 / ~2,874,258,991 eligible reads | 95.5% | elapsed 16h 10m 24s | ETA 45m 42s
+Binning: 2,750,000,000 / ~2,874,258,991 eligible reads | 95.7% | elapsed 16h 12m 10s | ETA 43m 56s
+Recycling binning worker pool after generation 344 (800 completed tasks)
+Binning: 2,755,000,000 / ~2,874,258,991 eligible reads | 95.9% | elapsed 16h 13m 55s | ETA 42m 10s
+Binning: 2,760,000,000 / ~2,874,258,991 eligible reads | 96.0% | elapsed 16h 16m 10s | ETA 40m 25s
+Recycling binning worker pool after generation 345 (800 completed tasks)
+Binning: 2,765,000,000 / ~2,874,258,991 eligible reads | 96.2% | elapsed 16h 19m 27s | ETA 38m 42s
+Recycling binning worker pool after generation 346 (800 completed tasks)
+Binning: 2,770,000,000 / ~2,874,258,991 eligible reads | 96.4% | elapsed 16h 22m 45s | ETA 36m 59s
+Binning: 2,775,000,000 / ~2,874,258,991 eligible reads | 96.5% | elapsed 16h 26m 00s | ETA 35m 16s
+Recycling binning worker pool after generation 347 (800 completed tasks)
+Binning: 2,780,000,000 / ~2,874,258,991 eligible reads | 96.7% | elapsed 16h 29m 24s | ETA 33m 33s
+Recycling binning worker pool after generation 348 (800 completed tasks)
+Binning: 2,785,000,000 / ~2,874,258,991 eligible reads | 96.9% | elapsed 16h 35m 12s | ETA 31m 54s
+Binning: 2,790,000,000 / ~2,874,258,991 eligible reads | 97.1% | elapsed 16h 39m 26s | ETA 30m 11s
+Recycling binning worker pool after generation 349 (800 completed tasks)
+Binning: 2,795,000,000 / ~2,874,258,991 eligible reads | 97.2% | elapsed 16h 43m 41s | ETA 28m 28s
+Binning: 2,800,000,000 / ~2,874,258,991 eligible reads | 97.4% | elapsed 16h 51m 55s | ETA 26m 50s
+Recycling binning worker pool after generation 350 (800 completed tasks)
+Binning: 2,805,000,000 / ~2,874,258,991 eligible reads | 97.6% | elapsed 16h 56m 36s | ETA 25m 06s
+Recycling binning worker pool after generation 351 (800 completed tasks)
+Binning: 2,810,000,000 / ~2,874,258,991 eligible reads | 97.8% | elapsed 16h 59m 06s | ETA 23m 18s
+Binning: 2,815,000,000 / ~2,874,258,991 eligible reads | 97.9% | elapsed 17h 01m 13s | ETA 21m 30s
+Recycling binning worker pool after generation 352 (800 completed tasks)
+Binning: 2,820,000,000 / ~2,874,258,991 eligible reads | 98.1% | elapsed 17h 04m 03s | ETA 19m 42s
+Recycling binning worker pool after generation 353 (800 completed tasks)
+Binning: 2,825,000,000 / ~2,874,258,991 eligible reads | 98.3% | elapsed 17h 07m 35s | ETA 17m 55s
+Binning: 2,830,000,000 / ~2,874,258,991 eligible reads | 98.5% | elapsed 17h 09m 42s | ETA 16m 06s
+Recycling binning worker pool after generation 354 (800 completed tasks)
+Binning: 2,835,000,000 / ~2,874,258,991 eligible reads | 98.6% | elapsed 17h 12m 36s | ETA 14m 18s
+Binning: 2,840,000,000 / ~2,874,258,991 eligible reads | 98.8% | elapsed 17h 15m 10s | ETA 12m 29s
+Recycling binning worker pool after generation 355 (800 completed tasks)
+Binning: 2,845,000,000 / ~2,874,258,991 eligible reads | 99.0% | elapsed 17h 18m 24s | ETA 10m 41s
+Recycling binning worker pool after generation 356 (800 completed tasks)
+Binning: 2,850,000,000 / ~2,874,258,991 eligible reads | 99.2% | elapsed 17h 21m 23s | ETA 8m 52s
+Binning: 2,855,000,000 / ~2,874,258,991 eligible reads | 99.3% | elapsed 17h 23m 42s | ETA 7m 02s
+Recycling binning worker pool after generation 357 (800 completed tasks)
+Binning: 2,860,000,000 / ~2,874,258,991 eligible reads | 99.5% | elapsed 17h 25m 44s | ETA 5m 13s
+Binning complete: 2,863,030,489 eligible reads | elapsed 17h 26m 49s

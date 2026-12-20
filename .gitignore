@@ -8,8 +8,8 @@ __pycache__/
 
 
 # log files
-*.err
-*.log
+# *.err
+# *.log
 # C extensions
 *.so
 
@@ -64,7 +64,6 @@ cover/
 *.pot
 
 # Django stuff:
-*.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal

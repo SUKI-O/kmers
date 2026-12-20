@@ -1,10 +1,10 @@
 #!/bin/bash
 #SBATCH --job-name=kmer_cpp
-#SBATCH --output=kmer_cpp_%j.log
-#SBATCH --error=kmer_cpp_%j.err
+#SBATCH --output=logs/kmer_cpp_%j.log
+#SBATCH --error=logs/kmer_cpp_%j.err
 #SBATCH --time=72:00:00
 #SBATCH --cpus-per-task=32
-#SBATCH --mem=128G
+#SBATCH --mem=512G
 
 set -euo pipefail
 
@@ -22,7 +22,7 @@ conda activate kmer
 
 make -C "$REPO_ROOT/cpp"
 
-srun "$REPO_ROOT/cpp/kmer_pipeline" \
+exec "$REPO_ROOT/cpp/kmer_pipeline" \
     --bam "$BAM" \
     --output-dir "$OUTPUT_DIR" \
     --bam-threads 4 \
