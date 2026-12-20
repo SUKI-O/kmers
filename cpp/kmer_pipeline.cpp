@@ -30,7 +30,9 @@ namespace fs = std::filesystem;
 using Clock = std::chrono::steady_clock;
 
 constexpr std::array<char, 4> SUPER_MAGIC{'S', 'M', 'B', '1'};
+constexpr std::array<char, 4> COMPACT_MAGIC{'S', 'M', 'B', '2'};
 constexpr std::array<char, 4> COUNT_MAGIC{'K', 'C', 'T', '1'};
+constexpr int LONG_RECORD = 255;
 
 struct Options {
     fs::path bam;
@@ -48,6 +50,7 @@ struct Options {
     bool skip_duplicates = false;
     bool require_contiguous_mapping = true;
     bool keep_bins = false;
+    bool compact_shards = false;
 };
 
 struct ReadRecord {
@@ -61,9 +64,12 @@ struct RunMetrics {
     std::atomic<std::uint64_t> selected_syncmers{0};
     std::atomic<std::uint64_t> supermers{0};
     std::uint64_t packed_bin_bytes = 0;
+    std::uint64_t shard_bytes = 0;
+    std::uint64_t peak_packed_bin_bytes = 0;
     std::uint64_t distinct_kmers = 0;
     std::uint64_t total_occurrences = 0;
     double binning_seconds = 0.0;
+    double merge_seconds = 0.0;
     double counting_seconds = 0.0;
     double total_seconds = 0.0;
 };
@@ -154,9 +160,10 @@ void write_u64_be(std::ostream& out, std::uint64_t value) {
     out.write(bytes.data(), bytes.size());
 }
 
-std::uint32_t read_u32_be(std::istream& in) {
+std::optional<std::uint32_t> read_u32_be(std::istream& in, bool allow_eof) {
     std::array<unsigned char, 4> bytes{};
     in.read(reinterpret_cast<char*>(bytes.data()), bytes.size());
+    if (allow_eof && in.gcount() == 0 && in.eof() && !in.bad()) return std::nullopt;
     if (!in) throw std::runtime_error("truncated 32-bit packed value");
     return (std::uint32_t{bytes[0]} << 24) | (std::uint32_t{bytes[1]} << 16) |
            (std::uint32_t{bytes[2]} << 8) | std::uint32_t{bytes[3]};
@@ -164,18 +171,26 @@ std::uint32_t read_u32_be(std::istream& in) {
 
 class PackedBinWriter {
   public:
-    explicit PackedBinWriter(const fs::path& path) : output_(path, std::ios::binary) {
+    PackedBinWriter(const fs::path& path, bool compact)
+        : output_(path, std::ios::binary), compact_(compact) {
         if (!output_) throw std::runtime_error("cannot create packed bin: " + path.string());
-        output_.write(SUPER_MAGIC.data(), SUPER_MAGIC.size());
+        const auto& magic = compact_ ? COMPACT_MAGIC : SUPER_MAGIC;
+        output_.write(magic.data(), magic.size());
     }
 
-    void write(const std::vector<std::uint8_t>& bases, std::size_t start, std::size_t length) {
+    void write(const std::vector<std::uint8_t>& bases, std::size_t start,
+               std::size_t length, std::vector<unsigned char>& packed) {
         if (length == 0 || length > std::numeric_limits<std::uint32_t>::max()) {
             throw std::runtime_error("invalid super-mer length");
         }
-        write_u32_be(output_, static_cast<std::uint32_t>(length));
+        if (compact_ && length < LONG_RECORD) {
+            output_.put(static_cast<char>(length));
+        } else {
+            if (compact_) output_.put(static_cast<char>(LONG_RECORD));
+            write_u32_be(output_, static_cast<std::uint32_t>(length));
+        }
         const std::size_t byte_width = (2 * length + 7) / 8;
-        std::vector<unsigned char> packed(byte_width, 0);
+        packed.assign(byte_width, 0);
         const std::size_t padding = byte_width * 8 - 2 * length;
         for (std::size_t i = 0; i < length; ++i) {
             const auto base = bases.at(start + i);
@@ -187,14 +202,20 @@ class PackedBinWriter {
         if (!output_) throw std::runtime_error("failed writing packed super-mer");
     }
 
+    void close() {
+        output_.close();
+        if (!output_) throw std::runtime_error("failed closing packed bin");
+    }
+
   private:
     std::ofstream output_;
+    bool compact_;
 };
 
 class WorkerBins {
   public:
-    WorkerBins(fs::path directory, int bin_count)
-        : directory_(std::move(directory)), writers_(bin_count) {
+    WorkerBins(fs::path directory, int bin_count, bool compact)
+        : directory_(std::move(directory)), writers_(bin_count), compact_(compact) {
         fs::create_directories(directory_);
     }
 
@@ -202,9 +223,15 @@ class WorkerBins {
                std::size_t start, std::size_t length) {
         if (!writers_.at(bin)) {
             auto path = directory_ / ("bin_" + padded(bin) + ".bin");
-            writers_[bin] = std::make_unique<PackedBinWriter>(path);
+            writers_[bin] = std::make_unique<PackedBinWriter>(path, compact_);
         }
-        writers_[bin]->write(bases, start, length);
+        writers_[bin]->write(bases, start, length, packed_);
+    }
+
+    void close() {
+        for (auto& writer : writers_) {
+            if (writer) writer->close();
+        }
     }
 
     static std::string padded(int value) {
@@ -216,6 +243,8 @@ class WorkerBins {
   private:
     fs::path directory_;
     std::vector<std::unique_ptr<PackedBinWriter>> writers_;
+    std::vector<unsigned char> packed_;
+    bool compact_;
 };
 
 std::vector<std::int32_t> reference_positions(const ReadRecord& read) {
@@ -398,26 +427,36 @@ void produce_reads(const Options& options, BoundedQueue<ReadRecord>& queue,
     queue.close();
 }
 
-std::vector<fs::path> merge_shards(const Options& options) {
+struct BinFiles {
+    std::string name;
+    std::vector<fs::path> paths;
+};
+
+std::vector<BinFiles> collect_shards(const Options& options) {
     const int bin_count = 1 << options.prefix_bits;
     const auto shard_root = options.output_dir / "shards";
-    const auto bin_root = options.output_dir / "bins";
-    fs::create_directories(bin_root);
-    std::vector<fs::path> bins;
-    std::array<char, 1 << 20> buffer{};
+    std::vector<BinFiles> bins;
     for (int bin = 0; bin < bin_count; ++bin) {
-        std::vector<fs::path> shards;
+        BinFiles files{"bin_" + WorkerBins::padded(bin), {}};
         for (int worker = 0; worker < options.threads; ++worker) {
             const auto path = shard_root / ("worker_" + std::to_string(worker)) /
-                              ("bin_" + WorkerBins::padded(bin) + ".bin");
-            if (fs::exists(path)) shards.push_back(path);
+                              (files.name + ".bin");
+            if (fs::exists(path)) files.paths.push_back(path);
         }
-        if (shards.empty()) continue;
-        const auto destination = bin_root / ("bin_" + WorkerBins::padded(bin) + ".bin");
+        if (!files.paths.empty()) bins.push_back(std::move(files));
+    }
+    return bins;
+}
+
+void merge_shards(std::vector<BinFiles>& bins, const fs::path& bin_root) {
+    fs::create_directories(bin_root);
+    std::array<char, 1 << 20> buffer{};
+    for (auto& bin : bins) {
+        const auto destination = bin_root / (bin.name + ".bin");
         std::ofstream output(destination, std::ios::binary);
         if (!output) throw std::runtime_error("cannot create merged bin");
         output.write(SUPER_MAGIC.data(), SUPER_MAGIC.size());
-        for (const auto& shard : shards) {
+        for (const auto& shard : bin.paths) {
             std::ifstream input(shard, std::ios::binary);
             std::array<char, 4> magic{};
             input.read(magic.data(), magic.size());
@@ -425,41 +464,40 @@ std::vector<fs::path> merge_shards(const Options& options) {
             while (input) {
                 input.read(buffer.data(), buffer.size());
                 output.write(buffer.data(), input.gcount());
+                if (!output) throw std::runtime_error("failed writing merged bin");
             }
+            if (input.bad() || !input.eof()) throw std::runtime_error("failed reading shard");
         }
-        bins.push_back(destination);
+        output.close();
+        if (!output) throw std::runtime_error("failed closing merged bin");
+        bin.paths = {destination};
     }
-    fs::remove_all(shard_root);
-    return bins;
 }
 
-std::vector<std::uint8_t> read_packed_record(std::istream& input, bool& found) {
-    std::array<char, 4> header{};
-    input.read(header.data(), header.size());
-    if (input.gcount() == 0) {
-        found = false;
-        return {};
+std::optional<std::uint32_t> read_packed_record(std::istream& input, bool compact,
+                                               std::vector<unsigned char>& packed) {
+    std::optional<std::uint32_t> length;
+    if (compact) {
+        const int prefix = input.get();
+        if (prefix == std::char_traits<char>::eof()) {
+            if (input.eof() && !input.bad()) return std::nullopt;
+            throw std::runtime_error("failed reading compact packed record");
+        }
+        if (prefix == LONG_RECORD) {
+            length = read_u32_be(input, false);
+        } else {
+            length = static_cast<std::uint32_t>(prefix);
+        }
+    } else {
+        length = read_u32_be(input, true);
+        if (!length) return std::nullopt;
     }
-    if (input.gcount() != 4) throw std::runtime_error("truncated packed record header");
-    const auto length = (std::uint32_t{static_cast<unsigned char>(header[0])} << 24) |
-                        (std::uint32_t{static_cast<unsigned char>(header[1])} << 16) |
-                        (std::uint32_t{static_cast<unsigned char>(header[2])} << 8) |
-                        std::uint32_t{static_cast<unsigned char>(header[3])};
-    if (length == 0) throw std::runtime_error("zero-length packed record");
-    const std::size_t byte_width = (2ULL * length + 7) / 8;
-    std::vector<unsigned char> packed(byte_width);
+    const auto base_count = *length;
+    if (base_count == 0) throw std::runtime_error("zero-length packed record");
+    packed.resize((2ULL * base_count + 7) / 8);
     input.read(reinterpret_cast<char*>(packed.data()), packed.size());
-    if (static_cast<std::size_t>(input.gcount()) != packed.size()) {
-        throw std::runtime_error("truncated packed record body");
-    }
-    std::vector<std::uint8_t> bases(length);
-    const std::size_t padding = byte_width * 8 - 2ULL * length;
-    for (std::size_t i = 0; i < length; ++i) {
-        const auto bit = padding + 2 * i;
-        bases[i] = (packed[bit / 8] >> (6 - bit % 8)) & 3U;
-    }
-    found = true;
-    return bases;
+    if (!input) throw std::runtime_error("truncated packed record body");
+    return length;
 }
 
 struct BinCountResult {
@@ -467,35 +505,39 @@ struct BinCountResult {
     std::uint64_t occurrences = 0;
 };
 
-BinCountResult count_bin(const fs::path& path, const fs::path& count_dir, int k) {
-    std::ifstream input(path, std::ios::binary);
-    std::array<char, 4> magic{};
-    input.read(magic.data(), magic.size());
-    if (magic != SUPER_MAGIC) throw std::runtime_error("invalid packed bin: " + path.string());
+BinCountResult count_bin(const BinFiles& bin, const fs::path& count_dir, int k) {
     std::unordered_map<std::uint64_t, std::uint64_t> counts;
+    std::vector<unsigned char> packed;
     std::uint64_t occurrences = 0;
-    while (true) {
-        bool found = false;
-        auto bases = read_packed_record(input, found);
-        if (!found) break;
-        if (bases.size() < static_cast<std::size_t>(k)) throw std::runtime_error("short super-mer");
-        const auto mask = low_mask(k);
-        const int reverse_shift = 2 * (k - 1);
-        std::uint64_t forward = 0, reverse = 0;
-        for (std::size_t i = 0; i < bases.size(); ++i) {
-            const auto base = bases[i];
-            forward = ((forward << 2) | base) & mask;
-            reverse = (reverse >> 2) | (std::uint64_t{base ^ 3U} << reverse_shift);
-            if (i + 1 >= static_cast<std::size_t>(k)) {
-                ++counts[canonical_kmer(forward, reverse)];
-                ++occurrences;
+    const auto mask = low_mask(k);
+    const int reverse_shift = 2 * (k - 1);
+    const auto window = static_cast<std::size_t>(k);
+    for (const auto& path : bin.paths) {
+        std::ifstream input(path, std::ios::binary);
+        std::array<char, 4> magic{};
+        input.read(magic.data(), magic.size());
+        if (magic != SUPER_MAGIC && magic != COMPACT_MAGIC) {
+            throw std::runtime_error("invalid packed bin: " + path.string());
+        }
+        while (const auto length = read_packed_record(input, magic == COMPACT_MAGIC, packed)) {
+            const auto base_count = *length;
+            if (base_count < window) throw std::runtime_error("short super-mer");
+            const std::size_t padding = packed.size() * 8 - 2ULL * base_count;
+            std::uint64_t forward = 0, reverse = 0;
+            for (std::size_t i = 0; i < base_count; ++i) {
+                const auto bit = padding + 2 * i;
+                const auto base = (packed[bit / 8] >> (6 - bit % 8)) & 3U;
+                forward = ((forward << 2) | base) & mask;
+                reverse = (reverse >> 2) | (std::uint64_t{base ^ 3U} << reverse_shift);
+                if (i + 1 >= window) ++counts[canonical_kmer(forward, reverse)];
             }
+            occurrences += base_count - window + 1;
         }
     }
 
     std::vector<std::pair<std::uint64_t, std::uint64_t>> sorted(counts.begin(), counts.end());
     std::sort(sorted.begin(), sorted.end());
-    const auto output_path = count_dir / (path.stem().string() + ".kct");
+    const auto output_path = count_dir / (bin.name + ".kct");
     std::ofstream output(output_path, std::ios::binary);
     if (!output) throw std::runtime_error("cannot create count file");
     output.write(COUNT_MAGIC.data(), COUNT_MAGIC.size());
@@ -505,10 +547,12 @@ BinCountResult count_bin(const fs::path& path, const fs::path& count_dir, int k)
         write_u64_be(output, key);
         write_u64_be(output, count);
     }
+    output.close();
+    if (!output) throw std::runtime_error("failed writing count file: " + output_path.string());
     return {sorted.size(), occurrences};
 }
 
-BinCountResult count_bins(const Options& options, const std::vector<fs::path>& bins) {
+BinCountResult count_bins(const Options& options, const std::vector<BinFiles>& bins) {
     const auto count_dir = options.output_dir / "counts";
     fs::create_directories(count_dir);
     std::atomic<std::size_t> next{0};
@@ -530,7 +574,7 @@ BinCountResult count_bins(const Options& options, const std::vector<fs::path>& b
                     distinct.fetch_add(result.distinct);
                     occurrences.fetch_add(result.occurrences);
                     std::lock_guard output_lock(output_mutex);
-                    std::cerr << "Counted " << bins[index].filename().string() << ": "
+                    std::cerr << "Counted " << bins[index].name << ".bin: "
                               << result.distinct << " distinct k-mers\n";
                 }
             } catch (...) {
@@ -573,10 +617,14 @@ void write_metrics(const Options& options, const RunMetrics& metrics) {
         << "  \"eligible_reads\": " << metrics.eligible_reads.load() << ",\n"
         << "  \"selected_syncmers\": " << metrics.selected_syncmers.load() << ",\n"
         << "  \"supermers\": " << metrics.supermers.load() << ",\n"
+        << "  \"compact_shards\": " << (options.compact_shards ? "true" : "false") << ",\n"
+        << "  \"shard_bytes\": " << metrics.shard_bytes << ",\n"
         << "  \"packed_bin_bytes\": " << metrics.packed_bin_bytes << ",\n"
+        << "  \"peak_packed_bin_bytes\": " << metrics.peak_packed_bin_bytes << ",\n"
         << "  \"distinct_kmers\": " << metrics.distinct_kmers << ",\n"
         << "  \"total_occurrences\": " << metrics.total_occurrences << ",\n"
         << "  \"binning_seconds\": " << metrics.binning_seconds << ",\n"
+        << "  \"merge_seconds\": " << metrics.merge_seconds << ",\n"
         << "  \"counting_seconds\": " << metrics.counting_seconds << ",\n"
         << "  \"total_seconds\": " << metrics.total_seconds << "\n"
         << "}\n";
@@ -595,7 +643,9 @@ void usage(std::ostream& out) {
         << "  --min-mapq N                  minimum mapping quality (default 0)\n"
         << "  --skip-duplicates             exclude duplicate alignments\n"
         << "  --no-require-contiguous-mapping  skip CIGAR continuity filtering\n"
-        << "  --keep-bins                   retain packed SMB1 intermediates\n";
+        << "  --keep-bins                   retain packed SMB1 intermediates\n"
+        << "  --no-keep-bins                count directly from temporary shards (default)\n"
+        << "  --compact-shards              use shorter temporary record prefixes (no-keep-bins only)\n";
 }
 
 Options parse_options(int argc, char** argv) {
@@ -625,6 +675,7 @@ Options parse_options(int argc, char** argv) {
         else if (arg == "--require-contiguous-mapping") options.require_contiguous_mapping = true;
         else if (arg == "--keep-bins") options.keep_bins = true;
         else if (arg == "--no-keep-bins") options.keep_bins = false;
+        else if (arg == "--compact-shards") options.compact_shards = true;
         else throw std::invalid_argument("unknown argument: " + arg);
     }
     if (options.bam.empty() || options.output_dir.empty()) {
@@ -643,13 +694,20 @@ Options parse_options(int argc, char** argv) {
         throw std::invalid_argument("invalid thread, queue, or MAPQ setting");
     }
     if (!fs::is_regular_file(options.bam)) throw std::invalid_argument("BAM not found");
+    if (options.keep_bins && options.compact_shards) {
+        throw std::invalid_argument("--compact-shards requires --no-keep-bins");
+    }
     if (fs::exists(options.output_dir)) throw std::invalid_argument("output directory already exists");
     return options;
 }
 
 int run(const Options& options) {
     const auto total_start = Clock::now();
-    fs::create_directories(options.output_dir / "shards");
+    if (!fs::create_directories(options.output_dir)) {
+        throw std::runtime_error("output directory already exists");
+    }
+    const auto shard_root = options.output_dir / "shards";
+    fs::create_directory(shard_root);
     RunMetrics metrics;
     BoundedQueue<ReadRecord> queue(options.queue_capacity);
     std::atomic<bool> failed{false};
@@ -664,9 +722,8 @@ int run(const Options& options) {
     for (int worker_id = 0; worker_id < options.threads; ++worker_id) {
         workers.emplace_back([&, worker_id] {
             try {
-                WorkerBins bins(options.output_dir / "shards" /
-                                    ("worker_" + std::to_string(worker_id)),
-                                1 << options.prefix_bits);
+                WorkerBins bins(shard_root / ("worker_" + std::to_string(worker_id)),
+                                1 << options.prefix_bits, options.compact_shards);
                 ReadRecord read;
                 while (!failed.load(std::memory_order_relaxed) && queue.pop(read)) {
                     process_read(read, options, bins, metrics);
@@ -677,6 +734,7 @@ int run(const Options& options) {
                                   << elapsed_string(seconds_since(binning_start)) << '\n';
                     }
                 }
+                bins.close();
             } catch (...) {
                 failed.store(true);
                 queue.close();
@@ -689,9 +747,23 @@ int run(const Options& options) {
     for (auto& worker : workers) worker.join();
     if (error) std::rethrow_exception(error);
 
-    auto bins = merge_shards(options);
+    auto bins = collect_shards(options);
+    for (const auto& bin : bins) {
+        for (const auto& path : bin.paths) metrics.shard_bytes += fs::file_size(path);
+    }
+    metrics.packed_bin_bytes = metrics.peak_packed_bin_bytes = metrics.shard_bytes;
+    if (options.keep_bins) {
+        const auto merge_start = Clock::now();
+        merge_shards(bins, options.output_dir / "bins");
+        metrics.packed_bin_bytes = 0;
+        for (const auto& bin : bins) {
+            metrics.packed_bin_bytes += fs::file_size(bin.paths.front());
+        }
+        metrics.peak_packed_bin_bytes += metrics.packed_bin_bytes;
+        fs::remove_all(shard_root);
+        metrics.merge_seconds = seconds_since(merge_start);
+    }
     metrics.binning_seconds = seconds_since(binning_start);
-    for (const auto& path : bins) metrics.packed_bin_bytes += fs::file_size(path);
     std::cerr << "Binning complete: " << metrics.eligible_reads.load() << " reads, "
               << metrics.selected_syncmers.load() << " selected syncmers, "
               << metrics.supermers.load() << " super-mers | "
@@ -707,7 +779,7 @@ int run(const Options& options) {
                                  std::to_string(metrics.total_occurrences) + " but selected " +
                                  std::to_string(metrics.selected_syncmers.load()));
     }
-    if (!options.keep_bins) fs::remove_all(options.output_dir / "bins");
+    if (!options.keep_bins) fs::remove_all(shard_root);
     metrics.total_seconds = seconds_since(total_start);
     write_metrics(options, metrics);
     std::cerr << "Counting complete: " << metrics.distinct_kmers << " distinct k-mers, "

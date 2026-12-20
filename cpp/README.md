@@ -36,9 +36,20 @@ cpp/kmer_pipeline \
     --no-require-contiguous-mapping
 ```
 
-The output directory must not already exist. By default, packed intermediate
-bins are removed after their count partitions are validated. Pass
-`--keep-bins` to retain them.
+The output directory must not already exist. With the default
+`--no-keep-bins`, counting reads each logical bin's worker shards directly
+and deletes the shards after validating the counts. Pass `--keep-bins` to
+merge and retain the Python-compatible `SMB1` bins.
+
+For runs that discard intermediates, pass `--compact-shards` to use a one-byte
+length prefix for super-mers of up to 254 bases. Longer records use an escape
+byte followed by the four-byte length. The option changes only the temporary
+shards. It uses the same `KCT1` count format and requires `--no-keep-bins`.
+
+Use `metrics.json` to compare `binning_seconds`, `merge_seconds`,
+`counting_seconds`, and `peak_packed_bin_bytes` across runs. The peak-byte
+metric counts logical bytes in the temporary shards and any merged bins,
+excluding filesystem allocation overhead and the final count files.
 
 The three thread settings apply to successive/overlapping stages as follows:
 
