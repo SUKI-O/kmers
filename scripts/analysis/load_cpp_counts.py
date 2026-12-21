@@ -5,6 +5,7 @@ import json
 import pickle
 import struct
 import sys
+from heapq import heappush, heappushpop
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
@@ -71,6 +72,62 @@ def iter_count_file(path: Path):
             yield k, *_RECORD.unpack(record)
         if source.read(1):
             raise ValueError(f"Trailing data in count file: {path}")
+
+
+def top_kmers(counts_dir: Path, limit: int = 20, *, chunk_records: int = 262_144):
+    """Return the highest (count, key, k) tuples from sorted KCT1 partitions."""
+    if limit < 1 or chunk_records < 1:
+        raise ValueError("limit and chunk_records must be positive")
+
+    import numpy as np
+
+    paths = sorted(Path(counts_dir).glob("bin_*.kct"))
+    if not paths:
+        raise FileNotFoundError(f"No bin_*.kct files found in {counts_dir}")
+
+    dtype = np.dtype([("key", ">u8"), ("count", ">u8")])
+    winners = []
+    expected_k = None
+    for path in paths:
+        with path.open("rb") as source:
+            k, remaining = _read_sized_header(source, path)
+            if expected_k is not None and k != expected_k:
+                raise ValueError("Inconsistent k across count partitions")
+            expected_k = k
+            source.seek(_HEADER.size)
+
+            while remaining:
+                size = min(remaining, chunk_records)
+                block = np.fromfile(source, dtype=dtype, count=size)
+                if len(block) != size:
+                    raise ValueError(f"Truncated count record: {path}")
+                remaining -= size
+                scores = block["count"]
+                if len(winners) == limit and int(scores.max()) < winners[0][0]:
+                    continue
+
+                if size <= limit:
+                    indices = range(size)
+                else:
+                    boundary = size - limit
+                    cutoff = np.partition(scores, boundary)[boundary]
+                    above = np.flatnonzero(scores > cutoff)
+                    # KCT1 records are sorted by key. Break ties by choosing the
+                    # highest keys, matching nlargest on (count, key, k).
+                    tied = np.flatnonzero(scores == cutoff)[-(limit - len(above)):]
+                    indices = np.concatenate((above, tied))
+
+                for i in indices:
+                    entry = (int(scores[i]), int(block["key"][i]), k)
+                    if len(winners) < limit:
+                        heappush(winners, entry)
+                    else:
+                        heappushpop(winners, entry)
+    return sorted(winners, reverse=True)
+
+
+def decode_kmer(key: int, k: int) -> str:
+    return "".join("ACGT"[(key >> shift) & 3] for shift in range(2 * (k - 1), -1, -2))
 
 
 def load_count_directory(path: Path) -> tuple[int, dict[int, int]]:
@@ -141,6 +198,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--compare-pickle", type=Path)
     mode.add_argument("--kmer", metavar="DNA", help="look up one k-mer using the run's metrics.json")
+    mode.add_argument("--top", type=int, metavar="N", help="print the N most abundant k-mers")
     mode.add_argument(
         "--check-complete", metavar="BAM", type=Path,
         help="check whether this output directory has a completed run for BAM",
@@ -160,6 +218,18 @@ def main():
         except (OSError, ValueError, KeyError) as exc:
             parser.error(str(exc))
         print(f"{args.kmer.upper()}\t{count}")
+        return
+
+    if args.top is not None:
+        try:
+            entries = top_kmers(args.counts_dir, args.top)
+        except ImportError:
+            parser.error("--top requires NumPy")
+        except (OSError, ValueError) as exc:
+            parser.error(str(exc))
+        print("kmer\tcount")
+        for count, key, k in entries:
+            print(f"{decode_kmer(key, k)}\t{count}")
         return
 
     files = sorted(args.counts_dir.glob("bin_*.kct"))

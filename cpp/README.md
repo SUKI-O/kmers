@@ -108,6 +108,16 @@ python scripts/analysis/load_cpp_counts.py \
     --kmer ACGTACGTACGTACGTACGTA
 ```
 
+Find the most abundant k-mers with a chunked NumPy scan of the count files:
+
+```bash
+python scripts/analysis/load_cpp_counts.py \
+    --counts-dir results/test_1M_cpp/counts --top 20
+```
+
+The scan reads every partition and keeps only one block of records and the
+winning k-mers in memory. Its output is tab-separated DNA sequences and counts.
+
 For a small validation dataset, compare every result with a Python pickle:
 
 ```bash

@@ -28,4 +28,8 @@ exec "$SLURM_SUBMIT_DIR/cpp/kmer_pipeline" \
   --output-dir "$output_dir" \
   --bam-threads 4 --threads 28 --count-threads 4 \
   --no-require-contiguous-mapping --no-keep-bins \
-  --compact-shards
+  --partition canonical-hash \
+  --threads 1 \
+  --bam-threads 4 \
+  --count-threads 4 \
+  --no-keep-bins
