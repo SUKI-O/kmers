@@ -5,6 +5,7 @@ __pycache__/
 *.npz
 .DS_Store
 *.pkl.gz
+*.bin
 
 
 # log files
@@ -248,5 +249,4 @@ __MACOSX/
 *.parquet
 *.pkl
 *.pkl.gz
-
-results/INDI*
+results_cpp/*
