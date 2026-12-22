@@ -10,8 +10,8 @@ __pycache__/
 
 
 # log files
-# *.err
-# *.log
+*.err
+*.log
 # C extensions
 *.so
 
