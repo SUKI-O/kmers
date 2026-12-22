@@ -1,0 +1,701 @@
+Processed 5000000 eligible reads | elapsed 14s
+Processed 10000000 eligible reads | elapsed 29s
+Processed 15000000 eligible reads | elapsed 43s
+Processed 20000000 eligible reads | elapsed 58s
+Processed 25000000 eligible reads | elapsed 1m 12s
+Processed 30000000 eligible reads | elapsed 1m 26s
+Processed 35000000 eligible reads | elapsed 1m 41s
+Processed 40000000 eligible reads | elapsed 1m 55s
+Processed 45000000 eligible reads | elapsed 2m 10s
+Processed 50000000 eligible reads | elapsed 2m 24s
+Processed 55000000 eligible reads | elapsed 2m 38s
+Processed 60000000 eligible reads | elapsed 2m 53s
+Processed 65000000 eligible reads | elapsed 3m 07s
+Processed 70000000 eligible reads | elapsed 3m 22s
+Processed 75000000 eligible reads | elapsed 3m 36s
+Processed 80000000 eligible reads | elapsed 3m 50s
+Processed 85000000 eligible reads | elapsed 4m 05s
+Processed 90000000 eligible reads | elapsed 4m 19s
+Processed 95000000 eligible reads | elapsed 4m 34s
+Processed 100000000 eligible reads | elapsed 4m 48s
+Processed 105000000 eligible reads | elapsed 5m 03s
+Processed 110000000 eligible reads | elapsed 5m 17s
+Processed 115000000 eligible reads | elapsed 5m 32s
+Processed 120000000 eligible reads | elapsed 5m 46s
+Processed 125000000 eligible reads | elapsed 6m 01s
+Processed 130000000 eligible reads | elapsed 6m 15s
+Processed 135000000 eligible reads | elapsed 6m 30s
+Processed 140000000 eligible reads | elapsed 6m 44s
+Processed 145000000 eligible reads | elapsed 6m 59s
+Processed 150000000 eligible reads | elapsed 7m 13s
+Processed 155000000 eligible reads | elapsed 7m 27s
+Processed 160000000 eligible reads | elapsed 7m 41s
+Processed 165000000 eligible reads | elapsed 7m 56s
+Processed 170000000 eligible reads | elapsed 8m 10s
+Processed 175000000 eligible reads | elapsed 8m 25s
+Processed 180000000 eligible reads | elapsed 8m 39s
+Processed 185000000 eligible reads | elapsed 8m 53s
+Processed 190000000 eligible reads | elapsed 9m 08s
+Processed 195000000 eligible reads | elapsed 9m 22s
+Processed 200000000 eligible reads | elapsed 9m 37s
+Processed 205000000 eligible reads | elapsed 9m 51s
+Processed 210000000 eligible reads | elapsed 10m 06s
+Processed 215000000 eligible reads | elapsed 10m 20s
+Processed 220000000 eligible reads | elapsed 10m 35s
+Processed 225000000 eligible reads | elapsed 10m 49s
+Processed 230000000 eligible reads | elapsed 11m 04s
+Processed 235000000 eligible reads | elapsed 11m 18s
+Processed 240000000 eligible reads | elapsed 11m 32s
+Processed 245000000 eligible reads | elapsed 11m 47s
+Processed 250000000 eligible reads | elapsed 12m 01s
+Processed 255000000 eligible reads | elapsed 12m 16s
+Processed 260000000 eligible reads | elapsed 12m 30s
+Processed 265000000 eligible reads | elapsed 12m 44s
+Processed 270000000 eligible reads | elapsed 12m 59s
+Processed 275000000 eligible reads | elapsed 13m 13s
+Processed 280000000 eligible reads | elapsed 13m 27s
+Processed 285000000 eligible reads | elapsed 13m 42s
+Processed 290000000 eligible reads | elapsed 13m 56s
+Processed 295000000 eligible reads | elapsed 14m 11s
+Processed 300000000 eligible reads | elapsed 14m 25s
+Processed 305000000 eligible reads | elapsed 14m 39s
+Processed 310000000 eligible reads | elapsed 14m 54s
+Processed 315000000 eligible reads | elapsed 15m 08s
+Processed 320000000 eligible reads | elapsed 15m 23s
+Processed 325000000 eligible reads | elapsed 15m 37s
+Processed 330000000 eligible reads | elapsed 15m 51s
+Processed 335000000 eligible reads | elapsed 16m 06s
+Processed 340000000 eligible reads | elapsed 16m 20s
+Processed 345000000 eligible reads | elapsed 16m 35s
+Processed 350000000 eligible reads | elapsed 16m 49s
+Processed 355000000 eligible reads | elapsed 17m 03s
+Processed 360000000 eligible reads | elapsed 17m 18s
+Processed 365000000 eligible reads | elapsed 17m 32s
+Processed 370000000 eligible reads | elapsed 17m 47s
+Processed 375000000 eligible reads | elapsed 18m 01s
+Processed 380000000 eligible reads | elapsed 18m 16s
+Processed 385000000 eligible reads | elapsed 18m 30s
+Processed 390000000 eligible reads | elapsed 18m 44s
+Processed 395000000 eligible reads | elapsed 18m 59s
+Processed 400000000 eligible reads | elapsed 19m 13s
+Processed 405000000 eligible reads | elapsed 19m 28s
+Processed 410000000 eligible reads | elapsed 19m 42s
+Processed 415000000 eligible reads | elapsed 19m 56s
+Processed 420000000 eligible reads | elapsed 20m 11s
+Processed 425000000 eligible reads | elapsed 20m 25s
+Processed 430000000 eligible reads | elapsed 20m 40s
+Processed 435000000 eligible reads | elapsed 20m 54s
+Processed 440000000 eligible reads | elapsed 21m 09s
+Processed 445000000 eligible reads | elapsed 21m 23s
+Processed 450000000 eligible reads | elapsed 21m 38s
+Processed 455000000 eligible reads | elapsed 21m 52s
+Processed 460000000 eligible reads | elapsed 22m 07s
+Processed 465000000 eligible reads | elapsed 22m 21s
+Processed 470000000 eligible reads | elapsed 22m 36s
+Processed 475000000 eligible reads | elapsed 22m 51s
+Processed 480000000 eligible reads | elapsed 23m 05s
+Processed 485000000 eligible reads | elapsed 23m 20s
+Processed 490000000 eligible reads | elapsed 23m 34s
+Processed 495000000 eligible reads | elapsed 23m 49s
+Processed 500000000 eligible reads | elapsed 24m 03s
+Processed 505000000 eligible reads | elapsed 24m 18s
+Processed 510000000 eligible reads | elapsed 24m 32s
+Processed 515000000 eligible reads | elapsed 24m 47s
+Processed 520000000 eligible reads | elapsed 25m 01s
+Processed 525000000 eligible reads | elapsed 25m 16s
+Processed 530000000 eligible reads | elapsed 25m 30s
+Processed 535000000 eligible reads | elapsed 25m 45s
+Processed 540000000 eligible reads | elapsed 26m 00s
+Processed 545000000 eligible reads | elapsed 26m 14s
+Processed 550000000 eligible reads | elapsed 26m 29s
+Processed 555000000 eligible reads | elapsed 26m 44s
+Processed 560000000 eligible reads | elapsed 26m 58s
+Processed 565000000 eligible reads | elapsed 27m 13s
+Processed 570000000 eligible reads | elapsed 27m 28s
+Processed 575000000 eligible reads | elapsed 27m 42s
+Processed 580000000 eligible reads | elapsed 27m 57s
+Processed 585000000 eligible reads | elapsed 28m 11s
+Processed 590000000 eligible reads | elapsed 28m 26s
+Processed 595000000 eligible reads | elapsed 28m 40s
+Processed 600000000 eligible reads | elapsed 28m 55s
+Processed 605000000 eligible reads | elapsed 29m 10s
+Processed 610000000 eligible reads | elapsed 29m 24s
+Processed 615000000 eligible reads | elapsed 29m 39s
+Processed 620000000 eligible reads | elapsed 29m 54s
+Processed 625000000 eligible reads | elapsed 30m 09s
+Processed 630000000 eligible reads | elapsed 30m 23s
+Processed 635000000 eligible reads | elapsed 30m 38s
+Processed 640000000 eligible reads | elapsed 30m 53s
+Processed 645000000 eligible reads | elapsed 31m 07s
+Processed 650000000 eligible reads | elapsed 31m 22s
+Processed 655000000 eligible reads | elapsed 31m 37s
+Processed 660000000 eligible reads | elapsed 31m 51s
+Processed 665000000 eligible reads | elapsed 32m 06s
+Processed 670000000 eligible reads | elapsed 32m 21s
+Processed 675000000 eligible reads | elapsed 32m 36s
+Processed 680000000 eligible reads | elapsed 32m 51s
+Processed 685000000 eligible reads | elapsed 33m 06s
+Processed 690000000 eligible reads | elapsed 33m 21s
+Processed 695000000 eligible reads | elapsed 33m 36s
+Processed 700000000 eligible reads | elapsed 33m 50s
+Processed 705000000 eligible reads | elapsed 34m 05s
+Processed 710000000 eligible reads | elapsed 34m 20s
+Processed 715000000 eligible reads | elapsed 34m 34s
+Processed 720000000 eligible reads | elapsed 34m 49s
+Processed 725000000 eligible reads | elapsed 35m 03s
+Processed 730000000 eligible reads | elapsed 35m 18s
+Processed 735000000 eligible reads | elapsed 35m 32s
+Processed 740000000 eligible reads | elapsed 35m 47s
+Processed 745000000 eligible reads | elapsed 36m 01s
+Processed 750000000 eligible reads | elapsed 36m 16s
+Processed 755000000 eligible reads | elapsed 36m 31s
+Processed 760000000 eligible reads | elapsed 36m 45s
+Processed 765000000 eligible reads | elapsed 37m 00s
+Processed 770000000 eligible reads | elapsed 37m 14s
+Processed 775000000 eligible reads | elapsed 37m 29s
+Processed 780000000 eligible reads | elapsed 37m 43s
+Processed 785000000 eligible reads | elapsed 37m 58s
+Processed 790000000 eligible reads | elapsed 38m 13s
+Processed 795000000 eligible reads | elapsed 38m 27s
+Processed 800000000 eligible reads | elapsed 38m 42s
+Processed 805000000 eligible reads | elapsed 38m 56s
+Processed 810000000 eligible reads | elapsed 39m 11s
+Processed 815000000 eligible reads | elapsed 39m 26s
+Processed 820000000 eligible reads | elapsed 39m 40s
+Processed 825000000 eligible reads | elapsed 39m 55s
+Processed 830000000 eligible reads | elapsed 40m 09s
+Processed 835000000 eligible reads | elapsed 40m 24s
+Processed 840000000 eligible reads | elapsed 40m 38s
+Processed 845000000 eligible reads | elapsed 40m 53s
+Processed 850000000 eligible reads | elapsed 41m 07s
+Processed 855000000 eligible reads | elapsed 41m 22s
+Processed 860000000 eligible reads | elapsed 41m 37s
+Processed 865000000 eligible reads | elapsed 41m 51s
+Processed 870000000 eligible reads | elapsed 42m 06s
+Processed 875000000 eligible reads | elapsed 42m 20s
+Processed 880000000 eligible reads | elapsed 42m 35s
+Processed 885000000 eligible reads | elapsed 42m 50s
+Processed 890000000 eligible reads | elapsed 43m 04s
+Processed 895000000 eligible reads | elapsed 43m 19s
+Processed 900000000 eligible reads | elapsed 43m 34s
+Processed 905000000 eligible reads | elapsed 43m 48s
+Processed 910000000 eligible reads | elapsed 44m 03s
+Processed 915000000 eligible reads | elapsed 44m 17s
+Processed 920000000 eligible reads | elapsed 44m 32s
+Processed 925000000 eligible reads | elapsed 44m 46s
+Processed 930000000 eligible reads | elapsed 45m 01s
+Processed 935000000 eligible reads | elapsed 45m 15s
+Processed 940000000 eligible reads | elapsed 45m 30s
+Processed 945000000 eligible reads | elapsed 45m 44s
+Processed 950000000 eligible reads | elapsed 45m 59s
+Processed 955000000 eligible reads | elapsed 46m 13s
+Processed 960000000 eligible reads | elapsed 46m 28s
+Processed 965000000 eligible reads | elapsed 46m 43s
+Processed 970000000 eligible reads | elapsed 46m 57s
+Processed 975000000 eligible reads | elapsed 47m 12s
+Processed 980000000 eligible reads | elapsed 47m 26s
+Processed 985000000 eligible reads | elapsed 47m 41s
+Processed 990000000 eligible reads | elapsed 47m 55s
+Processed 995000000 eligible reads | elapsed 48m 10s
+Processed 1000000000 eligible reads | elapsed 48m 24s
+Processed 1005000000 eligible reads | elapsed 48m 39s
+Processed 1010000000 eligible reads | elapsed 48m 54s
+Processed 1015000000 eligible reads | elapsed 49m 08s
+Processed 1020000000 eligible reads | elapsed 49m 23s
+Processed 1025000000 eligible reads | elapsed 49m 37s
+Processed 1030000000 eligible reads | elapsed 49m 52s
+Processed 1035000000 eligible reads | elapsed 50m 06s
+Processed 1040000000 eligible reads | elapsed 50m 21s
+Processed 1045000000 eligible reads | elapsed 50m 35s
+Processed 1050000000 eligible reads | elapsed 50m 50s
+Processed 1055000000 eligible reads | elapsed 51m 04s
+Processed 1060000000 eligible reads | elapsed 51m 19s
+Processed 1065000000 eligible reads | elapsed 51m 33s
+Processed 1070000000 eligible reads | elapsed 51m 48s
+Processed 1075000000 eligible reads | elapsed 52m 02s
+Processed 1080000000 eligible reads | elapsed 52m 17s
+Processed 1085000000 eligible reads | elapsed 52m 32s
+Processed 1090000000 eligible reads | elapsed 52m 46s
+Processed 1095000000 eligible reads | elapsed 53m 01s
+Processed 1100000000 eligible reads | elapsed 53m 16s
+Processed 1105000000 eligible reads | elapsed 53m 30s
+Processed 1110000000 eligible reads | elapsed 53m 45s
+Processed 1115000000 eligible reads | elapsed 54m 00s
+Processed 1120000000 eligible reads | elapsed 54m 14s
+Processed 1125000000 eligible reads | elapsed 54m 29s
+Processed 1130000000 eligible reads | elapsed 54m 44s
+Processed 1135000000 eligible reads | elapsed 54m 59s
+Processed 1140000000 eligible reads | elapsed 55m 14s
+Processed 1145000000 eligible reads | elapsed 55m 29s
+Processed 1150000000 eligible reads | elapsed 55m 44s
+Processed 1155000000 eligible reads | elapsed 55m 59s
+Processed 1160000000 eligible reads | elapsed 56m 14s
+Processed 1165000000 eligible reads | elapsed 56m 29s
+Processed 1170000000 eligible reads | elapsed 56m 44s
+Processed 1175000000 eligible reads | elapsed 56m 59s
+Processed 1180000000 eligible reads | elapsed 57m 14s
+Processed 1185000000 eligible reads | elapsed 57m 29s
+Processed 1190000000 eligible reads | elapsed 57m 43s
+Processed 1195000000 eligible reads | elapsed 57m 58s
+Processed 1200000000 eligible reads | elapsed 58m 12s
+Processed 1205000000 eligible reads | elapsed 58m 27s
+Processed 1210000000 eligible reads | elapsed 58m 41s
+Processed 1215000000 eligible reads | elapsed 58m 58s
+Processed 1220000000 eligible reads | elapsed 59m 18s
+Processed 1225000000 eligible reads | elapsed 59m 39s
+Processed 1230000000 eligible reads | elapsed 59m 59s
+Processed 1235000000 eligible reads | elapsed 1h 00m 19s
+Processed 1240000000 eligible reads | elapsed 1h 00m 39s
+Processed 1245000000 eligible reads | elapsed 1h 00m 59s
+Processed 1250000000 eligible reads | elapsed 1h 01m 19s
+Processed 1255000000 eligible reads | elapsed 1h 01m 39s
+Processed 1260000000 eligible reads | elapsed 1h 01m 59s
+Processed 1265000000 eligible reads | elapsed 1h 02m 19s
+Processed 1270000000 eligible reads | elapsed 1h 02m 39s
+Processed 1275000000 eligible reads | elapsed 1h 02m 59s
+Processed 1280000000 eligible reads | elapsed 1h 03m 19s
+Processed 1285000000 eligible reads | elapsed 1h 03m 40s
+Processed 1290000000 eligible reads | elapsed 1h 04m 00s
+Processed 1295000000 eligible reads | elapsed 1h 04m 20s
+Processed 1300000000 eligible reads | elapsed 1h 04m 40s
+Processed 1305000000 eligible reads | elapsed 1h 05m 00s
+Processed 1310000000 eligible reads | elapsed 1h 05m 20s
+Processed 1315000000 eligible reads | elapsed 1h 05m 40s
+Processed 1320000000 eligible reads | elapsed 1h 06m 00s
+Processed 1325000000 eligible reads | elapsed 1h 06m 20s
+Processed 1330000000 eligible reads | elapsed 1h 06m 40s
+Processed 1335000000 eligible reads | elapsed 1h 07m 00s
+Processed 1340000000 eligible reads | elapsed 1h 07m 20s
+Processed 1345000000 eligible reads | elapsed 1h 07m 40s
+Processed 1350000000 eligible reads | elapsed 1h 08m 00s
+Processed 1355000000 eligible reads | elapsed 1h 08m 20s
+Processed 1360000000 eligible reads | elapsed 1h 08m 40s
+Processed 1365000000 eligible reads | elapsed 1h 09m 00s
+Processed 1370000000 eligible reads | elapsed 1h 09m 20s
+Processed 1375000000 eligible reads | elapsed 1h 09m 41s
+Processed 1380000000 eligible reads | elapsed 1h 10m 01s
+Processed 1385000000 eligible reads | elapsed 1h 10m 21s
+Processed 1390000000 eligible reads | elapsed 1h 10m 41s
+Processed 1395000000 eligible reads | elapsed 1h 11m 01s
+Processed 1400000000 eligible reads | elapsed 1h 11m 21s
+Processed 1405000000 eligible reads | elapsed 1h 11m 41s
+Processed 1410000000 eligible reads | elapsed 1h 12m 01s
+Processed 1415000000 eligible reads | elapsed 1h 12m 21s
+Processed 1420000000 eligible reads | elapsed 1h 12m 41s
+Processed 1425000000 eligible reads | elapsed 1h 13m 01s
+Processed 1430000000 eligible reads | elapsed 1h 13m 21s
+Processed 1435000000 eligible reads | elapsed 1h 13m 41s
+Processed 1440000000 eligible reads | elapsed 1h 14m 01s
+Processed 1445000000 eligible reads | elapsed 1h 14m 21s
+Processed 1450000000 eligible reads | elapsed 1h 14m 41s
+Processed 1455000000 eligible reads | elapsed 1h 15m 01s
+Processed 1460000000 eligible reads | elapsed 1h 15m 21s
+Processed 1465000000 eligible reads | elapsed 1h 15m 41s
+Processed 1470000000 eligible reads | elapsed 1h 16m 01s
+Processed 1475000000 eligible reads | elapsed 1h 16m 21s
+Processed 1480000000 eligible reads | elapsed 1h 16m 41s
+Processed 1485000000 eligible reads | elapsed 1h 17m 01s
+Processed 1490000000 eligible reads | elapsed 1h 17m 22s
+Processed 1495000000 eligible reads | elapsed 1h 17m 42s
+Processed 1500000000 eligible reads | elapsed 1h 18m 02s
+Processed 1505000000 eligible reads | elapsed 1h 18m 19s
+Processed 1510000000 eligible reads | elapsed 1h 18m 33s
+Processed 1515000000 eligible reads | elapsed 1h 18m 48s
+Processed 1520000000 eligible reads | elapsed 1h 19m 03s
+Processed 1525000000 eligible reads | elapsed 1h 19m 17s
+Processed 1530000000 eligible reads | elapsed 1h 19m 32s
+Processed 1535000000 eligible reads | elapsed 1h 19m 47s
+Processed 1540000000 eligible reads | elapsed 1h 20m 01s
+Processed 1545000000 eligible reads | elapsed 1h 20m 16s
+Processed 1550000000 eligible reads | elapsed 1h 20m 30s
+Processed 1555000000 eligible reads | elapsed 1h 20m 45s
+Processed 1560000000 eligible reads | elapsed 1h 21m 00s
+Processed 1565000000 eligible reads | elapsed 1h 21m 14s
+Processed 1570000000 eligible reads | elapsed 1h 21m 29s
+Processed 1575000000 eligible reads | elapsed 1h 21m 43s
+Processed 1580000000 eligible reads | elapsed 1h 21m 57s
+Processed 1585000000 eligible reads | elapsed 1h 22m 12s
+Processed 1590000000 eligible reads | elapsed 1h 22m 26s
+Processed 1595000000 eligible reads | elapsed 1h 22m 41s
+Processed 1600000000 eligible reads | elapsed 1h 22m 55s
+Processed 1605000000 eligible reads | elapsed 1h 23m 10s
+Processed 1610000000 eligible reads | elapsed 1h 23m 24s
+Processed 1615000000 eligible reads | elapsed 1h 23m 39s
+Processed 1620000000 eligible reads | elapsed 1h 23m 54s
+Processed 1625000000 eligible reads | elapsed 1h 24m 08s
+Processed 1630000000 eligible reads | elapsed 1h 24m 23s
+Processed 1635000000 eligible reads | elapsed 1h 24m 38s
+Processed 1640000000 eligible reads | elapsed 1h 24m 52s
+Processed 1645000000 eligible reads | elapsed 1h 25m 07s
+Processed 1650000000 eligible reads | elapsed 1h 25m 22s
+Processed 1655000000 eligible reads | elapsed 1h 25m 36s
+Processed 1660000000 eligible reads | elapsed 1h 25m 51s
+Processed 1665000000 eligible reads | elapsed 1h 26m 06s
+Processed 1670000000 eligible reads | elapsed 1h 26m 20s
+Processed 1675000000 eligible reads | elapsed 1h 26m 35s
+Processed 1680000000 eligible reads | elapsed 1h 26m 49s
+Processed 1685000000 eligible reads | elapsed 1h 27m 04s
+Processed 1690000000 eligible reads | elapsed 1h 27m 18s
+Processed 1695000000 eligible reads | elapsed 1h 27m 33s
+Processed 1700000000 eligible reads | elapsed 1h 27m 48s
+Processed 1705000000 eligible reads | elapsed 1h 28m 02s
+Processed 1710000000 eligible reads | elapsed 1h 28m 17s
+Processed 1715000000 eligible reads | elapsed 1h 28m 31s
+Processed 1720000000 eligible reads | elapsed 1h 28m 46s
+Processed 1725000000 eligible reads | elapsed 1h 29m 00s
+Processed 1730000000 eligible reads | elapsed 1h 29m 15s
+Processed 1735000000 eligible reads | elapsed 1h 29m 29s
+Processed 1740000000 eligible reads | elapsed 1h 29m 44s
+Processed 1745000000 eligible reads | elapsed 1h 29m 58s
+Processed 1750000000 eligible reads | elapsed 1h 30m 13s
+Processed 1755000000 eligible reads | elapsed 1h 30m 27s
+Processed 1760000000 eligible reads | elapsed 1h 30m 42s
+Processed 1765000000 eligible reads | elapsed 1h 30m 57s
+Processed 1770000000 eligible reads | elapsed 1h 31m 11s
+Processed 1775000000 eligible reads | elapsed 1h 31m 26s
+Processed 1780000000 eligible reads | elapsed 1h 31m 40s
+Processed 1785000000 eligible reads | elapsed 1h 31m 55s
+Processed 1790000000 eligible reads | elapsed 1h 32m 09s
+Processed 1795000000 eligible reads | elapsed 1h 32m 24s
+Processed 1800000000 eligible reads | elapsed 1h 32m 39s
+Processed 1805000000 eligible reads | elapsed 1h 32m 53s
+Processed 1810000000 eligible reads | elapsed 1h 33m 08s
+Processed 1815000000 eligible reads | elapsed 1h 33m 22s
+Processed 1820000000 eligible reads | elapsed 1h 33m 37s
+Processed 1825000000 eligible reads | elapsed 1h 33m 51s
+Processed 1830000000 eligible reads | elapsed 1h 34m 06s
+Processed 1835000000 eligible reads | elapsed 1h 34m 21s
+Processed 1840000000 eligible reads | elapsed 1h 34m 35s
+Processed 1845000000 eligible reads | elapsed 1h 34m 50s
+Processed 1850000000 eligible reads | elapsed 1h 35m 04s
+Processed 1855000000 eligible reads | elapsed 1h 35m 19s
+Processed 1860000000 eligible reads | elapsed 1h 35m 33s
+Processed 1865000000 eligible reads | elapsed 1h 35m 49s
+Processed 1870000000 eligible reads | elapsed 1h 36m 04s
+Processed 1875000000 eligible reads | elapsed 1h 36m 19s
+Processed 1880000000 eligible reads | elapsed 1h 36m 34s
+Processed 1885000000 eligible reads | elapsed 1h 36m 49s
+Processed 1890000000 eligible reads | elapsed 1h 37m 04s
+Processed 1895000000 eligible reads | elapsed 1h 37m 19s
+Processed 1900000000 eligible reads | elapsed 1h 37m 34s
+Processed 1905000000 eligible reads | elapsed 1h 37m 49s
+Processed 1910000000 eligible reads | elapsed 1h 38m 03s
+Processed 1915000000 eligible reads | elapsed 1h 38m 18s
+Processed 1920000000 eligible reads | elapsed 1h 38m 33s
+Processed 1925000000 eligible reads | elapsed 1h 38m 48s
+Processed 1930000000 eligible reads | elapsed 1h 39m 03s
+Processed 1935000000 eligible reads | elapsed 1h 39m 18s
+Processed 1940000000 eligible reads | elapsed 1h 39m 33s
+Processed 1945000000 eligible reads | elapsed 1h 39m 48s
+Processed 1950000000 eligible reads | elapsed 1h 40m 03s
+Processed 1955000000 eligible reads | elapsed 1h 40m 18s
+Processed 1960000000 eligible reads | elapsed 1h 40m 33s
+Processed 1965000000 eligible reads | elapsed 1h 40m 48s
+Processed 1970000000 eligible reads | elapsed 1h 41m 03s
+Processed 1975000000 eligible reads | elapsed 1h 41m 18s
+Processed 1980000000 eligible reads | elapsed 1h 41m 33s
+Processed 1985000000 eligible reads | elapsed 1h 41m 47s
+Processed 1990000000 eligible reads | elapsed 1h 42m 02s
+Processed 1995000000 eligible reads | elapsed 1h 42m 16s
+Processed 2000000000 eligible reads | elapsed 1h 42m 31s
+Processed 2005000000 eligible reads | elapsed 1h 42m 45s
+Processed 2010000000 eligible reads | elapsed 1h 43m 00s
+Processed 2015000000 eligible reads | elapsed 1h 43m 14s
+Processed 2020000000 eligible reads | elapsed 1h 43m 28s
+Processed 2025000000 eligible reads | elapsed 1h 43m 43s
+Processed 2030000000 eligible reads | elapsed 1h 43m 57s
+Processed 2035000000 eligible reads | elapsed 1h 44m 12s
+Processed 2040000000 eligible reads | elapsed 1h 44m 26s
+Processed 2045000000 eligible reads | elapsed 1h 44m 41s
+Processed 2050000000 eligible reads | elapsed 1h 44m 55s
+Processed 2055000000 eligible reads | elapsed 1h 45m 09s
+Processed 2060000000 eligible reads | elapsed 1h 45m 24s
+Processed 2065000000 eligible reads | elapsed 1h 45m 39s
+Processed 2070000000 eligible reads | elapsed 1h 45m 53s
+Processed 2075000000 eligible reads | elapsed 1h 46m 08s
+Processed 2080000000 eligible reads | elapsed 1h 46m 22s
+Processed 2085000000 eligible reads | elapsed 1h 46m 37s
+Processed 2090000000 eligible reads | elapsed 1h 46m 51s
+Processed 2095000000 eligible reads | elapsed 1h 47m 06s
+Processed 2100000000 eligible reads | elapsed 1h 47m 20s
+Processed 2105000000 eligible reads | elapsed 1h 47m 35s
+Processed 2110000000 eligible reads | elapsed 1h 47m 49s
+Processed 2115000000 eligible reads | elapsed 1h 48m 04s
+Processed 2120000000 eligible reads | elapsed 1h 48m 18s
+Processed 2125000000 eligible reads | elapsed 1h 48m 33s
+Processed 2130000000 eligible reads | elapsed 1h 48m 47s
+Processed 2135000000 eligible reads | elapsed 1h 49m 02s
+Processed 2140000000 eligible reads | elapsed 1h 49m 16s
+Processed 2145000000 eligible reads | elapsed 1h 49m 31s
+Processed 2150000000 eligible reads | elapsed 1h 49m 45s
+Processed 2155000000 eligible reads | elapsed 1h 50m 00s
+Processed 2160000000 eligible reads | elapsed 1h 50m 14s
+Processed 2165000000 eligible reads | elapsed 1h 50m 29s
+Processed 2170000000 eligible reads | elapsed 1h 50m 43s
+Processed 2175000000 eligible reads | elapsed 1h 50m 58s
+Processed 2180000000 eligible reads | elapsed 1h 51m 12s
+Processed 2185000000 eligible reads | elapsed 1h 51m 27s
+Processed 2190000000 eligible reads | elapsed 1h 51m 41s
+Processed 2195000000 eligible reads | elapsed 1h 51m 56s
+Processed 2200000000 eligible reads | elapsed 1h 52m 10s
+Processed 2205000000 eligible reads | elapsed 1h 52m 25s
+Processed 2210000000 eligible reads | elapsed 1h 52m 39s
+Processed 2215000000 eligible reads | elapsed 1h 52m 54s
+Processed 2220000000 eligible reads | elapsed 1h 53m 08s
+Processed 2225000000 eligible reads | elapsed 1h 53m 23s
+Processed 2230000000 eligible reads | elapsed 1h 53m 37s
+Processed 2235000000 eligible reads | elapsed 1h 53m 52s
+Processed 2240000000 eligible reads | elapsed 1h 54m 07s
+Processed 2245000000 eligible reads | elapsed 1h 54m 21s
+Processed 2250000000 eligible reads | elapsed 1h 54m 36s
+Processed 2255000000 eligible reads | elapsed 1h 54m 50s
+Processed 2260000000 eligible reads | elapsed 1h 55m 05s
+Processed 2265000000 eligible reads | elapsed 1h 55m 19s
+Processed 2270000000 eligible reads | elapsed 1h 55m 34s
+Processed 2275000000 eligible reads | elapsed 1h 55m 48s
+Processed 2280000000 eligible reads | elapsed 1h 56m 03s
+Processed 2285000000 eligible reads | elapsed 1h 56m 17s
+Processed 2290000000 eligible reads | elapsed 1h 56m 32s
+Processed 2295000000 eligible reads | elapsed 1h 56m 46s
+Processed 2300000000 eligible reads | elapsed 1h 57m 01s
+Processed 2305000000 eligible reads | elapsed 1h 57m 15s
+Processed 2310000000 eligible reads | elapsed 1h 57m 30s
+Processed 2315000000 eligible reads | elapsed 1h 57m 44s
+Processed 2320000000 eligible reads | elapsed 1h 57m 59s
+Processed 2325000000 eligible reads | elapsed 1h 58m 14s
+Processed 2330000000 eligible reads | elapsed 1h 58m 28s
+Processed 2335000000 eligible reads | elapsed 1h 58m 43s
+Processed 2340000000 eligible reads | elapsed 1h 58m 57s
+Processed 2345000000 eligible reads | elapsed 1h 59m 12s
+Processed 2350000000 eligible reads | elapsed 1h 59m 26s
+Processed 2355000000 eligible reads | elapsed 1h 59m 41s
+Processed 2360000000 eligible reads | elapsed 1h 59m 55s
+Processed 2365000000 eligible reads | elapsed 2h 00m 10s
+Processed 2370000000 eligible reads | elapsed 2h 00m 24s
+Processed 2375000000 eligible reads | elapsed 2h 00m 38s
+Processed 2380000000 eligible reads | elapsed 2h 00m 53s
+Processed 2385000000 eligible reads | elapsed 2h 01m 07s
+Processed 2390000000 eligible reads | elapsed 2h 01m 22s
+Processed 2395000000 eligible reads | elapsed 2h 01m 36s
+Processed 2400000000 eligible reads | elapsed 2h 01m 51s
+Processed 2405000000 eligible reads | elapsed 2h 02m 06s
+Processed 2410000000 eligible reads | elapsed 2h 02m 20s
+Processed 2415000000 eligible reads | elapsed 2h 02m 35s
+Processed 2420000000 eligible reads | elapsed 2h 02m 49s
+Processed 2425000000 eligible reads | elapsed 2h 03m 09s
+Processed 2430000000 eligible reads | elapsed 2h 03m 29s
+Processed 2435000000 eligible reads | elapsed 2h 03m 43s
+Processed 2440000000 eligible reads | elapsed 2h 03m 58s
+Processed 2445000000 eligible reads | elapsed 2h 04m 12s
+Processed 2450000000 eligible reads | elapsed 2h 04m 26s
+Processed 2455000000 eligible reads | elapsed 2h 04m 41s
+Processed 2460000000 eligible reads | elapsed 2h 04m 55s
+Processed 2465000000 eligible reads | elapsed 2h 05m 10s
+Processed 2470000000 eligible reads | elapsed 2h 05m 24s
+Processed 2475000000 eligible reads | elapsed 2h 05m 39s
+Processed 2480000000 eligible reads | elapsed 2h 05m 53s
+Processed 2485000000 eligible reads | elapsed 2h 06m 07s
+Processed 2490000000 eligible reads | elapsed 2h 06m 22s
+Processed 2495000000 eligible reads | elapsed 2h 06m 36s
+Processed 2500000000 eligible reads | elapsed 2h 06m 51s
+Processed 2505000000 eligible reads | elapsed 2h 07m 05s
+Processed 2510000000 eligible reads | elapsed 2h 07m 20s
+Processed 2515000000 eligible reads | elapsed 2h 07m 34s
+Processed 2520000000 eligible reads | elapsed 2h 07m 49s
+Processed 2525000000 eligible reads | elapsed 2h 08m 03s
+Processed 2530000000 eligible reads | elapsed 2h 08m 18s
+Processed 2535000000 eligible reads | elapsed 2h 08m 32s
+Processed 2540000000 eligible reads | elapsed 2h 08m 47s
+Processed 2545000000 eligible reads | elapsed 2h 09m 01s
+Processed 2550000000 eligible reads | elapsed 2h 09m 15s
+Processed 2555000000 eligible reads | elapsed 2h 09m 30s
+Processed 2560000000 eligible reads | elapsed 2h 09m 45s
+Processed 2565000000 eligible reads | elapsed 2h 09m 59s
+Processed 2570000000 eligible reads | elapsed 2h 10m 13s
+Processed 2575000000 eligible reads | elapsed 2h 10m 28s
+Processed 2580000000 eligible reads | elapsed 2h 10m 42s
+Processed 2585000000 eligible reads | elapsed 2h 10m 57s
+Processed 2590000000 eligible reads | elapsed 2h 11m 11s
+Processed 2595000000 eligible reads | elapsed 2h 11m 26s
+Processed 2600000000 eligible reads | elapsed 2h 11m 40s
+Processed 2605000000 eligible reads | elapsed 2h 11m 55s
+Processed 2610000000 eligible reads | elapsed 2h 12m 09s
+Processed 2615000000 eligible reads | elapsed 2h 12m 24s
+Processed 2620000000 eligible reads | elapsed 2h 12m 38s
+Processed 2625000000 eligible reads | elapsed 2h 12m 53s
+Processed 2630000000 eligible reads | elapsed 2h 13m 07s
+Processed 2635000000 eligible reads | elapsed 2h 13m 22s
+Processed 2640000000 eligible reads | elapsed 2h 13m 36s
+Processed 2645000000 eligible reads | elapsed 2h 13m 51s
+Processed 2650000000 eligible reads | elapsed 2h 14m 05s
+Processed 2655000000 eligible reads | elapsed 2h 14m 20s
+Processed 2660000000 eligible reads | elapsed 2h 14m 34s
+Processed 2665000000 eligible reads | elapsed 2h 14m 49s
+Processed 2670000000 eligible reads | elapsed 2h 15m 08s
+Processed 2675000000 eligible reads | elapsed 2h 15m 28s
+Processed 2680000000 eligible reads | elapsed 2h 15m 48s
+Processed 2685000000 eligible reads | elapsed 2h 16m 08s
+Processed 2690000000 eligible reads | elapsed 2h 16m 28s
+Processed 2695000000 eligible reads | elapsed 2h 16m 48s
+Processed 2700000000 eligible reads | elapsed 2h 17m 09s
+Processed 2705000000 eligible reads | elapsed 2h 17m 29s
+Processed 2710000000 eligible reads | elapsed 2h 17m 49s
+Processed 2715000000 eligible reads | elapsed 2h 18m 09s
+Processed 2720000000 eligible reads | elapsed 2h 18m 29s
+Processed 2725000000 eligible reads | elapsed 2h 18m 49s
+Processed 2730000000 eligible reads | elapsed 2h 19m 09s
+Processed 2735000000 eligible reads | elapsed 2h 19m 29s
+Processed 2740000000 eligible reads | elapsed 2h 19m 49s
+Processed 2745000000 eligible reads | elapsed 2h 20m 09s
+Processed 2750000000 eligible reads | elapsed 2h 20m 29s
+Processed 2755000000 eligible reads | elapsed 2h 20m 49s
+Processed 2760000000 eligible reads | elapsed 2h 21m 10s
+Processed 2765000000 eligible reads | elapsed 2h 21m 30s
+Processed 2770000000 eligible reads | elapsed 2h 21m 50s
+Processed 2775000000 eligible reads | elapsed 2h 22m 10s
+Processed 2780000000 eligible reads | elapsed 2h 22m 30s
+Processed 2785000000 eligible reads | elapsed 2h 22m 51s
+Processed 2790000000 eligible reads | elapsed 2h 23m 11s
+Processed 2795000000 eligible reads | elapsed 2h 23m 31s
+Processed 2800000000 eligible reads | elapsed 2h 23m 51s
+Processed 2805000000 eligible reads | elapsed 2h 24m 11s
+Processed 2810000000 eligible reads | elapsed 2h 24m 31s
+Processed 2815000000 eligible reads | elapsed 2h 24m 51s
+Processed 2820000000 eligible reads | elapsed 2h 25m 12s
+Processed 2825000000 eligible reads | elapsed 2h 25m 32s
+Processed 2830000000 eligible reads | elapsed 2h 25m 52s
+Processed 2835000000 eligible reads | elapsed 2h 26m 12s
+Processed 2840000000 eligible reads | elapsed 2h 26m 32s
+Processed 2845000000 eligible reads | elapsed 2h 26m 52s
+Processed 2850000000 eligible reads | elapsed 2h 27m 12s
+Processed 2855000000 eligible reads | elapsed 2h 27m 32s
+Processed 2860000000 eligible reads | elapsed 2h 27m 52s
+Processed 2865000000 eligible reads | elapsed 2h 28m 12s
+Processed 2870000000 eligible reads | elapsed 2h 28m 32s
+Processed 2875000000 eligible reads | elapsed 2h 28m 52s
+Processed 2880000000 eligible reads | elapsed 2h 29m 12s
+Processed 2885000000 eligible reads | elapsed 2h 29m 32s
+Processed 2890000000 eligible reads | elapsed 2h 29m 52s
+Processed 2895000000 eligible reads | elapsed 2h 30m 12s
+Processed 2900000000 eligible reads | elapsed 2h 30m 33s
+Processed 2905000000 eligible reads | elapsed 2h 30m 53s
+Processed 2910000000 eligible reads | elapsed 2h 31m 13s
+Processed 2915000000 eligible reads | elapsed 2h 31m 33s
+Processed 2920000000 eligible reads | elapsed 2h 31m 53s
+Processed 2925000000 eligible reads | elapsed 2h 32m 13s
+Processed 2930000000 eligible reads | elapsed 2h 32m 33s
+Processed 2935000000 eligible reads | elapsed 2h 32m 53s
+Processed 2940000000 eligible reads | elapsed 2h 33m 14s
+Processed 2945000000 eligible reads | elapsed 2h 33m 34s
+Processed 2950000000 eligible reads | elapsed 2h 33m 54s
+Processed 2955000000 eligible reads | elapsed 2h 34m 14s
+Processed 2960000000 eligible reads | elapsed 2h 34m 34s
+Processed 2965000000 eligible reads | elapsed 2h 34m 54s
+Processed 2970000000 eligible reads | elapsed 2h 35m 14s
+Processed 2975000000 eligible reads | elapsed 2h 35m 34s
+Processed 2980000000 eligible reads | elapsed 2h 35m 54s
+Processed 2985000000 eligible reads | elapsed 2h 36m 14s
+Processed 2990000000 eligible reads | elapsed 2h 36m 34s
+Processed 2995000000 eligible reads | elapsed 2h 36m 54s
+Processed 3000000000 eligible reads | elapsed 2h 37m 15s
+Processed 3005000000 eligible reads | elapsed 2h 37m 35s
+Processed 3010000000 eligible reads | elapsed 2h 37m 55s
+Processed 3015000000 eligible reads | elapsed 2h 38m 16s
+Processed 3020000000 eligible reads | elapsed 2h 38m 36s
+Processed 3025000000 eligible reads | elapsed 2h 38m 56s
+Processed 3030000000 eligible reads | elapsed 2h 39m 17s
+Processed 3035000000 eligible reads | elapsed 2h 39m 37s
+Processed 3040000000 eligible reads | elapsed 2h 39m 58s
+Processed 3045000000 eligible reads | elapsed 2h 40m 18s
+Processed 3050000000 eligible reads | elapsed 2h 40m 38s
+Processed 3055000000 eligible reads | elapsed 2h 40m 59s
+Processed 3060000000 eligible reads | elapsed 2h 41m 17s
+Processed 3065000000 eligible reads | elapsed 2h 41m 31s
+Processed 3070000000 eligible reads | elapsed 2h 41m 46s
+Processed 3075000000 eligible reads | elapsed 2h 42m 01s
+Processed 3080000000 eligible reads | elapsed 2h 42m 16s
+Processed 3085000000 eligible reads | elapsed 2h 42m 30s
+Processed 3090000000 eligible reads | elapsed 2h 42m 45s
+Processed 3095000000 eligible reads | elapsed 2h 43m 00s
+Processed 3100000000 eligible reads | elapsed 2h 43m 15s
+Processed 3105000000 eligible reads | elapsed 2h 43m 29s
+Processed 3110000000 eligible reads | elapsed 2h 43m 44s
+Processed 3115000000 eligible reads | elapsed 2h 43m 59s
+Processed 3120000000 eligible reads | elapsed 2h 44m 14s
+Processed 3125000000 eligible reads | elapsed 2h 44m 29s
+Processed 3130000000 eligible reads | elapsed 2h 44m 43s
+Processed 3135000000 eligible reads | elapsed 2h 44m 58s
+Processed 3140000000 eligible reads | elapsed 2h 45m 13s
+Processed 3145000000 eligible reads | elapsed 2h 45m 28s
+Processed 3150000000 eligible reads | elapsed 2h 45m 43s
+Processed 3155000000 eligible reads | elapsed 2h 45m 57s
+Processed 3160000000 eligible reads | elapsed 2h 46m 12s
+Processed 3165000000 eligible reads | elapsed 2h 46m 27s
+Processed 3170000000 eligible reads | elapsed 2h 46m 42s
+Binning complete: 3173103662 reads, 70549197907 selected syncmers | 2h 46m 51s
+Counted bin_003.bin: 21862356 distinct k-mers
+Counted bin_000.bin: 21860283 distinct k-mers
+Counted bin_001.bin: 21857033 distinct k-mers
+Counted bin_002.bin: 21859440 distinct k-mers
+Counted bin_004.bin: 21859859 distinct k-mers
+Counted bin_005.bin: 21858695 distinct k-mers
+Counted bin_006.bin: 21863477 distinct k-mers
+Counted bin_007.bin: 21858518 distinct k-mers
+Counted bin_008.bin: 21860874 distinct k-mers
+Counted bin_009.bin: 21856846 distinct k-mers
+Counted bin_010.bin: 21856190 distinct k-mers
+Counted bin_011.bin: 21856248 distinct k-mers
+Counted bin_012.bin: 21858481 distinct k-mers
+Counted bin_013.bin: 21850522 distinct k-mers
+Counted bin_014.bin: 21864158 distinct k-mers
+Counted bin_015.bin: 21853425 distinct k-mers
+Counted bin_016.bin: 21854174 distinct k-mers
+Counted bin_017.bin: 21857546 distinct k-mers
+Counted bin_018.bin: 21863699 distinct k-mers
+Counted bin_019.bin: 21870171 distinct k-mers
+Counted bin_020.bin: 21869968 distinct k-mers
+Counted bin_021.bin: 21859462 distinct k-mers
+Counted bin_022.bin: 21856824 distinct k-mers
+Counted bin_023.bin: 21858322 distinct k-mers
+Counted bin_024.bin: 21856161 distinct k-mers
+Counted bin_025.bin: 21859115 distinct k-mers
+Counted bin_026.bin: 21849767 distinct k-mers
+Counted bin_027.bin: 21853334 distinct k-mers
+Counted bin_028.bin: 21859900 distinct k-mers
+Counted bin_029.bin: 21850135 distinct k-mers
+Counted bin_030.bin: 21862348 distinct k-mers
+Counted bin_031.bin: 21857364 distinct k-mers
+Counted bin_032.bin: 21856018 distinct k-mers
+Counted bin_033.bin: 21861883 distinct k-mers
+Counted bin_034.bin: 21861177 distinct k-mers
+Counted bin_035.bin: 21859790 distinct k-mers
+Counted bin_036.bin: 21864824 distinct k-mers
+Counted bin_037.bin: 21854233 distinct k-mers
+Counted bin_038.bin: 21858062 distinct k-mers
+Counted bin_039.bin: 21865640 distinct k-mers
+Counted bin_040.bin: 21853304 distinct k-mers
+Counted bin_041.bin: 21860930 distinct k-mers
+Counted bin_042.bin: 21854983 distinct k-mers
+Counted bin_044.bin: 21864322 distinct k-mers
+Counted bin_043.bin: 21854633 distinct k-mers
+Counted bin_045.bin: 21859406 distinct k-mers
+Counted bin_046.bin: 21851014 distinct k-mers
+Counted bin_047.bin: 21858140 distinct k-mers
+Counted bin_048.bin: 21862013 distinct k-mers
+Counted bin_049.bin: 21859641 distinct k-mers
+Counted bin_051.bin: 21862437 distinct k-mers
+Counted bin_050.bin: 21858006 distinct k-mers
+Counted bin_052.bin: 21862192 distinct k-mers
+Counted bin_054.bin: 21861383 distinct k-mers
+Counted bin_053.bin: 21863207 distinct k-mers
+Counted bin_055.bin: 21859658 distinct k-mers
+Counted bin_056.bin: 21861137 distinct k-mers
+Counted bin_057.bin: 21854812 distinct k-mers
+Counted bin_058.bin: 21858300 distinct k-mers
+Counted bin_059.bin: 21857510 distinct k-mers
+Counted bin_060.bin: 21857913 distinct k-mers
+Counted bin_061.bin: 21852418 distinct k-mers
+Counted bin_062.bin: 21861952 distinct k-mers
+Counted bin_063.bin: 21857093 distinct k-mers
+Counting complete: 1398962726 distinct k-mers, 70549197907 occurrences | 11m 48s
+Total runtime: 2h 59m 23s
