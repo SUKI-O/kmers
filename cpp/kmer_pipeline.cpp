@@ -40,6 +40,7 @@ enum class Partition { minimizer, canonical_hash };
 struct Options {
     fs::path bam;
     fs::path output_dir;
+    fs::path locate_targets;
     int k = 21;
     int s = 11;
     int m = 9;
@@ -61,6 +62,9 @@ struct ReadRecord {
     std::vector<std::uint8_t> bases;
     std::vector<std::uint32_t> cigar;
     std::int32_t reference_start = -1;
+    std::string name;
+    std::string contig;
+    std::uint16_t flag = 0;
 };
 
 struct RunMetrics {
@@ -316,34 +320,16 @@ bool contiguous_window(const std::vector<std::int32_t>& positions,
     return true;
 }
 
-void process_read(const ReadRecord& read, const Options& options, WorkerBins& bins,
-                  RunMetrics& metrics) {
-    const auto positions = options.require_contiguous_mapping
-                               ? reference_positions(read)
-                               : std::vector<std::int32_t>{};
+template <typename Emit>
+void scan_syncmers(const ReadRecord& read, const Options& options,
+                   const std::vector<std::int32_t>& positions, Emit emit) {
     const auto k_mask = low_mask(options.k);
     const auto s_mask = low_mask(options.s);
-    const auto bin_mask = (std::uint64_t{1} << options.prefix_bits) - 1;
-    const bool direct = options.partition == Partition::canonical_hash;
     const int k_reverse_shift = 2 * (options.k - 1);
     const int s_reverse_shift = 2 * (options.s - 1);
     std::uint64_t k_forward = 0, k_reverse = 0, s_forward = 0, s_reverse = 0;
     int valid = 0;
     std::deque<std::pair<int, std::uint64_t>> minima;
-
-    bool active = false;
-    int current_start = 0;
-    int previous_position = 0;
-    std::uint64_t previous_forward = 0;
-    std::uint64_t current_minimizer = 0;
-
-    const auto flush = [&] {
-        if (!active) return;
-        const auto length = static_cast<std::size_t>(previous_position - current_start + options.k);
-        const auto bin = static_cast<int>(splitmix64(current_minimizer) & bin_mask);
-        bins.write(bin, read.bases, current_start, length);
-        metrics.supermers.fetch_add(1, std::memory_order_relaxed);
-    };
 
     for (std::size_t index = 0; index < read.bases.size(); ++index) {
         const auto base = read.bases[index];
@@ -371,13 +357,38 @@ void process_read(const ReadRecord& read, const Options& options, WorkerBins& bi
         if (valid < options.k) continue;
         if (minima.front().first != left && canonical_smer != minima.front().second) continue;
         if (!contiguous_window(positions, left, options.k)) continue;
+        emit(left, k_forward, k_reverse);
+    }
+}
 
+void process_read(const ReadRecord& read, const Options& options, WorkerBins& bins,
+                  RunMetrics& metrics) {
+    const auto positions = options.require_contiguous_mapping
+                               ? reference_positions(read)
+                               : std::vector<std::int32_t>{};
+    const auto bin_mask = (std::uint64_t{1} << options.prefix_bits) - 1;
+    const bool direct = options.partition == Partition::canonical_hash;
+    bool active = false;
+    int current_start = 0;
+    int previous_position = 0;
+    std::uint64_t previous_forward = 0;
+    std::uint64_t current_minimizer = 0;
+    const auto flush = [&] {
+        if (!active) return;
+        const auto length = static_cast<std::size_t>(previous_position - current_start + options.k);
+        const auto bin = static_cast<int>(splitmix64(current_minimizer) & bin_mask);
+        bins.write(bin, read.bases, current_start, length);
+        metrics.supermers.fetch_add(1, std::memory_order_relaxed);
+    };
+
+    scan_syncmers(read, options, positions, [&](int left, std::uint64_t k_forward,
+                                               std::uint64_t k_reverse) {
         metrics.selected_syncmers.fetch_add(1, std::memory_order_relaxed);
         if (direct) {
             const auto key = canonical_kmer(k_forward, k_reverse);
             const auto bin = static_cast<int>(splitmix64(key) & bin_mask);
             bins.write_key(bin, key);
-            continue;
+            return;
         }
         const auto minimizer = compute_minimizer(k_forward, options.k, options.m);
         const int distance = left - previous_position;
@@ -392,7 +403,7 @@ void process_read(const ReadRecord& read, const Options& options, WorkerBins& bi
         }
         previous_position = left;
         previous_forward = k_forward;
-    }
+    });
     flush();
 }
 
@@ -453,7 +464,14 @@ void produce_reads(const Options& options, BoundedQueue<ReadRecord>& queue,
                     default: read.bases[i] = 4; break;
                 }
             }
-            if (options.require_contiguous_mapping) {
+            if (!options.locate_targets.empty()) {
+                read.name = bam_get_qname(raw_record);
+                const auto* contig = sam_hdr_tid2name(raw_header, raw_record->core.tid);
+                if (!contig) throw std::runtime_error("mapped alignment has an invalid contig");
+                read.contig = contig;
+                read.flag = flag;
+            }
+            if (options.require_contiguous_mapping || !options.locate_targets.empty()) {
                 const auto* cigar = bam_get_cigar(raw_record);
                 read.cigar.assign(cigar, cigar + raw_record->core.n_cigar);
             }
@@ -684,6 +702,8 @@ void write_metrics(const Options& options, const RunMetrics& metrics) {
         << "  \"threads\": " << options.threads << ",\n"
         << "  \"bam_threads\": " << options.bam_threads << ",\n"
         << "  \"count_threads\": " << options.count_threads << ",\n"
+        << "  \"min_mapq\": " << options.min_mapq << ",\n"
+        << "  \"skip_duplicates\": " << (options.skip_duplicates ? "true" : "false") << ",\n"
         << "  \"require_contiguous_mapping\": "
         << (options.require_contiguous_mapping ? "true" : "false") << ",\n"
         << "  \"eligible_reads\": " << metrics.eligible_reads.load() << ",\n"
@@ -715,6 +735,7 @@ void usage(std::ostream& out) {
         << "  --queue-capacity N            maximum queued reads (default 4096)\n"
         << "  --min-mapq N                  minimum mapping quality (default 0)\n"
         << "  --skip-duplicates             exclude duplicate alignments\n"
+        << "  --locate-targets FILE         write positions.tsv for canonical DNA/count pairs\n"
         << "  --no-require-contiguous-mapping  skip CIGAR continuity filtering\n"
         << "  --keep-bins                   retain packed SMB1 intermediates\n"
         << "  --no-keep-bins                count directly from temporary shards (default)\n"
@@ -734,6 +755,7 @@ Options parse_options(int argc, char** argv) {
             std::exit(0);
         } else if (arg == "--bam") options.bam = require_value(i, arg);
         else if (arg == "--output-dir") options.output_dir = require_value(i, arg);
+        else if (arg == "--locate-targets") options.locate_targets = require_value(i, arg);
         else if (arg == "--k") options.k = std::stoi(require_value(i, arg));
         else if (arg == "--s") options.s = std::stoi(require_value(i, arg));
         else if (arg == "--m") options.m = std::stoi(require_value(i, arg));
@@ -764,11 +786,12 @@ Options parse_options(int argc, char** argv) {
     if (!(1 <= options.s && options.s <= options.k && options.k <= 31)) {
         throw std::invalid_argument("require 1 <= s <= k <= 31");
     }
-    if (!direct && !(1 <= options.m && options.m <= options.k)) {
+    if (options.locate_targets.empty() && !direct && !(1 <= options.m && options.m <= options.k)) {
         throw std::invalid_argument("require 1 <= m <= k in minimizer mode");
     }
-    if (options.prefix_bits < 1 || options.prefix_bits > 16 ||
-        (!direct && options.prefix_bits > 2 * options.m)) {
+    if (options.locate_targets.empty() &&
+        (options.prefix_bits < 1 || options.prefix_bits > 16 ||
+         (!direct && options.prefix_bits > 2 * options.m))) {
         throw std::invalid_argument("invalid prefix-bits");
     }
     if (std::min({options.threads, options.bam_threads, options.count_threads}) < 1 ||
@@ -787,42 +810,33 @@ Options parse_options(int argc, char** argv) {
     return options;
 }
 
-int run(const Options& options) {
-    const auto total_start = Clock::now();
-    if (!fs::create_directories(options.output_dir)) {
-        throw std::runtime_error("output directory already exists");
-    }
-    const auto shard_root = options.output_dir / "shards";
-    fs::create_directory(shard_root);
-    RunMetrics metrics;
+template <typename ProcessWorker>
+std::uint64_t scan_bam(const Options& options, ProcessWorker process_worker) {
+    const auto start = Clock::now();
+    std::atomic<std::uint64_t> reads{0};
     BoundedQueue<ReadRecord> queue(options.queue_capacity);
     std::atomic<bool> failed{false};
     std::exception_ptr error;
     std::mutex error_mutex;
     std::mutex output_mutex;
-    const bool direct = options.partition == Partition::canonical_hash;
-    const auto binning_start = Clock::now();
-
     std::thread producer(produce_reads, std::cref(options), std::ref(queue),
                          std::ref(failed), std::ref(error), std::ref(error_mutex));
     std::vector<std::thread> workers;
     for (int worker_id = 0; worker_id < options.threads; ++worker_id) {
         workers.emplace_back([&, worker_id] {
             try {
-                WorkerBins bins(shard_root / ("worker_" + std::to_string(worker_id)),
-                                1 << options.prefix_bits, options.compact_shards,
-                                direct ? key_bytes(options.k) : 0);
-                ReadRecord read;
-                while (!failed.load(std::memory_order_relaxed) && queue.pop(read)) {
-                    process_read(read, options, bins, metrics);
-                    const auto completed = metrics.eligible_reads.fetch_add(1) + 1;
-                    if (options.progress_every && completed % options.progress_every == 0) {
-                        std::lock_guard lock(output_mutex);
-                        std::cerr << "Processed " << completed << " eligible reads | elapsed "
-                                  << elapsed_string(seconds_since(binning_start)) << '\n';
+                process_worker(worker_id, [&](auto process) {
+                    ReadRecord read;
+                    while (!failed.load(std::memory_order_relaxed) && queue.pop(read)) {
+                        process(read);
+                        const auto completed = reads.fetch_add(1, std::memory_order_relaxed) + 1;
+                        if (options.progress_every && completed % options.progress_every == 0) {
+                            std::lock_guard lock(output_mutex);
+                            std::cerr << "Processed " << completed << " eligible reads | elapsed "
+                                      << elapsed_string(seconds_since(start)) << '\n';
+                        }
                     }
-                }
-                bins.close();
+                });
             } catch (...) {
                 failed.store(true);
                 queue.close();
@@ -834,6 +848,26 @@ int run(const Options& options) {
     producer.join();
     for (auto& worker : workers) worker.join();
     if (error) std::rethrow_exception(error);
+    return reads;
+}
+
+int run(const Options& options) {
+    const auto total_start = Clock::now();
+    if (!fs::create_directories(options.output_dir)) {
+        throw std::runtime_error("output directory already exists");
+    }
+    const auto shard_root = options.output_dir / "shards";
+    fs::create_directory(shard_root);
+    RunMetrics metrics;
+    const bool direct = options.partition == Partition::canonical_hash;
+    const auto binning_start = Clock::now();
+    metrics.eligible_reads = scan_bam(options, [&](int worker_id, auto scan) {
+        WorkerBins bins(shard_root / ("worker_" + std::to_string(worker_id)),
+                        1 << options.prefix_bits, options.compact_shards,
+                        direct ? key_bytes(options.k) : 0);
+        scan([&](const ReadRecord& read) { process_read(read, options, bins, metrics); });
+        bins.close();
+    });
 
     auto bins = collect_shards(options);
     for (const auto& bin : bins) {
@@ -877,9 +911,101 @@ int run(const Options& options) {
     return 0;
 }
 
+struct LocationTarget {
+    std::string dna;
+    std::uint64_t expected;
+    std::uint64_t observed = 0;
+};
+
+std::uint64_t encode_target(const std::string& dna, int k) {
+    if (dna.size() != static_cast<std::size_t>(k)) {
+        throw std::invalid_argument("location target does not have k bases: " + dna);
+    }
+    const std::string bases = "ACGT";
+    std::uint64_t forward = 0;
+    std::uint64_t reverse = 0;
+    for (std::size_t i = 0; i < dna.size(); ++i) {
+        const auto base = bases.find(dna[i]);
+        if (base == std::string::npos) throw std::invalid_argument("invalid location target: " + dna);
+        forward = (forward << 2) | base;
+        reverse |= static_cast<std::uint64_t>(base ^ 3U) << (2 * i);
+    }
+    if (forward > reverse) throw std::invalid_argument("location target must be canonical: " + dna);
+    return forward;
+}
+
+int run_locations(const Options& options) {
+    std::ifstream input(options.locate_targets);
+    if (!input) throw std::runtime_error("cannot open targets: " + options.locate_targets.string());
+    std::unordered_map<std::uint64_t, std::size_t> target_index;
+    std::vector<LocationTarget> targets;
+    std::string dna;
+    while (input >> dna) {
+        std::uint64_t expected = 0;
+        if (!(input >> expected)) throw std::invalid_argument("missing expected count for " + dna);
+        if (!target_index.emplace(encode_target(dna, options.k), targets.size()).second) {
+            throw std::invalid_argument("duplicate location target: " + dna);
+        }
+        targets.push_back({dna, expected});
+    }
+    if (input.bad() || !input.eof()) throw std::runtime_error("failed reading location targets");
+    if (targets.empty()) throw std::invalid_argument("no location targets");
+
+    if (!fs::create_directories(options.output_dir)) {
+        throw std::runtime_error("output directory already exists");
+    }
+    std::ofstream out(options.output_dir / "positions.tsv");
+    if (!out) throw std::runtime_error("cannot create positions.tsv");
+    out << "kmer\tread_id\tread_offset\tcontig\tref_start\talignment_strand\tbam_flag\n";
+    std::mutex output_mutex;
+    const auto& index = target_index;
+    const auto reads = scan_bam(options, [&](int, auto scan) {
+        scan([&](const ReadRecord& read) {
+            const auto positions = options.require_contiguous_mapping
+                                       ? reference_positions(read)
+                                       : std::vector<std::int32_t>{};
+            std::vector<std::int32_t> fast_positions;
+            scan_syncmers(read, options, positions, [&](int left, std::uint64_t forward,
+                                                       std::uint64_t reverse) {
+                const auto match = index.find(canonical_kmer(forward, reverse));
+                if (match == index.end()) return;
+                if (positions.empty() && fast_positions.empty()) {
+                    fast_positions = reference_positions(read);
+                }
+                const auto ref_start = (positions.empty() ? fast_positions : positions)[left];
+                std::lock_guard lock(output_mutex);
+                auto& target = targets[match->second];
+                out << target.dna << '\t' << read.name << '\t' << left << '\t'
+                    << read.contig << '\t';
+                if (ref_start < 0) out << '.';
+                else out << ref_start;
+                out << '\t' << ((read.flag & BAM_FREVERSE) ? '-' : '+') << '\t'
+                    << read.flag << '\n';
+                if (!out) throw std::runtime_error("failed writing positions.tsv");
+                ++target.observed;
+            });
+        });
+    });
+    out.close();
+    if (!out) throw std::runtime_error("failed closing positions.tsv");
+    std::uint64_t total = 0;
+    for (const auto& target : targets) {
+        if (target.observed != target.expected) {
+            throw std::runtime_error("occurrence count mismatch for " + target.dna +
+                                     ": expected " + std::to_string(target.expected) +
+                                     ", found " + std::to_string(target.observed));
+        }
+        total += target.observed;
+    }
+    std::cerr << "Validated " << total << " locations across " << targets.size()
+              << " targets from " << reads << " eligible reads\n";
+    return 0;
+}
+
 int main(int argc, char** argv) {
     try {
-        return run(parse_options(argc, argv));
+        const auto options = parse_options(argc, argv);
+        return options.locate_targets.empty() ? run(options) : run_locations(options);
     } catch (const std::exception& error) {
         std::cerr << "error: " << error.what() << '\n';
         return 1;

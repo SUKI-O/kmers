@@ -149,16 +149,21 @@ def load_count_directory(path: Path) -> tuple[int, dict[int, int]]:
     return expected_k, counts
 
 
+def canonical_dna(dna: str, k: int) -> str:
+    """Normalize a DNA k-mer to the canonical orientation."""
+    dna = dna.upper()
+    if len(dna) != k or set(dna) - set("ACGT"):
+        raise ValueError(f"Enter exactly {k} bases using A, C, G, or T")
+    reverse = dna.translate(str.maketrans("ACGT", "TGCA"))[::-1]
+    return min(dna, reverse)
+
+
 def lookup_kmer(counts_dir: Path, dna: str) -> int:
     """Route a sequence using the run's partition settings and search one file."""
     params = json.loads((counts_dir.parent / "metrics.json").read_text())
     k = params["k"]
     prefix = params["prefix_bits"]
-    dna = dna.upper()
-    if len(dna) != k or set(dna) - set("ACGT"):
-        raise ValueError(f"Enter exactly {k} bases using A, C, G, or T")
-    reverse = dna.translate(str.maketrans("ACGT", "TGCA"))[::-1]
-    key = int(min(dna, reverse).translate(str.maketrans("ACGT", "0123")), 4)
+    key = int(canonical_dna(dna, k).translate(str.maketrans("ACGT", "0123")), 4)
 
     partition = params.get("partition", "minimizer")
     if partition == "minimizer":

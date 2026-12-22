@@ -1,9 +1,12 @@
+import argparse
+import concurrent.futures
+from pathlib import Path
+
+import numpy as np
 import pandas as pd
 import pysam
-from pathlib import Path
-import numpy as np
-import concurrent.futures
-import sys
+
+from stream_canonical_kmers import load_bam_paths
 
 def process_bam(bam_path):
     bam_path = Path(bam_path)
@@ -20,6 +23,9 @@ def process_bam(bam_path):
     }
     
     try:
+        if not real_path.is_file():
+            raise FileNotFoundError(f"BAM file not found: {real_path}")
+
         bai_path1 = Path(f"{real_path}.bai")
         bai_path2 = real_path.with_suffix('.bai')
         
@@ -79,11 +85,14 @@ def process_bam(bam_path):
         
     return stats
 
-def main(directory=".", out_dir="../data/", num_workers=8):
-    bam_files = list(Path(directory).glob("*.bam"))
+def main(bam_list, out_dir="../data/", suffix=None, num_workers=8):
+    manifest = Path(bam_list).expanduser().absolute()
+    bam_files = [
+        manifest.parent / Path(path).expanduser()
+        for path in load_bam_paths(manifest)
+    ]
     if not bam_files:
-        print("No .bam files found in the specified directory.")
-        sys.exit(1)
+        raise ValueError(f"No BAM paths found in {manifest}")
         
     print(f"Found {len(bam_files)} BAM files. Extracting stats using {num_workers} parallel workers...")
     
@@ -101,10 +110,24 @@ def main(directory=".", out_dir="../data/", num_workers=8):
         cols.append("Error")
     df = df[cols]
     
-    df.to_csv("bam_stats.csv", index=False)
-    print("\nFinished! Saved results to 'bam_stats.csv'")
+    file_name = f"bam_stats_{suffix}.csv" if suffix else "bam_stats.csv"
+    output_path = Path(out_dir).expanduser() / file_name
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(output_path, index=False)
+    print(f"\nFinished! Saved results to '{output_path}'")
 
 if __name__ == "__main__":
-    target_dir = sys.argv[1] if len(sys.argv) > 1 else "."
-    out_dir = sys.argv[2] if len(sys.argv) > 2 else "."
-    main(target_dir, out_dir, num_workers=8)
+    parser = argparse.ArgumentParser(description="Collect BAM statistics from a text manifest.")
+    parser.add_argument(
+        "bam_list",
+        type=Path,
+        help="One BAM path per line; relative paths are relative to the manifest. Blank and # lines are ignored.",
+    )
+    parser.add_argument("out_dir", nargs="?", default=".", help="CSV output directory (default: current directory)")
+    parser.add_argument("--suffix", help="Write bam_stats_SUFFIX.csv")
+    parser.add_argument("--num-workers", type=int, default=8, help="Number of worker processes (default: 8)")
+    args = parser.parse_args()
+    try:
+        main(args.bam_list, args.out_dir, suffix=args.suffix, num_workers=args.num_workers)
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))

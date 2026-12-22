@@ -129,6 +129,35 @@ python scripts/analysis/load_cpp_counts.py \
 `--compare-pickle` intentionally materializes all counts and should not be used
 for a full WGS result.
 
+## Locate selected k-mers
+
+Build the current executable with `make -C cpp`. Then provide an existing
+count run and a text file with one DNA k-mer per line:
+
+```bash
+python scripts/analysis/locate_cpp_kmers.py \
+    --run-dir "$run_dir" \
+    --targets targets.txt \
+    --output "$run_dir/positions.tsv"
+```
+
+This reads the original BAM once. It reuses the count run's syncmer selection and
+alignment filters, looks up the expected counts in the existing `KCT1` files,
+and publishes the TSV only after each target's count matches. Reverse-complement
+queries are merged under their canonical sequence. Use `--bam` if the original
+BAM moved. For older runs that did not record MAPQ and duplicate filters, the
+locator defaults to MAPQ 0 and includes marked duplicates. Use `--min-mapq`
+and `--skip-duplicates` if the original run used other settings.
+
+The TSV has one row per selected occurrence. `read_offset` is zero-based in
+the sequence as stored in the BAM, including for reverse alignments.
+`ref_start` is the zero-based reference coordinate of that query base, or
+`.` for an inserted or soft-clipped first base. It is an anchor when the
+window crosses a CIGAR discontinuity. `alignment_strand` describes the read's
+alignment, and `bam_flag` includes mate information. Row order may vary when
+multiple workers are used. A full BAM scan can take time even for a short
+target list.
+
 ## Slurm
 
 Submit the included job script from the repository root so
@@ -151,6 +180,11 @@ sbatch --export=ALL,KMER_REPO_ROOT=/absolute/path/kmers \
 
 Each simultaneous BAM must use a different output directory. The output path
 should be on disk-backed storage, not the cluster's `tmpfs` `/tmp`.
+
+For the canonical-hash array in `scripts/job_cpp_array.sh`, build once from
+the checkout where you submit the job. The array uses the executable at
+`$SLURM_SUBMIT_DIR/cpp/kmer_pipeline`. If its `--help` lacks `--partition`,
+update that checkout and force a rebuild with `make -B -C cpp` before resubmitting.
 
 When resubmitting via `scripts/job_req_cpp.sh` or `scripts/job_cpp_array.sh`,
 an existing output directory is skipped if its `metrics.json` records a
