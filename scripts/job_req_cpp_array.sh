@@ -27,3 +27,24 @@ exec "$SLURM_SUBMIT_DIR/cpp/kmer_pipeline" \
   --bam-threads 4 \
   --count-threads 4 \
   --no-keep-bins
+
+
+# Example usage:
+################
+# manifest="bam_paths.txt"
+# results="results/"
+# n=$(awk 'END {print NR}' "$manifest")
+# if (( n > 0 )); then
+#   sbatch --array="0-$((n - 1))%4" scripts/job_cpp_array.sh "$manifest" "$results"
+# fi
+
+# sbatch --array=0-99 scripts/job_cpp_array.sh bams.txt results/
+
+# reverse_manifest=$(mktemp "$PWD/logs/bams.reverse.XXXXXX")
+# if tac -- "$manifest" > "$reverse_manifest"; then
+#   n=$(awk 'END { print NR }' "$reverse_manifest")
+#   if (( n > 0 )); then
+#     sbatch --array="0-$((n - 1))%4" \
+#       scripts/job_cpp_array.sh "$reverse_manifest" "${results%/}_reverse"
+#   fi
+# fi

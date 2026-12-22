@@ -32,8 +32,14 @@ def main():
             raise ValueError("expected a completed C++ run")
         if min(args.threads, args.bam_threads) < 1:
             raise ValueError("thread counts must be positive")
-        if not os.access(args.pipeline, os.X_OK) or not args.pipeline.is_file():
-            raise ValueError(f"cannot run {args.pipeline}; build with make -C cpp")
+        pipeline = args.pipeline.resolve()
+        if not os.access(pipeline, os.X_OK) or not pipeline.is_file():
+            raise ValueError(f"cannot run {pipeline}; build with make -C cpp")
+        help_result = subprocess.run([str(pipeline), "--help"], stdout=subprocess.PIPE, text=True)
+        if help_result.returncode:
+            raise ValueError(f"could not run {pipeline} --help")
+        if "--locate-targets" not in help_result.stdout.split():
+            raise ValueError(f"{pipeline} does not support --locate-targets; rebuild with make -B -C cpp")
         if args.output.exists() or args.output.is_symlink():
             raise FileExistsError(f"output already exists: {args.output}")
 
@@ -71,7 +77,7 @@ def main():
             prepared.write_text("".join(f"{dna}\t{count}\n" for dna, count in targets.items()))
             work = root / "scan"
             command = [
-                str(args.pipeline.resolve()), "--bam", str(bam), "--output-dir", str(work),
+                str(pipeline), "--bam", str(bam), "--output-dir", str(work),
                 "--locate-targets", str(prepared), "--k", str(metrics["k"]),
                 "--s", str(metrics["s"]), "--min-mapq", str(filters["min_mapq"]),
                 "--threads", str(args.threads), "--bam-threads", str(args.bam_threads),
