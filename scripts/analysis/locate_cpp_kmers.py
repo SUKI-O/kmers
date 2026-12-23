@@ -16,6 +16,12 @@ def main():
     parser.add_argument("--run-dir", type=Path, required=True, help="directory with metrics.json and counts/")
     parser.add_argument("--targets", type=Path, required=True, help="text file with one DNA k-mer per line")
     parser.add_argument("--output", type=Path, required=True, help="new TSV path for validated locations")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--by-locus", dest="location_mode", action="store_const", const="--by-locus",
+                      help="write one row per k-mer, contig, and reference start (default)")
+    mode.add_argument("--per-read", dest="location_mode", action="store_const", const="--per-read",
+                      help="write one row per k-mer occurrence with its read ID and offset")
+    parser.set_defaults(location_mode="--by-locus")
     parser.add_argument("--bam", type=Path, help="path to the original BAM if it moved")
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--bam-threads", type=int, default=4)
@@ -38,8 +44,10 @@ def main():
         help_result = subprocess.run([str(pipeline), "--help"], stdout=subprocess.PIPE, text=True)
         if help_result.returncode:
             raise ValueError(f"could not run {pipeline} --help")
-        if "--locate-targets" not in help_result.stdout.split():
-            raise ValueError(f"{pipeline} does not support --locate-targets; rebuild with make -B -C cpp")
+        supported_flags = set(help_result.stdout.split())
+        for flag in ("--locate-targets", args.location_mode):
+            if flag not in supported_flags:
+                raise ValueError(f"{pipeline} does not support {flag}; rebuild with make -B -C cpp")
         if args.output.exists() or args.output.is_symlink():
             raise FileExistsError(f"output already exists: {args.output}")
 
@@ -81,6 +89,7 @@ def main():
                 "--locate-targets", str(prepared), "--k", str(metrics["k"]),
                 "--s", str(metrics["s"]), "--min-mapq", str(filters["min_mapq"]),
                 "--threads", str(args.threads), "--bam-threads", str(args.bam_threads),
+                args.location_mode,
             ]
             if filters["skip_duplicates"]:
                 command.append("--skip-duplicates")

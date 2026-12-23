@@ -138,7 +138,7 @@ count run and a text file with one DNA k-mer per line:
 python scripts/analysis/locate_cpp_kmers.py \
     --run-dir "$run_dir" \
     --targets targets.txt \
-    --output "$run_dir/positions.tsv"
+    --output "$run_dir/locus_counts.tsv"
 ```
 
 This reads the original BAM once. It reuses the count run's syncmer selection and
@@ -149,14 +149,37 @@ BAM moved. For older runs that did not record MAPQ and duplicate filters, the
 locator defaults to MAPQ 0 and includes marked duplicates. Use `--min-mapq`
 and `--skip-duplicates` if the original run used other settings.
 
-The TSV has one row per selected occurrence. `read_offset` is zero-based in
-the sequence as stored in the BAM, including for reverse alignments.
-`ref_start` is the zero-based reference coordinate of that query base, or
-`.` for an inserted or soft-clipped first base. It is an anchor when the
-window crosses a CIGAR discontinuity. `alignment_strand` describes the read's
-alignment, and `bam_flag` includes mate information. Row order may vary when
-multiple workers are used. A full BAM scan can take time even for a short
-target list.
+The default TSV writes `kmer`, `contig`, `ref_start`, and `count`. Each row sums the
+selected occurrences at that coordinate across reads and alignment strands.
+`ref_start` is the zero-based reference coordinate of the first query base.
+Occurrences whose first base has no reference coordinate are grouped under
+`.` for their contig, so they still contribute to the validation against
+the original k-mer counts. The coordinate is an anchor when the window crosses
+a CIGAR discontinuity. Workers combine repeated hits before spilling groups
+to the output filesystem, and the locator merges them before publishing the TSV.
+`--by-locus` remains an alias for the default.
+
+Pass `--per-read` for one row per occurrence. In that mode, `read_offset` is
+zero-based in the sequence as stored in the BAM, including for reverse
+alignments. `alignment_strand` describes the read's alignment, and `bam_flag`
+includes mate information. Row order may vary when multiple workers are used.
+A full BAM scan can take time even for a short target list.
+
+For a Slurm scan, build from the repository root with `make -C cpp` and submit
+from that checkout:
+
+```bash
+sbatch scripts/job_kmer_locate_cpp.sh "$run_dir" targets.txt
+```
+
+The job defaults to `$run_dir/locus_counts.tsv`. Pass an output path as the
+third argument to choose a different file. Locator options can follow the
+target file or the explicit output path.
+
+Set `--threads` for location scan workers and `--bam-threads` for BAM
+decompression workers. In per-read mode, each scanner batches rows before
+writing to the shared TSV. Compare thread settings on the same subset before
+increasing the Slurm allocation, since writing a large TSV can limit throughput.
 
 ## Slurm
 

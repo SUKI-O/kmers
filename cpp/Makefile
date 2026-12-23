@@ -16,7 +16,7 @@ endif
 
 all: kmer_pipeline
 
-kmer_pipeline: kmer_pipeline.cpp
+kmer_pipeline: kmer_pipeline.cpp locus_counts.hpp
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< $(LDFLAGS) $(LDLIBS) -o $@
 
 clean:

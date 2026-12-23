@@ -1,9 +1,12 @@
 #include <htslib/hts.h>
 #include <htslib/sam.h>
 
+#include "locus_counts.hpp"
+
 #include <algorithm>
 #include <array>
 #include <atomic>
+#include <charconv>
 #include <chrono>
 #include <condition_variable>
 #include <cstdint>
@@ -55,13 +58,19 @@ struct Options {
     bool require_contiguous_mapping = true;
     bool keep_bins = false;
     bool compact_shards = false;
+    std::optional<bool> location_by_locus;
     Partition partition = Partition::minimizer;
+
+    bool by_locus() const {
+        return !locate_targets.empty() && location_by_locus.value_or(true);
+    }
 };
 
 struct ReadRecord {
     std::vector<std::uint8_t> bases;
     std::vector<std::uint32_t> cigar;
     std::int32_t reference_start = -1;
+    std::int32_t reference_id = -1;
     std::string name;
     std::string contig;
     std::uint16_t flag = 0;
@@ -288,8 +297,8 @@ class WorkerBins {
     int key_width_;
 };
 
-std::vector<std::int32_t> reference_positions(const ReadRecord& read) {
-    std::vector<std::int32_t> positions(read.bases.size(), -1);
+void fill_reference_positions(const ReadRecord& read, std::vector<std::int32_t>& positions) {
+    positions.assign(read.bases.size(), -1);
     std::size_t query = 0;
     std::int64_t reference = read.reference_start;
     for (const auto packed : read.cigar) {
@@ -304,7 +313,6 @@ std::vector<std::int32_t> reference_positions(const ReadRecord& read) {
             if (bam_cigar_type(op) & 2) reference += length;
         }
     }
-    return positions;
 }
 
 bool contiguous_window(const std::vector<std::int32_t>& positions,
@@ -363,9 +371,8 @@ void scan_syncmers(const ReadRecord& read, const Options& options,
 
 void process_read(const ReadRecord& read, const Options& options, WorkerBins& bins,
                   RunMetrics& metrics) {
-    const auto positions = options.require_contiguous_mapping
-                               ? reference_positions(read)
-                               : std::vector<std::int32_t>{};
+    std::vector<std::int32_t> positions;
+    if (options.require_contiguous_mapping) fill_reference_positions(read, positions);
     const auto bin_mask = (std::uint64_t{1} << options.prefix_bits) - 1;
     const bool direct = options.partition == Partition::canonical_hash;
     bool active = false;
@@ -429,7 +436,7 @@ void check_hts(int status, const std::string& message) {
 
 void produce_reads(const Options& options, BoundedQueue<ReadRecord>& queue,
                    std::atomic<bool>& failed, std::exception_ptr& error,
-                   std::mutex& error_mutex) {
+                   std::mutex& error_mutex, std::vector<std::string>* reference_names) {
     samFile* raw_file = nullptr;
     sam_hdr_t* raw_header = nullptr;
     bam1_t* raw_record = nullptr;
@@ -439,6 +446,13 @@ void produce_reads(const Options& options, BoundedQueue<ReadRecord>& queue,
         check_hts(hts_set_threads(raw_file, options.bam_threads), "failed to set BAM threads");
         raw_header = sam_hdr_read(raw_file);
         if (!raw_header) throw std::runtime_error("cannot read BAM header");
+        if (reference_names) {
+            for (int tid = 0; tid < sam_hdr_nref(raw_header); ++tid) {
+                const auto* name = sam_hdr_tid2name(raw_header, tid);
+                if (!name) throw std::runtime_error("invalid reference name in BAM header");
+                reference_names->emplace_back(name);
+            }
+        }
         raw_record = bam_init1();
         if (!raw_record) throw std::bad_alloc();
 
@@ -464,7 +478,12 @@ void produce_reads(const Options& options, BoundedQueue<ReadRecord>& queue,
                     default: read.bases[i] = 4; break;
                 }
             }
-            if (!options.locate_targets.empty()) {
+            if (options.by_locus()) {
+                read.reference_id = raw_record->core.tid;
+                if (read.reference_id < 0 || read.reference_id >= sam_hdr_nref(raw_header)) {
+                    throw std::runtime_error("mapped alignment has an invalid contig");
+                }
+            } else if (!options.locate_targets.empty()) {
                 read.name = bam_get_qname(raw_record);
                 const auto* contig = sam_hdr_tid2name(raw_header, raw_record->core.tid);
                 if (!contig) throw std::runtime_error("mapped alignment has an invalid contig");
@@ -736,6 +755,8 @@ void usage(std::ostream& out) {
         << "  --min-mapq N                  minimum mapping quality (default 0)\n"
         << "  --skip-duplicates             exclude duplicate alignments\n"
         << "  --locate-targets FILE         write positions.tsv for canonical DNA/count pairs\n"
+        << "  --by-locus                    aggregate location hits by k-mer, contig, and start (default)\n"
+        << "  --per-read                    write one location row per occurrence\n"
         << "  --no-require-contiguous-mapping  skip CIGAR continuity filtering\n"
         << "  --keep-bins                   retain packed SMB1 intermediates\n"
         << "  --no-keep-bins                count directly from temporary shards (default)\n"
@@ -772,6 +793,13 @@ Options parse_options(int argc, char** argv) {
         else if (arg == "--queue-capacity") options.queue_capacity = std::stoull(require_value(i, arg));
         else if (arg == "--min-mapq") options.min_mapq = std::stoi(require_value(i, arg));
         else if (arg == "--skip-duplicates") options.skip_duplicates = true;
+        else if (arg == "--by-locus" || arg == "--per-read") {
+            const bool by_locus = arg == "--by-locus";
+            if (options.location_by_locus && options.location_by_locus != by_locus) {
+                throw std::invalid_argument("--by-locus and --per-read are mutually exclusive");
+            }
+            options.location_by_locus = by_locus;
+        }
         else if (arg == "--no-require-contiguous-mapping") options.require_contiguous_mapping = false;
         else if (arg == "--require-contiguous-mapping") options.require_contiguous_mapping = true;
         else if (arg == "--keep-bins") options.keep_bins = true;
@@ -799,6 +827,9 @@ Options parse_options(int argc, char** argv) {
         throw std::invalid_argument("invalid thread, queue, or MAPQ setting");
     }
     if (!fs::is_regular_file(options.bam)) throw std::invalid_argument("BAM not found");
+    if (options.location_by_locus.has_value() && options.locate_targets.empty()) {
+        throw std::invalid_argument("--by-locus and --per-read require --locate-targets");
+    }
     if (options.keep_bins && options.compact_shards) {
         throw std::invalid_argument("--compact-shards requires --no-keep-bins");
     }
@@ -811,7 +842,8 @@ Options parse_options(int argc, char** argv) {
 }
 
 template <typename ProcessWorker>
-std::uint64_t scan_bam(const Options& options, ProcessWorker process_worker) {
+std::uint64_t scan_bam(const Options& options, ProcessWorker process_worker,
+                       std::vector<std::string>* reference_names = nullptr) {
     const auto start = Clock::now();
     std::atomic<std::uint64_t> reads{0};
     BoundedQueue<ReadRecord> queue(options.queue_capacity);
@@ -820,7 +852,7 @@ std::uint64_t scan_bam(const Options& options, ProcessWorker process_worker) {
     std::mutex error_mutex;
     std::mutex output_mutex;
     std::thread producer(produce_reads, std::cref(options), std::ref(queue),
-                         std::ref(failed), std::ref(error), std::ref(error_mutex));
+                         std::ref(failed), std::ref(error), std::ref(error_mutex), reference_names);
     std::vector<std::thread> workers;
     for (int worker_id = 0; worker_id < options.threads; ++worker_id) {
         workers.emplace_back([&, worker_id] {
@@ -914,8 +946,13 @@ int run(const Options& options) {
 struct LocationTarget {
     std::string dna;
     std::uint64_t expected;
-    std::uint64_t observed = 0;
 };
+
+void append_location_number(std::string& output, std::int32_t value) {
+    char digits[16];
+    const auto result = std::to_chars(digits, digits + sizeof(digits), value);
+    output.append(digits, result.ptr);
+}
 
 std::uint64_t encode_target(const std::string& dna, int k) {
     if (dna.size() != static_cast<std::size_t>(k)) {
@@ -934,10 +971,114 @@ std::uint64_t encode_target(const std::string& dna, int k) {
     return forward;
 }
 
+using TargetIndex = std::unordered_map<std::uint64_t, std::size_t>;
+
+template <typename ProcessWorker>
+std::uint64_t scan_location_hits(const Options& options, const TargetIndex& index,
+                                 ProcessWorker process_worker,
+                                 std::vector<std::string>* reference_names = nullptr) {
+    return scan_bam(options, [&](int worker_id, auto scan) {
+        std::vector<std::int32_t> positions;
+        const std::vector<std::int32_t> no_positions;
+        process_worker(worker_id, [&](auto emit) {
+            scan([&](const ReadRecord& read) {
+                bool mapped_positions_ready = options.require_contiguous_mapping;
+                if (mapped_positions_ready) fill_reference_positions(read, positions);
+                const auto& selection_positions = options.require_contiguous_mapping ? positions : no_positions;
+                scan_syncmers(read, options, selection_positions, [&](int left, std::uint64_t forward,
+                                                                      std::uint64_t reverse) {
+                    const auto match = index.find(canonical_kmer(forward, reverse));
+                    if (match == index.end()) return;
+                    if (!mapped_positions_ready) {
+                        fill_reference_positions(read, positions);
+                        mapped_positions_ready = true;
+                    }
+                    emit(match->second, read, left, positions[left]);
+                });
+            });
+        });
+    }, reference_names);
+}
+
+std::uint64_t write_locus_locations(const Options& options, const TargetIndex& index,
+                                    const std::vector<LocationTarget>& targets,
+                                    std::vector<std::uint64_t>& observed, std::ostream& out) {
+    const auto spill_dir = options.output_dir / "locus_spills";
+    std::vector<std::vector<fs::path>> worker_runs(options.threads);
+    std::vector<std::string> reference_names;
+    const auto reads = scan_location_hits(options, index, [&](int worker_id, auto scan) {
+        locus_counts::Buffer buffer(spill_dir / std::to_string(worker_id), worker_runs[worker_id]);
+        scan([&](std::size_t target, const ReadRecord& read, int, std::int32_t ref_start) {
+            const auto position = ref_start < 0 ? 0 : std::uint64_t{1} + ref_start;
+            const auto coordinate = (static_cast<std::uint64_t>(read.reference_id) << 32) | position;
+            buffer.add({target, coordinate});
+        });
+        buffer.flush();
+    }, &reference_names);
+
+    std::vector<fs::path> runs;
+    for (const auto& paths : worker_runs) runs.insert(runs.end(), paths.begin(), paths.end());
+    std::cerr << "Merging " << runs.size() << " location spill files\n";
+    out << "kmer\tcontig\tref_start\tcount\n";
+    locus_counts::merge(spill_dir, std::move(runs), [&](const locus_counts::Entry& entry) {
+        const auto target = entry.key.target;
+        const auto tid = entry.key.coordinate >> 32;
+        const auto position = static_cast<std::uint32_t>(entry.key.coordinate);
+        out << targets.at(target).dna << '\t' << reference_names.at(tid) << '\t';
+        if (position == 0) out << '.';
+        else out << position - 1;
+        out << '\t' << entry.count << '\n';
+        if (!out) throw std::runtime_error("failed writing positions.tsv");
+        observed.at(target) += entry.count;
+    });
+    if (fs::exists(spill_dir)) {
+        for (int i = 0; i < options.threads; ++i) fs::remove(spill_dir / std::to_string(i));
+        fs::remove(spill_dir);
+    }
+    return reads;
+}
+
+std::uint64_t write_read_locations(const Options& options, const TargetIndex& index,
+                                   const std::vector<LocationTarget>& targets,
+                                   std::vector<std::uint64_t>& observed, std::ostream& out) {
+    out << "kmer\tread_id\tread_offset\tcontig\tref_start\talignment_strand\tbam_flag\n";
+    std::mutex output_mutex;
+    return scan_location_hits(options, index, [&](int, auto scan) {
+        constexpr std::size_t flush_bytes = 1024 * 1024;
+        std::string buffer;
+        buffer.reserve(flush_bytes);
+        std::vector<std::uint64_t> worker_counts(targets.size(), 0);
+        const auto flush = [&] {
+            if (buffer.empty()) return;
+            std::lock_guard lock(output_mutex);
+            out.write(buffer.data(), buffer.size());
+            if (!out) throw std::runtime_error("failed writing positions.tsv");
+            buffer.clear();
+        };
+        scan([&](std::size_t target, const ReadRecord& read, int left, std::int32_t ref_start) {
+            buffer.append(targets[target].dna).push_back('\t');
+            buffer.append(read.name).push_back('\t');
+            append_location_number(buffer, left);
+            buffer.push_back('\t');
+            buffer.append(read.contig).push_back('\t');
+            if (ref_start < 0) buffer.push_back('.');
+            else append_location_number(buffer, ref_start);
+            buffer.append((read.flag & BAM_FREVERSE) ? "\t-\t" : "\t+\t");
+            append_location_number(buffer, read.flag);
+            buffer.push_back('\n');
+            ++worker_counts[target];
+            if (buffer.size() >= flush_bytes) flush();
+        });
+        flush();
+        std::lock_guard lock(output_mutex);
+        for (std::size_t i = 0; i < observed.size(); ++i) observed[i] += worker_counts[i];
+    });
+}
+
 int run_locations(const Options& options) {
     std::ifstream input(options.locate_targets);
     if (!input) throw std::runtime_error("cannot open targets: " + options.locate_targets.string());
-    std::unordered_map<std::uint64_t, std::size_t> target_index;
+    TargetIndex target_index;
     std::vector<LocationTarget> targets;
     std::string dna;
     while (input >> dna) {
@@ -956,48 +1097,23 @@ int run_locations(const Options& options) {
     }
     std::ofstream out(options.output_dir / "positions.tsv");
     if (!out) throw std::runtime_error("cannot create positions.tsv");
-    out << "kmer\tread_id\tread_offset\tcontig\tref_start\talignment_strand\tbam_flag\n";
-    std::mutex output_mutex;
-    const auto& index = target_index;
-    const auto reads = scan_bam(options, [&](int, auto scan) {
-        scan([&](const ReadRecord& read) {
-            const auto positions = options.require_contiguous_mapping
-                                       ? reference_positions(read)
-                                       : std::vector<std::int32_t>{};
-            std::vector<std::int32_t> fast_positions;
-            scan_syncmers(read, options, positions, [&](int left, std::uint64_t forward,
-                                                       std::uint64_t reverse) {
-                const auto match = index.find(canonical_kmer(forward, reverse));
-                if (match == index.end()) return;
-                if (positions.empty() && fast_positions.empty()) {
-                    fast_positions = reference_positions(read);
-                }
-                const auto ref_start = (positions.empty() ? fast_positions : positions)[left];
-                std::lock_guard lock(output_mutex);
-                auto& target = targets[match->second];
-                out << target.dna << '\t' << read.name << '\t' << left << '\t'
-                    << read.contig << '\t';
-                if (ref_start < 0) out << '.';
-                else out << ref_start;
-                out << '\t' << ((read.flag & BAM_FREVERSE) ? '-' : '+') << '\t'
-                    << read.flag << '\n';
-                if (!out) throw std::runtime_error("failed writing positions.tsv");
-                ++target.observed;
-            });
-        });
-    });
+    std::vector<std::uint64_t> observed(targets.size(), 0);
+    const auto reads = options.by_locus()
+                           ? write_locus_locations(options, target_index, targets, observed, out)
+                           : write_read_locations(options, target_index, targets, observed, out);
     out.close();
     if (!out) throw std::runtime_error("failed closing positions.tsv");
     std::uint64_t total = 0;
-    for (const auto& target : targets) {
-        if (target.observed != target.expected) {
+    for (std::size_t i = 0; i < targets.size(); ++i) {
+        const auto& target = targets[i];
+        if (observed[i] != target.expected) {
             throw std::runtime_error("occurrence count mismatch for " + target.dna +
                                      ": expected " + std::to_string(target.expected) +
-                                     ", found " + std::to_string(target.observed));
+                                     ", found " + std::to_string(observed[i]));
         }
-        total += target.observed;
+        total += observed[i];
     }
-    std::cerr << "Validated " << total << " locations across " << targets.size()
+    std::cerr << "Validated " << total << " occurrences across " << targets.size()
               << " targets from " << reads << " eligible reads\n";
     return 0;
 }
